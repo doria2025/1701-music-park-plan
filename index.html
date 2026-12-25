@@ -1,0 +1,1843 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>1701 音乐公园｜业务蓝图对照与课程落地规划</title>
+<style>
+:root{color-scheme:light dark;--background:light-dark(#fcfcfa,#17191c);--foreground:light-dark(#1f2c3c,#f0f1f2);--border:light-dark(#d7dfe6,#3d444c);--viz-series-1:light-dark(#2361a9,#88b6ff);--viz-series-2:light-dark(#fa7540,#ff905c);--red:light-dark(#d43a23,#ff6658);--viz-series-6:light-dark(#00766f,#68d0c6);--blue:var(--viz-series-1);--green:var(--viz-series-6);--hot:light-dark(#be451f,#ff9679);--pale:color-mix(in srgb,var(--blue) 6%,var(--background));--gray:color-mix(in srgb,var(--foreground) 75%,var(--background));--font-size-base:15px;--type:'PingFang SC','Microsoft YaHei',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--background);color:var(--foreground);font:16px/1.77 var(--type);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,dl,dt,dd,ol,ul{margin:0}
+b,strong,h1,h2,h3,h4{font-weight:620}
+h1,h2,h3,h4{text-wrap:balance}
+a{color:var(--blue);text-underline-offset:.24em}
+a:hover{text-decoration-thickness:2px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+button{border:1px solid var(--border);padding:6px 13px;border-radius:6px;background:var(--background);font-size:14px}
+button:hover,summary:hover{background:var(--pale)}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main,.top nav,footer{width:min(1160px,92%);margin:auto}
+.top{position:sticky;top:0;z-index:10;background:var(--background);border-bottom:1px solid var(--border)}
+.top nav{display:flex;gap:clamp(12px,3vw,38px);align-items:center;font-size:14px}
+.top nav a{color:var(--gray);text-decoration:none;display:block;padding:14px 0 12px;line-height:1.7;border-bottom:2px solid transparent}
+.top nav a[aria-current]{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+.top nav .brand{margin-right:auto;color:var(--foreground);letter-spacing:.035em;font-weight:680;display:flex;align-items:center;gap:10px}
+.disc{width:24px;height:24px;display:inline-block;border-radius:50%;background:radial-gradient(circle,var(--background) 0 8%,var(--hot) 9% 30%,var(--foreground) 31% 48%,var(--gray) 49% 54%,var(--foreground) 55% 100%)}
+header{padding:40px 0 22px}
+.eyebrow{font:600 13px/1.55 ui-monospace,Menlo,var(--type);letter-spacing:.09em;color:var(--blue)}
+h1{font-size:clamp(28px,3.45vw,46px);line-height:1.32;letter-spacing:-.025em;margin:9px 0 10px}
+header p{font-size:clamp(15px,1.5vw,18px);max-width:54em;color:var(--gray)}
+.part{margin-top:56px;padding-top:23px;border-top:1.5px solid var(--foreground)}
+.part-title{display:flex;align-items:baseline;gap:clamp(10px,1.3vw,18px);font-size:clamp(22px,2.3vw,31px);line-height:1.4;letter-spacing:-.01em;margin:0 0 15px;text-wrap:pretty}
+.part-title span{flex:none;color:var(--blue);font:650 .68em/1.13 var(--type);letter-spacing:.015em;border-right:1px solid var(--border);padding-right:clamp(10px,1.3vw,18px);white-space:nowrap}
+#blueprints>.part-title{margin-top:5px}
+#days>.part-title{margin-bottom:8px}
+@media(max-width:560px){
+ .part-title{font-size:21px;gap:9px}
+ .part-title span{padding-right:9px}
+}
+@media print{.part-title{font-size:17pt;margin:0 0 7px}}
+.lead{max-width:56em;color:var(--gray);margin:0 0 20px}
+.subhead{font-size:19px;line-height:1.48;margin:26px 0 10px}
+.note{font-size:14px;color:var(--gray);margin:12px 0 0}
+.key{border-left:3px solid var(--hot);margin:20px 0;padding:8px 0 8px 18px;max-width:64em}
+.key b{color:var(--hot)}
+.steps,.halves{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 22px;margin:20px 0 0}
+.steps>div,.halves>div{min-width:0;border-top:1px solid var(--border);padding:12px 1px 2px}
+.steps dt,.halves b{font-size:16px;color:var(--blue);font-weight:600;display:block;margin-bottom:4px}
+.steps dd,.halves p{font-size:15px;color:var(--gray)}
+.halves{grid-template-columns:repeat(2,1fr)}
+.controls{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;justify-content:space-between;font-size:14px;color:var(--gray);padding:6px 0 12px}
+.controls>div{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+details{border-top:1px solid var(--border)}
+details:last-child{border-bottom:1px solid var(--border)}
+summary{list-style:none;display:grid;align-items:center;grid-template-columns:36px minmax(180px,1fr) 2.1fr 115px 22px;gap:10px;padding:15px 8px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'＋';font-size:20px;color:var(--blue);text-align:right;line-height:1}
+details[open]>summary::after{content:'−'}
+details[open]>summary{background:var(--pale)}
+summary .idx{font:650 15px/1.45 var(--type);color:var(--blue);text-align:center}
+summary b{font-size:17px}
+summary .question{font-size:15px;color:var(--gray)}
+summary .when{font-size:13px;color:var(--blue);text-align:right;white-space:nowrap}
+.discussion{padding:14px 28px 22px 54px}
+.discussion .why,.discussion .answer{display:grid;grid-template-columns:4.3em 1fr;gap:0 12px;font-size:15px}
+.discussion .why{color:var(--gray);margin-bottom:7px}
+.discussion .answer{margin-bottom:15px}
+.discussion .why b{color:var(--hot)}
+.discussion .answer b{color:var(--green)}
+.detailgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 33px}
+.detailgrid div{border-top:1px solid var(--border);padding:9px 0 0}
+.detailgrid dt{font-size:14px;font-weight:620;color:var(--blue);margin:0 0 3px}
+.detailgrid dd{font-size:15px}
+.detailgrid div:nth-child(2) dt{color:var(--green)}
+.when a{text-decoration:underline;text-underline-offset:4px;padding:5px 0;display:inline-block}
+.case-link{display:inline-block;font-size:14px;margin-top:12px}
+#days{--lesson-blue:var(--blue);--lesson-pale:var(--pale)}
+#days #p17-course{--blue:var(--lesson-blue);--pale:var(--lesson-pale);--line:var(--border);--soft:var(--gray);--teal:var(--green);--tint:color-mix(in srgb,var(--green) 6%,var(--background));max-width:none;font:inherit;padding:0}
+#days #p17-course .controls{width:100%;margin:0;border-color:var(--border);z-index:4}
+#days #p17-course .controls button{font-size:14px}
+#days #p17-course .controls button:is(:hover,[aria-current]){background:var(--pale);color:var(--blue)}
+#days #p17-course article section{padding:26px 0;scroll-margin-top:var(--lesson-nav-height,58px)}
+#days #p17-course article section:first-child{padding-top:10px}
+#days #p17-course article section:last-child{border-bottom:0;padding-bottom:0}
+#days #p17-course .day-title{font-size:clamp(19px,1.85vw,24px);line-height:1.42;font-weight:620;letter-spacing:-.01em}
+#days #p17-course .lesson-title{font-size:18px;margin:24px 0 9px}
+#days #p17-course table{font:inherit;font-size:15px;line-height:1.68;table-layout:fixed}
+#days #p17-course p.key{max-width:none}
+#days #p17-course p.key b{color:var(--green)}
+#days #p17-course li{padding-block:3px}
+#days #p17-course li::marker{color:var(--green)}
+#days #p17-course .jump{scroll-margin-top:var(--lesson-nav-height,58px)}
+@media(max-width:700px){
+ #days #p17-course .controls button{font-size:13px}
+ #days #p17-course .lesson-title{font-size:17px}
+ #days #p17-course article section{padding-block:22px}
+}
+#samples{margin:18px 0 24px}
+#samples summary{grid-template-columns:36px minmax(0,1fr) 22px}
+#samples .discussion{padding-top:0}
+#samples .detailgrid>div:last-child dt{color:var(--green)}
+#samples .links{font-size:14px;display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:12px}
+#samples details:target>summary{box-shadow:inset 3px 0 var(--blue)}
+#workflow-list details:target>summary{box-shadow:inset 3px 0 var(--blue)}
+.stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:28px 0 24px}
+.stages li{--tone:var(--blue);position:relative;display:grid;grid-template-rows:subgrid;grid-row:span 5;align-content:start;padding-right:24px}
+.stages li:nth-child(2){--tone:var(--hot)}
+.stages li:last-child{--tone:var(--green);padding-right:0}
+.stages li:not(:last-child)::before{content:"";position:absolute;top:6px;left:5px;right:0;border-top:1px solid var(--border)}
+.stages h3{position:relative;font-size:20px;line-height:1.45;margin:0 0 8px;padding-top:27px}
+.stages h3::before{content:"";position:absolute;top:1px;left:0;width:11px;height:11px;border-radius:50%;background:var(--tone);box-shadow:0 0 0 4px var(--background)}
+.stages h3 small{display:block;margin-bottom:5px;color:var(--tone);font-size:14px}
+.stages p{font-size:15px;padding:9px 0 10px}
+.stages p+p{border-top:1px solid var(--border)}
+.stages b{color:var(--tone);display:block;font-size:14px;margin-bottom:2px}
+.stages #archive-template{display:block;width:fit-content;margin-top:8px;color:var(--tone);font-size:14px}
+#systems .steps{margin-top:22px}
+#systems .steps>div{border-top:2px solid var(--blue);display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:9px}
+#systems .steps dt{font-size:18px;margin:0}
+#systems .steps dd b{display:block;color:var(--foreground);font-size:14px}
+#systems .steps a{font-size:14px}
+#systems .note{margin-top:20px}
+#services .scope{font-size:15px;margin-top:26px;padding:14px 18px;background:var(--pale)}
+#services .scope b{color:var(--blue)}
+footer{border-top:1px solid var(--border);margin-top:42px;padding:20px 0 45px;font-size:14px;color:var(--gray)}
+footer p{margin-bottom:8px}
+@media(max-width:960px){
+.steps{grid-template-columns:repeat(2,1fr)}
+summary{grid-template-columns:30px 1.15fr 1.7fr 104px 18px}
+.top nav .brand span:last-child{display:none}
+}
+@media(max-width:760px){
+.top nav{gap:0;justify-content:space-between;font-size:clamp(12px,3.4vw,14px)}
+.top nav .brand{display:none}
+.top nav a{padding:13px 0 11px}
+main,.top nav,footer{width:92%}
+header{padding:26px 0 15px}
+.part{margin-top:34px;padding-top:15px}
+.halves,.detailgrid{grid-template-columns:1fr}
+.halves{gap:7px}
+.steps{gap:12px}
+.stages{grid-template-columns:1fr;margin:22px 0 16px}
+.stages li{grid-row:auto;grid-template-rows:auto;padding:0 0 15px 24px}
+.stages li:not(:last-child)::before{left:5px;top:9px;bottom:0;border-top:0;border-left:1px solid var(--border)}
+.stages h3{padding-top:0;margin-bottom:2px}
+.stages h3::before{top:5px;left:-24px}
+.stages p{padding:6px 0 8px}
+summary{grid-template-columns:23px 1fr auto 18px;gap:5px 6px;padding:13px 2px}
+summary b{font-size:15px}
+summary .question{grid-column:2/5;grid-row:2;font-size:14px}
+summary .when{font-size:12px}
+.discussion{padding:12px 4px 20px}
+.when a{padding-block:6px}
+#samples summary{grid-template-columns:23px 1fr 18px}
+input,select{font-size:16px}
+}
+@media(max-width:560px){
+html{scroll-padding-top:100px}
+.top nav{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;font-size:clamp(13px,3.7vw,14px)}
+.top nav a{grid-column:span 2;padding:9px 0}
+}
+@media(max-width:465px){
+.steps{grid-template-columns:1fr}.steps>div{padding-top:8px}.subhead{font-size:18px}
+.discussion .why,.discussion .answer{grid-template-columns:1fr;gap:1px}
+#workflow-list summary{grid-template-columns:23px 1fr 20px}
+#workflow-list summary .question{grid-column:2/-1}
+#workflow-list summary .when{grid-area:3/2/4/4;text-align:left;font-size:13px}
+#workflow-list summary::after{grid-area:1/3}
+#workflow-list summary .when a{padding:4px 3px 3px 0}
+}
+@media print{
+@page{size:A4;margin:13mm}
+:root{color-scheme:light;--font-size-base:12px}
+body{font-size:10pt;color:#111;line-height:1.5}
+.top,button,.controls,.noprint{display:none!important}
+header{padding:4px 0 12px}
+header p{font-size:10pt}
+h1{font-size:21pt}
+.part{margin-top:6px;break-before:page}
+main,footer{width:100%}
+#park-pair .place{font-size:11px!important}
+#park-pair .shop b{font-size:12px!important}
+.steps dd,.halves p,td,th,summary .question,.discussion .why,.detailgrid dd,.note{font-size:9pt}
+.steps{grid-template-columns:repeat(4,1fr);gap:9px}
+.steps dt,summary b{font-size:10pt}
+.stages{margin:14px 0;break-inside:avoid}
+.stages h3{font-size:11pt;padding-top:18px}
+.stages h3 small,.stages p,.stages b,#services .scope,#services .steps strong,.discussion .answer{font-size:9pt}
+.stages p{padding:4px 0}
+.steps,.halves,details,tr,.key{break-inside:avoid}
+h2,h3,h4,summary{break-after:avoid}
+.discussion{padding:7px 4px 14px}
+#days #p17-course section:not(:first-child){break-before:page}
+#days #p17-course .controls{display:none}
+#days #p17-course{font-size:10pt}
+#days #p17-course td .jump{display:inline!important;color:inherit}
+#days #p17-course table{font-size:9pt}
+#days #p17-course .lesson-title{font-size:12pt}
+#days #p17-course .day-title{font-size:16pt}
+#samples .links{display:none}
+.detailgrid{gap:8px 20px}
+summary{grid-template-columns:26px 1.1fr 2fr 90px 0}
+summary .when{font-size:9pt}
+summary:after{display:none}
+}
+</style>
+<style>
+/* The commercial blueprint has four peer views. The course stays in the document flow. */
+#blueprints{--sky:var(--pale);--mint:color-mix(in srgb,var(--green) 7%,var(--background));--apricot:color-mix(in srgb,var(--hot) 8%,var(--background));--bp-top:52px;--bp-height:76px;--bp-gap:76px}
+#blueprints [hidden]{display:none!important}
+#blueprints .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.65;flex:none}
+.view-switch{display:grid;grid-template-columns:repeat(4,1fr);position:sticky;top:var(--bp-top);z-index:6;background:var(--background);border-block:1px solid var(--border);margin-bottom:22px}
+.view-switch a{display:flex;align-items:center;justify-content:center;gap:13px;padding:12px 4px;text-decoration:none;color:var(--gray);line-height:1.5;font-size:16px;font-weight:620;position:relative}
+.view-switch a+a:before{position:absolute;content:"";height:48%;left:0;border-left:1px solid var(--border)}
+.view-switch small{display:block;margin-top:1px;font-size:13px;color:var(--gray);font-weight:400}
+.view-switch a:hover,.view-switch a[aria-current]{background:var(--sky);color:var(--blue)}
+.view-switch a[aria-current]{box-shadow:inset 0 -3px var(--blue)}
+#blueprints .view-switch .ico{width:23px;height:23px}
+#blueprints :is(#park-pair,#ai-map,.view,.brow){scroll-margin-top:calc(var(--bp-top) + var(--bp-height) - var(--bp-gap) + 16px)}
+#explore{font-size:15px;line-height:1.65}
+#explore :is(h3,h4){line-height:1.45;margin:0}
+#explore h3{font-size:clamp(20px,1.8vw,24px)}
+#explore h4{font-size:19px}
+#explore p{color:var(--gray);text-wrap:pretty}
+#explore :where(section,div,button,article,aside,nav){min-width:0}
+#explore button{line-height:1.55;touch-action:manipulation}
+#explore .view-head{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:5px 15px;margin:30px 0 14px}
+#explore .view-head:first-child{margin-top:0}
+#explore .view-head p{margin-top:5px;font-size:14px}
+#explore .view-action,#explore a{color:var(--blue);font-size:14px}
+#explore .view-action{border:0;padding:4px 0;background:none;text-decoration:underline;text-underline-offset:4px}
+#explore .view-action:hover{text-decoration-thickness:2px}
+#explore .code{font:600 13px/1.6 ui-monospace,Menlo,var(--type);letter-spacing:.05em;color:var(--blue)}
+#explore .journey{display:grid;position:relative;grid-template-columns:20% 42% 38%;isolation:isolate;border-block:1px solid var(--border)}
+#links{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;z-index:-1;fill:none}
+#explore .entries{padding:21px 0 21px 4px}
+#explore .pick-label{font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:3px}
+#explore .pick-label small{font-weight:400;color:var(--gray)}
+#entries{display:grid;gap:7px}
+#entries .entry{display:flex;align-items:center;gap:11px;padding:8px 13px;min-height:45px;text-align:left;font-size:15px;font-weight:580}
+#entries .mini-arrow{visibility:hidden;margin-left:auto;font-size:17px}
+#entries .entry:hover{border-color:var(--blue)}
+#entries .entry[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--background)}
+#entries .entry[aria-pressed=true] .mini-arrow{visibility:visible}
+#explore .hub{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:14px;background:radial-gradient(ellipse closest-side,var(--apricot),transparent)}
+#explore .store{width:83%;max-width:355px;height:auto}
+#explore .hub .store-label{font-size:13px;color:var(--hot);font-weight:600;letter-spacing:.1em;margin-bottom:4px}
+#explore .hub h4{font-size:clamp(21px,2vw,26px);margin:3px 0 4px}
+#explore .hub h4 span{color:var(--hot)}
+#goods{max-width:23em;font-size:14px;text-wrap:balance}
+#explore .next{background:var(--mint);padding:20px clamp(15px,2.3vw,30px);display:flex;flex-direction:column;justify-content:center}
+#next .code{color:var(--green)}
+#next h4{margin:7px 0 17px;font-size:clamp(18px,1.62vw,21px)}
+#next .path{list-style:none;padding:0}
+#next .path li{padding:0 0 14px 23px;position:relative;font-size:14px}
+#next li:last-child{padding-bottom:0}
+#next li:not(:last-child):before{content:"";position:absolute;left:4px;top:10px;bottom:-9px;border-left:1px dashed var(--green)}
+#next li:after{content:"";position:absolute;left:0;top:7px;width:7px;height:7px;border:1px solid var(--green);background:var(--background);border-radius:50%}
+#next li:last-child:after{border-color:var(--hot);background:var(--hot)}
+#next li p{margin-top:2px}
+#explore .rule{display:flex;align-items:flex-start;gap:8px;font-size:13px;margin-top:11px;color:var(--gray)}
+#explore .rule .ico{color:var(--green);width:17px}
+#explore .stageView{border-block:1px solid var(--border)}
+#explore .stepbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--sky)}
+#explore .stepbar button{display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--gray);gap:8px;position:relative;padding:10px 9px;min-height:51px;border:none;border-radius:0;background:transparent}
+#explore #steps button:not(:last-child):after{content:"→";position:absolute;right:1px;color:var(--gray)}
+#explore .stepbar button:hover{color:var(--blue)}
+#explore .stepbar [aria-pressed=true]{color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,transparent);box-shadow:inset 0 -2px}
+#work{padding:20px 0}
+#explore .sys{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+#explore .sys article{border-left:1px solid var(--border);padding-left:16px;font-size:14px}
+#explore .sys article:first-child{border:none;padding:0}
+#explore .sys h4{display:flex;align-items:center;gap:7px;font-size:15px;margin-bottom:5px;color:var(--blue)}
+#explore :is(.trades,.lanes){display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:18px}
+#explore :is(.trade,.lanes article,.transfer){background:var(--mint);padding:13px 17px;font-size:14px}
+#explore :is(.trade b,.lanes h4,.transfer b){color:var(--green);display:block;margin-bottom:4px;font-size:15px}
+#explore :is(.trade:last-child,.lanes article:last-child){background:var(--apricot)}
+#explore :is(.trade:last-child b,.lanes article:last-child h4){color:var(--hot)}
+#explore .bizchips{display:flex;align-items:center;gap:6px 9px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--gray)}
+#explore .bizchips button{color:var(--blue);padding:4px 9px;font-size:13px}
+#explore .bizchips button:after{content:" ↗"}
+#matrix{border-block:1px solid var(--border)}
+#explore .bgrid{display:grid;grid-template-columns:1.18fr repeat(4,1fr);font-size:14px}
+#explore .bgrid>*{padding:13px 12px}
+#explore .bhdr{color:var(--blue);background:var(--sky);font-weight:600}
+#explore .brow+.brow{border-top:1px solid var(--border)}
+#explore .brow .cell{align-content:center;color:var(--gray);line-height:1.55}
+#explore .cell small{display:none}
+#explore .brow button{display:flex;align-items:center;gap:8px;text-align:left;border:none;border-radius:0;background:transparent;font-weight:620}
+#explore .brow button:after{content:"＋";margin-left:auto;color:var(--blue);font-size:17px}
+#explore .brow.open button:after{content:"−"}
+#explore .brow.open{background:var(--sky)}
+#explore .brow button:hover,#explore .brow.open button{color:var(--blue)}
+#explore .expanded{grid-column:1/-1;padding:0 12px 14px}
+#explore .expanded>div{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:12px 24px;padding:14px 18px;background:var(--background)}
+#explore .expanded b{display:block;color:var(--blue);margin-bottom:3px}
+#explore .expanded p:first-child b{color:var(--green)}
+#explore .expanded p:nth-child(2) b{color:var(--hot)}
+#explore .expanded .row-links{display:flex;gap:6px 18px;flex-wrap:wrap;grid-column:1/-1}
+#explore .linebox{border-top:1px solid var(--border);padding-top:15px;font-size:14px}
+#explore .prep{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 30px}
+#explore .prep h4{font-size:16px;color:var(--blue);margin-bottom:5px}
+#explore .lanes p+p{margin-top:6px}
+#explore .lane-foot{margin-top:15px;display:grid;gap:8px}
+#explore .lane-foot strong{margin-right:10px;color:var(--foreground)}
+#explore details{margin-top:17px;border-block:1px solid var(--border)}
+#explore summary{display:flex;justify-content:space-between;color:var(--blue);padding:12px 6px;font-weight:600;font-size:15px}
+#explore details>p{margin:12px 5px}
+#explore .chain{display:grid;grid-template-columns:1fr 5fr;align-items:center;gap:13px;border-top:1px solid var(--border);padding:16px 3px}
+#explore .chain:last-child{border-bottom:1px solid var(--border)}
+#explore .chain h4{display:flex;gap:8px;align-items:center;color:var(--blue);font-size:16px}
+#explore .chain:nth-child(2) h4{color:var(--green)}
+#explore .chain:last-child h4{color:var(--hot)}
+#explore .chain ol{display:flex;align-items:center;justify-content:space-between;gap:7px;list-style:none;padding:0;font-size:14px}
+#explore .chain li:not(:last-child){display:flex;flex:1;justify-content:space-between;align-items:center;gap:5px}
+#explore .chain li:not(:last-child):after{content:"→";color:var(--blue);margin-right:4px}
+#explore #casesTab{grid-template-columns:repeat(3,1fr)}
+#explore .case-top{background:var(--apricot);color:var(--hot);padding:12px 16px;margin:16px 0 4px;font-weight:600}
+#caseBody section{display:grid;grid-template-columns:10em 1fr;gap:6px 18px;font-size:15px;padding:14px 0}
+#caseBody section+section{border-top:1px solid var(--border)}
+#caseBody section h4{color:var(--blue);font-size:15px}
+#caseBody section:nth-of-type(2) h4{color:var(--green)}
+#caseBody>a{display:inline-block;margin-bottom:15px}
+#explore table{table-layout:fixed;width:100%;border-collapse:collapse;font-size:14px;text-align:left}
+#explore th,#explore td{padding:11px;vertical-align:top;border-bottom:1px solid var(--border)}
+#explore thead{color:var(--blue)}
+#explore tr>*:first-child{width:16%}
+#explore .data-guide>p{font-size:13px;margin:10px}
+#explore .transfer{margin-top:23px}
+@media(max-width:1000px){
+ #explore .journey{grid-template-columns:42% 58%}
+ #explore .entries{grid-column:1/-1;border-bottom:1px solid var(--border);padding:13px 0}
+ #entries{grid-template-columns:repeat(6,1fr)}
+ #entries .entry{flex-direction:column;padding:8px 2px;gap:4px;font-size:14px}
+ #entries .mini-arrow,#links{display:none}
+ #explore .store{width:96%}
+ #explore .bgrid>*{padding:11px 7px}
+ #explore .chain{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:800px){
+ .view-switch a{gap:7px;font-size:15px}
+ .view-switch small{font-size:12px}
+ #explore .sys{grid-template-columns:1fr 1fr;gap:13px}
+ #explore .sys article:nth-child(odd){border:none;padding:0}
+ #explore .stepbar button{font-size:14px;padding-inline:7px;gap:4px}
+ #explore .bhdr{display:none}
+ #explore .brow{grid-template-columns:1fr 1fr;gap:0 12px;padding:0 8px 12px}
+ #explore .brow button{grid-column:1/-1;padding:12px 0 3px;font-size:15px}
+ #explore .brow .cell{padding:6px 0 3px;align-content:start}
+ #explore .cell small{display:block;font-size:13px;font-weight:600;color:var(--blue);margin-bottom:2px}
+ #explore .expanded{padding:10px 0 0}
+ #explore .expanded>div{grid-template-columns:1fr;gap:10px}
+ #explore .prep{gap:16px}
+ #explore .chain ol{font-size:13px;gap:4px}
+}
+@media(max-width:715px){
+ .view-switch small{display:none}
+ #explore .view-head{margin-top:20px}
+ #explore .view-head h4{font-size:17px}
+ #explore .view-head p{font-size:14px}
+ #explore .journey{grid-template-columns:1fr}
+ #entries{grid-template-columns:repeat(3,1fr)}
+ #entries .entry{flex-direction:row;justify-content:center;gap:5px;min-height:40px}
+ #explore .hub{display:grid;grid-template-columns:42% 1fr;grid-template-rows:auto auto auto;align-items:center;justify-items:start;text-align:left;padding:14px 3px;gap:3px 10px}
+ #explore .store{grid-area:1/1/4/2;max-width:196px;justify-self:center}
+ #explore .hub .store-label{align-self:end;margin:0;font-size:12px}
+ #explore .hub h4{font-size:19px;margin:0}
+ #goods{align-self:start;font-size:13px;text-wrap:pretty}
+ #explore .next{padding:15px}
+ #next h4{margin:4px 0 10px}
+ #next .path li{padding:0 0 10px 19px}
+ #next .path li:last-child{padding:0 0 0 19px}
+ #explore #steps{grid-template-columns:repeat(2,1fr)}
+ #explore #steps button:after{display:none}
+ #explore .stepbar button{min-height:43px;padding:8px 5px}
+ #explore :is(.trades,.prep,.lanes){grid-template-columns:1fr;gap:10px}
+ #explore .trade,#explore .lanes article{padding:12px 14px}
+ #explore .sys h4{gap:5px;font-size:14px}
+ #explore .sys article{padding-left:10px}
+ #explore .chain ol{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:5px;font-size:14px}
+ #explore .chain li:not(:last-child){flex:none}
+ #explore .chain{padding-block:12px}
+ #caseBody section{grid-template-columns:1fr;font-size:14px}
+ #explore :is(table,tbody,tr,th,td){display:block;width:100%;border:none}
+ #explore .data-guide thead{display:none}
+ #explore .data-guide th{width:100%;background:var(--sky);padding:7px}
+ #explore .data-guide td{padding:5px;display:grid;grid-template-columns:3.1em 1fr}
+ #explore .data-guide td:before{content:attr(data-label);color:var(--green);font-weight:600}
+}
+@media(max-width:560px){
+ #blueprints{--bp-gap:100px;--bp-top:88px}
+ #blueprints .view-switch .ico{width:17px;height:17px}
+ .view-switch{margin-bottom:17px}
+ .view-switch a{flex-direction:column;gap:3px;padding:8px 1px;font-size:clamp(12px,3.4vw,14px)}
+ #explore .view-head h3{font-size:20px}
+ #entries .entry{font-size:13px;gap:4px}
+ #entries .ico{width:16px;height:16px}
+ #explore .rule{font-size:12px}
+ #explore .expanded>div{padding:12px 10px}
+ #caseBody .case-top{font-size:14px}
+ #explore #casesTab button{font-size:13px;text-wrap:balance}
+}
+@media(max-width:365px){
+ #explore .sys h4 .ico,#entries .ico{display:none}
+ #explore .hub h4{font-size:17px}
+ #explore .stepbar button{font-size:13px;padding-inline:3px}
+}
+@media print{
+ .view-switch,#explore .view-head a,#explore .view-action,#explore .bizchips{display:none}
+ #explore .entry[aria-pressed=true],#explore .stepbar [aria-pressed=true]{display:flex!important;color:var(--foreground)!important;background:transparent!important}
+ #explore .entry[aria-pressed=false],#explore .stepbar [aria-pressed=false]{display:none!important}
+ #explore .stepbar,#explore #steps,#explore #casesTab,#entries{grid-template-columns:1fr}
+ #explore .entry .mini-arrow,#explore .stepbar button:after,#explore .brow button:after{display:none}
+ #explore :is(.brow,.case-top,.trade,.prep,.chain,#work){break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="top" id="p17-nav"><nav aria-label="规划章节"><div class="brand"><span class="disc" aria-hidden="true"></span><span>1701 音乐公园</span></div>
+<a href="#blueprints" aria-current="location">业务蓝图</a><a href="#systems">四个数据库</a><a href="#workflows">痛点与解法</a><a href="#days">课程规划</a><a href="#tests">实操验收</a><a href="#services">分阶段落地</a>
+</nav></div>
+<main>
+<section id="blueprints" aria-labelledby="blueprints-heading">
+<header>
+<div class="eyebrow">南京　/　AI 培训与落地服务方案</div>
+<h1>1701 音乐公园业务蓝图与 AI 实战课程规划</h1>
+<p>1701 通过音乐内容吸引乐迷，靠演出和日常活动带动到访，以音乐商店为核心促进消费与复购。引入 AI 后，一份核准的艺人资料就能同时用于多渠道宣发、周边选品和客服答疑。</p>
+</header>
+<h2 class="part-title" id="blueprints-heading"><span>Part 1</span> 业务蓝图</h2>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
+<defs>
+<symbol id="u-person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></symbol>
+<symbol id="u-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="u-report" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-4m5 4V5m5 11V9"/></symbol>
+<symbol id="u-compare" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M12 4v16M5 9h4m-4 3h3m7-3h4m-4 3h4m-4 3h3"/></symbol>
+<symbol id="u-ticket" viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zM15 5v3m0 3v2m0 3v3M6 10h5m-5 4h3"/></symbol>
+<symbol id="u-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><circle cx="12" cy="12" r="3"/><path d="M5.7 12A6.3 6.3 0 0 1 12 5.7M18.3 12a6.3 6.3 0 0 1-6.3 6.3"/></symbol>
+<symbol id="u-coffee" viewBox="0 0 24 24"><path d="M3 8h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 9h2a3 3 0 0 1 0 6h-2M3 22h17M7 5c2-2-2-2 0-4m5 4c2-2-2-2 0-4"/></symbol>
+<symbol id="u-school" viewBox="0 0 24 24"><path d="M2 8l10-5 10 5-10 5zm4 2v6q6 5 12 0v-6m4-2v8"/></symbol>
+<symbol id="u-gift" viewBox="0 0 24 24"><path d="M4 11h16v10H4zM2 7h20v4H2zM12 7v14m0-14C0 8 6-4 12 7c12 1 6-11 0 0Z"/></symbol>
+<symbol id="u-group" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.6"/><path d="M2 20a7 7 0 0 1 14 0M15 4a3.4 3.4 0 0 1 0 6.6M17 14q5 1 5 6"/></symbol>
+<symbol id="u-book" viewBox="0 0 24 24"><path d="M2 4q5-1 10 2 5-3 10-2v15q-5-1-10 2-5-3-10-2zM12 6v15"/></symbol>
+<symbol id="u-base" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></symbol>
+<symbol id="u-tasks" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="2"/><rect x="8" y="2" width="8" height="5" rx="1" fill="var(--background)"/><path d="M8 14l3 3 5-6"/></symbol>
+<symbol id="u-lock" viewBox="0 0 24 24"><path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6"/></symbol>
+<symbol id="u-loop" viewBox="0 0 24 24"><path d="M21 11A9 9 0 1 0 19 18M21 5v6h-6"/></symbol>
+</defs>
+</svg>
+<nav class="view-switch" aria-label="切换业务蓝图视角" hidden>
+<a href="#park-pair" aria-controls="park-pair" aria-current="location"><svg class="ico" aria-hidden="true"><use href="#u-compare"/></svg><span>蓝图对照<small>原有业务与 AI 分工</small></span></a>
+<a href="#people" aria-controls="people"><svg class="ico" aria-hidden="true"><use href="#u-person"/></svg><span>用户视角<small>6 个乐迷入口</small></span></a>
+<a href="#business" aria-controls="business"><svg class="ico" aria-hidden="true"><use href="#u-grid"/></svg><span>业务视角<small>8 项业务与 4 套系统</small></span></a>
+<a href="#manage" aria-controls="manage"><svg class="ico" aria-hidden="true"><use href="#u-report"/></svg><span>管理者视角<small>3 个跨岗协作场景</small></span></a>
+</nav>
+<div id="park-pair" lang="zh-CN">
+<style>
+#park-pair{--b:var(--background);--f:var(--foreground);--c1:var(--viz-series-1);--c2:var(--viz-series-2);--coral:color-mix(in srgb,var(--c2) 58%,var(--red));--ink:color-mix(in srgb,var(--c1) 51%,var(--f));--line:color-mix(in srgb,var(--c1) 77%,var(--f));--sun:color-mix(in srgb,var(--coral) 10%,var(--b));--hot:color-mix(in srgb,var(--coral) 65%,var(--f));--edge:color-mix(in srgb,var(--f) 48%,var(--b));--shade:color-mix(in srgb,var(--f) 6%,var(--b));--ice:color-mix(in srgb,var(--c1) 9%,var(--b));--soft:color-mix(in srgb,var(--f) 79%,var(--b));--greenline:color-mix(in srgb,var(--viz-series-6) 63%,var(--f));font-size:var(--font-size-base,14px);line-height:1.55;color:var(--f);container-type:inline-size}
+#park-pair *{box-sizing:border-box;min-width:0}
+#park-pair .maps{display:grid;grid-template-columns: .94fr 1.06fr;gap:0 clamp(18px,2.6vw,38px)}
+#park-pair .track{position:relative;display:grid;grid-template-rows:auto 1fr 34px auto auto 1fr 1fr auto;text-align:center;padding:0 18px 0 1px}
+#park-pair .track h3,#park-pair .ai-heading h3{font-size:1.24em;line-height:1.45;font-weight:630;text-align:left;color:var(--ink);margin:0}
+#park-pair .track h3{border-top:2px solid var(--line);padding:14px 0 13px}
+#park-pair .track h3 small{display:block;font-size:.76em;font-weight:400;color:var(--soft);margin-top:7px}
+#park-pair .jump-ai{display:none}
+#park-pair .ai-map{--wash:color-mix(in srgb,var(--green) 7%,var(--b));--wire:color-mix(in srgb,var(--green) 72%,var(--b));--accent:light-dark(#ae411d,#ff9978);border-top:2px solid var(--green);text-align:center;display:flex;flex-direction:column;line-height:1.6}
+#park-pair .ai-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:9px 12px;padding:10px 0 0}
+#park-pair .ai-heading h3{color:var(--green)}
+#park-pair .ai-heading [role=group]{display:flex;background:var(--wash);padding:3px;gap:3px;border-radius:7px}
+#park-pair .ai-heading button{font:560 13px/1.55 var(--type);padding:4px 9px;border:0;border-radius:5px;color:var(--greenline);background:transparent}
+#park-pair .ai-heading button[aria-pressed=true]{background:var(--green);color:var(--b)}
+#park-pair .ai-heading button:hover{text-decoration:underline;text-underline-offset:4px}
+#park-pair .ai-map[data-mode=guided] .auto,#park-pair .ai-map[data-mode=auto] .guided{display:none}
+#park-pair .ai-caption{font-size:.93em;color:var(--soft);text-align:left;padding:6px 0 13px}
+#ai-flow{--spacing:23px;position:relative;padding-right:17px;flex:1;display:grid;gap:var(--spacing)}
+#ai-flow p{font-size:.936em;color:var(--soft);margin-top:3px;text-wrap:pretty}
+#ai-flow b{display:block;font-size:1.04em;color:var(--greenline)}
+#ai-flow :is(.origin,.feedback,.store-flow){position:relative;display:grid;align-content:center;padding:11px 13px;background:var(--wash)}
+#ai-flow .branches{display:grid;grid-template-columns:1fr 1fr;position:relative;align-items:stretch}
+#ai-flow .branches>div{position:relative;padding:6px 11px 7px;align-content:center}
+#ai-flow .branches>div+div{border-left:1px solid var(--border)}
+#ai-flow .branches b{font-size:.88em;color:var(--gray);font-weight:520;margin:0 0 1px}
+#ai-flow .branches strong{font-size:1.09em;color:var(--green)}
+#ai-flow .store-flow{background:var(--sun);border-block:1.5px solid var(--coral);padding-block:12px}
+#ai-flow .store-flow b{font-size:1.25em;color:var(--accent)}
+#ai-flow .chain{display:flex;align-items:center;justify-content:center;gap:4px clamp(4px,1cqw,13px);padding:5px 0 2px;font-size:1em;line-height:1.5}
+#ai-flow .chain i{font:500 1.2em/1 var(--type);color:var(--accent)}
+#ai-flow .chain strong{color:var(--accent);font-size:1.075em}
+#ai-flow .branches:before,#ai-flow .branches:after{content:"";position:absolute;width:50%;left:25%;height:calc(var(--spacing) * .5);border:1.5px solid var(--wire);border-bottom:0;top:calc(var(--spacing) * -.5)}
+#ai-flow .branches:after{top:100%;transform:scaleY(-1)}
+#ai-flow :is(.origin,.store-flow):after,#ai-flow :is(.store-flow,.feedback):before{position:absolute;content:"";left:50%;top:100%;height:calc(var(--spacing) * .5 + 2px);border-left:1.5px solid var(--wire)}
+#ai-flow :is(.store-flow,.feedback):before{top:auto;bottom:100%}
+#ai-flow .branches>div:before,#ai-flow .branches:after{pointer-events:none}
+#ai-flow .branches>div:before,#ai-flow :is(.feedback,.store-flow)>div:not([hidden]):before{content:"";position:absolute;left:50%;top:-5px;width:6px;height:6px;transform:translateX(-40%) rotate(45deg);border:solid var(--wire);border-width:0 1.5px 1.5px 0}
+#ai-flow:after{content:"";position:absolute;inset:34px 3px 34px calc(100% - 17px);border:1.5px dashed var(--wire);border-left:none}
+#ai-flow:before{content:"";position:absolute;left:calc(100% - 17px);top:31px;width:6px;height:6px;transform:rotate(45deg);border:solid var(--wire);border-width:0 0 1.5px 1.5px}
+#park-pair .ai-foot{padding-top:9px;color:var(--greenline);font-size:.91em}
+#park-pair .ai-foot span{font-size:1.15em}
+@container(max-width:998px){
+ #park-pair .ai-heading button{padding:4px 6px;font-size:12px}
+ #park-pair .ai-heading{gap:7px}
+ #ai-flow .branches>div{padding-inline:8px}
+}
+@container(max-width:890px){
+ #park-pair .maps{grid-template-columns:1fr;gap:25px}
+ #park-pair .track{grid-template-rows:auto auto 30px auto auto auto auto auto}
+ #park-pair .jump-ai{display:block;float:right;font:500 14px/1.7 var(--type);margin:2px 0 4px 8px}
+ #park-pair .ai-heading button{padding:5px 10px;font-size:13px}
+ #ai-flow .branches>div{padding-inline:14px}
+}
+@container(max-width:485px){
+ #park-pair .ai-heading button{padding:5px 8px}
+ #park-pair .ai-heading [role=group]{width:100%}
+ #park-pair .ai-heading button{flex:auto}
+ #park-pair .ai-caption{padding-top:8px}
+ #ai-flow .branches>div{padding-inline:6px}
+ #ai-flow .branches strong{font-size:1em}
+ #ai-flow p{font-size:13px;text-align:left}
+ #ai-flow .chain{display:grid;grid-template-columns:minmax(4em,1fr) auto 1.7fr auto minmax(4em,1fr);font-size:clamp(12px,3.95cqw,14px);gap:2px}
+ #ai-flow :is(.origin,.feedback,.store-flow){padding:10px 8px}
+ #ai-flow .chain i{font-size:1em}
+ #ai-flow .chain strong{font-size:1em;text-wrap:balance}
+ #ai-flow .chain span{white-space:nowrap}
+ #ai-flow .store-flow p{text-align:center}
+ #park-pair .track :is(.entry,.end,.user){text-wrap:balance}
+}
+@media print{
+ #park-pair .maps{grid-template-columns:.94fr 1.06fr;gap:16px}
+ #park-pair .track{grid-template-rows:auto 1fr 30px auto auto 1fr 1fr auto}
+ #park-pair .jump-ai,#park-pair .ai-heading [role=group]{display:none}
+ #ai-flow .branches>div{padding-inline:4px}
+ #ai-flow .chain{font-size:11px}
+ #park-pair .ai-caption .guided:before{content:"一期 · 半自动化　"}
+ #park-pair .ai-caption .auto:before{content:"陪跑后 · 部分全自动　"}
+}
+#park-pair .track b{display:block;font-weight:600;font-size:1.03em;color:var(--f);margin-bottom:2px}
+#park-pair .track .entry,#park-pair .track .user,#park-pair .track .end{display:flex;flex-direction:column;justify-content:center;padding:10px 6px;line-height:1.6;color:var(--soft)}
+#park-pair .entry{background:var(--ice)}
+#park-pair .track .entry b,#park-pair .track .user b{color:var(--ink)}
+#park-pair .fork{height:31px}
+#park-pair .places{display:grid;grid-template-columns:28% 44% 28%;align-items:stretch}
+#park-pair .place{font-size:.92em;padding:0 2px 8px;color:var(--soft)}
+#park-pair .place .art{display:block;stroke:var(--edge);stroke-width:.96;fill:var(--b);width:100%;height:107px;margin:0 auto 4px}
+#park-pair .place .art *{vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+#park-pair .place:first-child .art,#park-pair .place:last-child .art{width:85%}
+#park-pair .place b{font-size:1.09em}
+#park-pair .place.shop{background:var(--sun);border-bottom:2px solid var(--coral)}
+#park-pair .shop b{color:var(--hot);font-size:1.22em}
+#park-pair .partners{align-content:center;padding:8px 4px;font-size:.92em;color:var(--soft);border-bottom:1px solid var(--border)}
+#park-pair .track .user{border-bottom:1px solid var(--border);margin-top:21px}
+#park-pair .track .end{margin-top:22px;background:color-mix(in srgb,var(--viz-series-6) 8%,var(--b))}
+#park-pair .track .end b{color:var(--greenline)}
+#park-pair .foot{font-size:.91em;color:var(--soft);padding-top:9px;align-content:center}
+#park-pair .routes{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+@container (max-width:460px){#park-pair .track{padding-right:14px}#park-pair .places{grid-template-columns:1fr;gap:16px;padding-left:11px}#park-pair .place{padding:3px;display:grid;grid-template-columns:42% 1fr;align-items:center}#park-pair .place .art{height:auto;max-height:98px;margin:0 auto}#park-pair .place:first-child .art,#park-pair .place:last-child .art{width:83%}#park-pair .fork{height:17px}#park-pair .track{grid-template-rows:auto auto 19px auto auto auto auto auto}}
+</style>
+<div class="maps">
+<section class="track">
+<h3><a href="#ai-map" class="jump-ai">看 AI 分工 ↓</a>原有业务蓝图<small>乐迷从哪里来、在哪里消费、为什么会再来？</small></h3>
+<div class="entry"><b>艺人资料、品牌内容与乐迷获客</b>整理艺人介绍，发布巡演预告、商店上新和本地生活推荐<br>公众号与社群 · 高校、达人、好友计划</div>
+<div class="fork"></div>
+<div class="places">
+<div class="place"><svg class="art" viewBox="0 0 164 104" aria-hidden="true">
+    <path d="M9 66L60 40 155 62 104 91Z" fill="var(--ice)"/>
+    <path d="M9 66L104 91 155 62V66L104 95 9 70Z" fill="var(--shade)"/><path d="M104 91v4"/>
+    <path d="M26 54L51 41V8L26 21Z" fill="var(--shade)"/><path d="M51 41L139 62V29L51 8Z"/>
+    <path d="M62 18L130 34V57L62 41Z" fill="var(--ice)" stroke="var(--line)"/>
+    <path d="M71 36v4m5-8v11m5-8v6m6-13v18m5-13v11m5-7v6m6-8v12m5-8v6m5-4v5m5-6v9" stroke="var(--ink)" stroke-width="2" fill="none"/>
+    <path d="M26 21L112 44 139 29 51 8Z" fill="var(--shade)"/>
+    <path d="M26 21V58M30 22V59M26 24l4 5-4 5 4 5-4 5 4 5-4 5M112 44V78M116 42V76M112 47l4 4-4 6 4 4-4 6 4 4-4 5" fill="none"/>
+    <path d="M26 21L112 44V48L26 25Z"/>
+    <path d="M42 30v4m15 0v4m15 0v4m15 0v4m14 0v4" stroke="var(--ink)" stroke-width="2.6"/>
+    <path d="M36 43l9 2v15l-9-2Zm60 15 8 2v14l-8-2Z" fill="var(--shade)"/><path d="M36 43l4-2 9 2-4 2m0 15 4-2V43M96 58l4-2 8 2-4 2m0 14 4-2V58" fill="none"/>
+    <path d="M45 73l-5 3 30 8 5-3M40 76v3l30 8 5-3v-3m-5 3v3" fill="var(--shade)"/>
+    <g stroke="var(--ink)" stroke-width="1.25" fill="var(--ice)"><circle cx="55" cy="53" r="3"/><circle cx="68" cy="56" r="3"/><circle cx="82" cy="60" r="3"/><path d="M49 64v-3q5-8 11 1v5m2 1v-5q6-7 12 1v7m2 0v-4q6-7 12 1v6"/></g>
+   </svg><div><b>Livehouse</b>售票巡演与场租<br>周边预订与自提</div></div>
+<div class="place shop"><svg class="art" viewBox="0 0 224 142" aria-hidden="true">
+    <path d="M6 97L78 60 217 93 145 134Z" fill="var(--sun)" stroke="var(--coral)"/>
+    <path d="M6 97v3l139 37 72-41v-3l-72 41ZM145 134v3" fill="var(--shade)"/>
+    <path d="M33 90V28L147 57V120Z" fill="var(--b)"/><path d="M147 57L186 36V98L147 120Z" fill="var(--shade)"/>
+    <path d="M31 28L72 6 188 35 147 58Z" fill="var(--b)"/>
+    <path d="M31 28L147 58 188 35V41L147 64 31 34Z" fill="var(--sun)"/><path d="M147 58v6"/>
+    <path d="M41 54L96 68V99L41 84ZM103 70L134 78V115L103 107Z" fill="var(--ice)"/>
+    <path d="M118 74V111M111 90v6m13-3v6M41 76l55 14M70 62v30" fill="none"/>
+    <path d="M46 62l5-2 5 3 4-1 6 5-3 5-3-2v9l-10-2v-9l-3 1Z" fill="var(--b)"/>
+    <g transform="matrix(1 .25 0 1 73 69)">
+     <rect width="19" height="18" fill="var(--sun)"/><circle cx="10" cy="9" r="7" fill="var(--ink)" stroke="none"/><circle cx="10" cy="9" r="2.5" stroke="none"/>
+    </g>
+    <path d="M32 36L147 65 137 76 22 47Z" fill="var(--b)" stroke="var(--hot)"/>
+    <path d="M32 36L45 39 35 50 22 47ZM58 42L71 46 61 57 48 53ZM84 49L97 52 87 63 74 60ZM110 56L123 59 113 70 100 67ZM136 62L147 65 137 76 126 73Z" fill="var(--coral)" stroke="none"/>
+    <path d="M22 47v5l115 29v-5ZM137 76l10-11v5l-10 11Z" fill="var(--sun)" stroke="var(--hot)"/>
+    <path d="M153 70L180 55V87L153 102Z" fill="var(--b)"/>
+    <g transform="matrix(1 -.55 0 1 166.5 78)" stroke="var(--hot)"><circle r="10" fill="var(--coral)"/><circle r="5" fill="var(--b)"/><circle r="1.5" fill="var(--hot)"/></g>
+    <g transform="matrix(1 .19 0 1 102 31)">
+     <circle r="25" fill="var(--ink)" stroke="var(--ink)"/>
+     <g fill="none" stroke="var(--ice)" stroke-width=".65"><circle r="21.5"/><circle r="18.5"/><circle r="15.5"/><path d="M-17 5L-10 3M10-3L17-5" stroke-width="1.6"/></g>
+     <circle r="9" fill="var(--coral)" stroke="var(--sun)"/><circle r="2.2" stroke="none"/>
+    </g>
+    <path d="M25 78l18 5 5 22-18-5ZM43 83l10-5 4 22-9 5ZM25 78l10-5 18 5-10 5Z" fill="var(--b)"/>
+    <path d="M31 83v-8c0-10 10-8 10 3v7M38 75c1-8 10-6 10 3" fill="none"/>
+    <path d="M33 89v4m4-7v12m4-9v6" stroke="var(--hot)" stroke-width="1.9"/>
+    <path d="M166 113l4-23 17 4-4 23ZM187 94l6 18-10 5" fill="var(--b)"/>
+    <path d="M173 96l10 3m-11 2 9 3m-10 2 6 2" stroke="var(--hot)" fill="none"/>
+   </svg><div><b>1701 音乐商店</b>商城直购、门店零售<br>唱片、服饰、文创、乐器</div></div>
+<div class="place"><svg class="art" viewBox="0 0 164 104" aria-hidden="true">
+    <path d="M7 65L63 36 156 59 99 91Z" fill="var(--ice)"/>
+    <path d="M7 65v4l92 26 57-32v-4L99 91ZM99 91v4" fill="var(--shade)"/>
+    <path d="M36 47V8L124 30V69Z"/><path d="M36 8l4-2 88 22-4 2ZM124 30l4-2v39l-4 2Z" fill="var(--shade)"/>
+    <path d="M43 15l34 9v24l-34-9ZM82 25l34 8v24l-34-8Z" fill="var(--ice)"/>
+    <path d="M47 32l7-7 6 8 7-3 6 7m15 1 21 5m-21 0 13 3" stroke="var(--ink)" stroke-width="1.4" fill="none"/>
+    <path d="M44 46L54 40 119 57 109 63Z" fill="var(--shade)"/><path d="M44 46v17l65 17V63Z"/><path d="M109 63l10-6v17l-10 6Z" fill="var(--shade)"/>
+    <path d="M47 50l60 16m-27-7v13" fill="none"/>
+    <path d="M27 66v9m14-5v10m13-7v10" stroke-width="1.4"/>
+    <ellipse cx="40" cy="64" rx="22" ry="7"/><path d="M29 50v10c0 6 15 6 15 0V50Zm15 4c7-3 7 7 0 6"/>
+    <ellipse cx="36.5" cy="50" rx="7.5" ry="3"/><ellipse cx="36.5" cy="50" rx="5.3" ry="1.8" fill="var(--ink)" stroke="none"/>
+    <path d="M34 44c2-3-3-5 0-9m5 10c3-4-3-4 0-8" fill="none" stroke="var(--line)"/>
+    <path d="M120 54l3 14c0 4 14 4 14 0l3-14Z"/><ellipse cx="130" cy="54" rx="10" ry="3"/>
+    <g fill="var(--ice)" stroke="var(--ink)"><path d="M130 55q-19-9-14-22 12 3 14 22Zm0 0q-4-26 7-32 6 15-7 32Zm0 0q7-19 19-16-1 13-19 16Z"/></g>
+   </svg><div><b>文化客厅</b>咖啡酒水、听歌<br>日常活动与出租</div></div>
+</div>
+<div class="partners">品牌与商场 · 赞助、音乐市集、联名定制</div>
+<div class="user"><b>从观众、顾客到愿意再来的乐迷</b>入场、自提、点单或结账时自愿加企微或入会<br>按偏好与授权发送演出邀请、上新和到货提醒</div>
+<div class="end"><b>经营复盘 → 下一轮内容与选品</b>按乐队和场次看上座、酒水、周边与商店消费<br>平日零售单列，获授权的现场素材用于下一轮传播</div>
+<div class="foot">经营目标 · 在南京验证，再向其他城市复制</div>
+<svg class="routes" aria-hidden="true"></svg>
+</section>
+<section id="ai-map" class="ai-map" aria-labelledby="ai-map-title" data-mode="guided">
+<div class="ai-heading">
+<h3 id="ai-map-title">引入 AI 后的业务蓝图</h3>
+<div role="group" aria-label="切换 AI 分工">
+<button type="button" aria-pressed="true" aria-controls="ai-flow" data-view="guided">一期 · 半自动化</button>
+<button type="button" aria-pressed="false" aria-controls="ai-flow" data-view="auto">陪跑后 · 部分全自动</button>
+</div>
+</div>
+<p class="ai-caption" aria-live="polite"><span class="guided">员工发起任务，AI 整理资料、起草内容，各岗审核后执行。</span><span class="auto">授权接入后，系统按规则触发任务。AI 自动处理常规步骤，异常转人工。</span></p>
+<div id="ai-flow">
+<div class="origin">
+<div class="guided"><b>艺人资料 + 场次单 → AI 分开建档</b><p>长期简介可复用，单场时间和授权逐项核对。统筹核准后，各岗共用。</p></div>
+<div class="auto"><b>新资料入库 → AI 自动查重、归类、比对版本</b><p>已核准的资料自动关联到场次。新版有冲突或缺授权，交统筹确认。</p></div>
+</div>
+<div class="branches">
+<div>
+<b>宣发与合作</b>
+<div class="guided"><strong>AI 起草多渠道内容</strong><p>生成推文、短视频脚本和联名提案，宣发与商务审稿。</p></div>
+<div class="auto"><strong>自动生成渠道稿</strong><p>场次核准后，按渠道生成待审稿。发布和合作权益由人确认。</p></div>
+</div>
+<div>
+<b>演出协同</b>
+<div class="guided"><strong>AI 生成变更清单</strong><p>找出旧稿、问答和排期，统筹派单并核对各岗回执。</p></div>
+<div class="auto"><strong>自动派单、催办</strong><p>时间变更获批后，自动查旧稿、派单、催回执。统筹处理缺项。</p></div>
+</div>
+</div>
+<div class="store-flow">
+<b>1701 音乐商店</b>
+<div class="guided">
+<div class="chain"><span>到货清单</span><i>→</i><strong>AI 分类并提炼卖点</strong><i>→</i><span>商品卡草稿</span></div>
+<p>AI 按乐队风格推荐唱片和周边。店长选品，核对价格和可售库存后上架。</p>
+</div>
+<div class="auto">
+<div class="chain"><span>到货确认</span><i>→</i><strong>AI 自动生成商品卡</strong><i>→</i><span>自动存稿</span></div>
+<p>系统核对库存并自动排除缺货商品。店长处理异常、核价上架。</p>
+</div>
+</div>
+<div class="branches">
+<div>
+<b>客服答疑</b>
+<div class="guided"><strong>AI 查资料拟回复</strong><p>引用本场公告和自提规则，客服核对来源后回复乐迷。</p></div>
+<div class="auto"><strong>常见问题自动答复</strong><p>按核准规则答复入场和自提问题。资料冲突或遇退票争议时转人工。</p></div>
+</div>
+<div>
+<b>会员与日常到访</b>
+<div class="guided"><strong>AI 按偏好做推荐</strong><p>匹配到货、听歌会和饮品。运营核对库存、档期及授权后发送。</p></div>
+<div class="auto"><strong>自动筛选、生成邀约</strong><p>按偏好匹配新品和活动，排除未授权或已退订会员，运营确认发送。</p></div>
+</div>
+</div>
+<div class="feedback">
+<div class="guided"><b>AI 汇总消费和咨询 → 负责人调整选品与服务</b><p>财务核对演出日和平日数据。各岗归档定稿、修改原因和有效问答。</p></div>
+<div class="auto"><b>自动汇总场次与日常数据 → AI 标出异常</b><p>财务核对差异，负责人确定下轮备货。核准后的新规则同步到知识库。</p></div>
+</div>
+</div>
+<div class="ai-foot"><span>↺</span> 核准资料供下一场演出和日常上新复用</div>
+</section>
+</div>
+<script>
+(()=>{
+const root=document.getElementById('park-pair');
+const ai=root.querySelector('#ai-map');
+const modes=ai.querySelectorAll('button[data-view]');
+modes.forEach(button=>button.addEventListener('click',()=>{
+ ai.dataset.mode=button.dataset.view;
+ modes.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+}));
+function redraw(track){
+ const box=track.getBoundingClientRect(),svg=track.querySelector('.routes');
+ if(!box.width||!box.height)return;
+ function shape(el){const r=el.getBoundingClientRect();return {l:r.left-box.left,r:r.right-box.left,t:r.top-box.top,b:r.bottom-box.top,x:r.left+r.width/2-box.left,y:r.top+r.height/2-box.top}}
+ const item=s=>shape(track.querySelector(s)),header=item('.entry'),contact=item('.user'),review=item('.end'),partner=item('.partners'),venues=Array.from(track.querySelectorAll('.place'),el=>shape(el)),[left,center,right]=venues;
+ const ns='http://www.w3.org/2000/svg';
+ svg.replaceChildren();svg.setAttribute('viewBox',[0,0,box.width,box.height].join(' '));
+ function wire(d,c='line',dash=false){const path=document.createElementNS(ns,'path');path.setAttribute('d',d);path.setAttribute('fill','none');path.setAttribute('stroke','var(--'+c+')');path.setAttribute('stroke-width','1.45');path.setAttribute('stroke-linejoin','round');path.setAttribute('stroke-linecap','round');if(dash)path.setAttribute('stroke-dasharray','4 4');svg.appendChild(path)}
+ function down(x,y){wire('M'+(x-4)+' '+(y-6)+'l4 6 4 -6')}
+ if(Math.abs(left.y-right.y)<2){
+ const middle=header.b+12;
+ wire('M'+header.x+' '+(header.b+1)+'V'+middle+'M'+left.x+' '+middle+'H'+right.x);
+ for(const p of venues){wire('M'+p.x+' '+middle+'V'+(p.t-4));down(p.x,p.t-4)}
+ const mid=shape(track.querySelector('.place.shop svg')).y;
+ wire('M'+(center.l-9)+' '+mid+'h16m-5 -4l5 4 -5 4M'+(center.r+9)+' '+mid+'h-16m5 -4l-5 4 5 4','coral');
+ }else{
+ const x=left.l-10;
+ wire('M'+header.x+' '+(header.b+1)+'v8H'+x+'V'+right.y);
+ for(const p of venues)wire('M'+x+' '+p.y+'H'+(p.l+1)+'m-5 -4l5 4 -5 4')
+ }
+ for(const [from,to] of [[partner,contact],[contact,review]]){wire('M'+from.x+' '+(from.b+1)+'V'+(to.t-2));down(from.x,to.t-2)}
+ const lane=box.width-4;
+ wire('M'+(review.r+1)+' '+review.y+'H'+lane+'V'+header.y+'H'+(header.r+2),'greenline',true);
+ wire('M'+(header.r+7)+' '+(header.y-4)+'l-5 4 5 4','greenline')
+}
+const watcher=new ResizeObserver(es=>es.forEach(e=>redraw(e.target)));
+root.querySelectorAll('.track').forEach(t=>{watcher.observe(t);redraw(t)});
+})();
+</script>
+</div>
+<div id="explore">
+<section class="view" id="people" aria-labelledby="people-title" hidden>
+<div class="view-head"><div><h3 id="people-title">乐迷怎样从第一次到访走向复购？</h3><p>选择一个入口，看音乐商店怎样回应乐迷的需求。以下为模拟路径。</p></div><a href="#business">查看八项业务分工 →</a></div>
+<div class="journey">
+<svg id="links" aria-hidden="true"></svg>
+<div class="entries"><div class="pick-label">乐迷从哪里来<small>切换入口</small></div><div id="entries" role="group" aria-label="六种用户入口"></div></div>
+<div class="hub">
+<div class="store-label">商城 · 门店 · 现场自提</div>
+<svg class="store" viewBox="0 0 390 252" role="img" aria-label="1701 音乐商店，门外有黑胶唱片、音箱、咖啡和乐队周边">
+<defs>
+<pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V5" stroke="#b4cabf" stroke-width="1"/></pattern>
+<pattern id="grooves" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M2 0v4" stroke="#ffdd99" stroke-width="1"/></pattern>
+<g id="disk">
+<circle r="50" fill="#153e36" stroke="#0c302b"/><g fill="none" stroke="#598177" stroke-width=".8"><circle r="46"/><circle r="42"/><circle r="38"/><circle r="34"/><circle r="30"/><circle r="26"/><circle r="22"/></g>
+<path d="M-39-27L-30-37-13-16-18-12ZM39 27L30 37 13 16 18 12Z" fill="#adc5ab" opacity=".55" stroke="none"/><circle r="17" fill="#ec6a32"/><circle r="13" stroke="#f3bc74" stroke-width=".9" fill="none"/><circle r="3.6" fill="#fffae9"/>
+</g></defs>
+<path d="M41 206L113 151 323 167 373 206 297 238 129 239Z" fill="url(#hatch)"/>
+<g stroke="#163d33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+<path d="M51 201L133 169 337 179 287 222H91Z" fill="#ccded0"/>
+<path d="M87 75h203v129H87z" fill="#f4eacd"/>
+<path d="M290 75l34 17v100l-34 12Z" fill="#9fbeac"/>
+<path d="M86 75l36-15h176l26 14-34 12Z" fill="#d1e1ce"/>
+<path d="M299 102l18 6v71l-18 6Z" fill="#24574a"/>
+<path d="M303 117l10 3m-10 5 10 3m-10 5 10 3" fill="none" stroke="#eac979"/>
+<path d="M79 67h216v31H79Z" fill="#174d43"/>
+<path d="M295 67l31 15v28l-31-12Z" fill="#0d372f"/>
+<path d="M79 67l31-13h187l29 28-31-15Z" fill="#b4c8b9"/>
+<use href="#disk" transform="translate(190 63) scale(1.03)"/>
+<path d="M79 67h216v31H79Z" fill="#113e34"/>
+<path d="M89 73h196v19H89z" fill="none" stroke="#b9ceb2" stroke-width="1"/>
+<text x="187" y="88.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="900" letter-spacing="4" fill="#ffedd3" stroke="none">1701</text>
+<path d="M111 82h23m105 0h23" stroke="#ee8e52" stroke-width="2.6"/>
+<path d="M98 117h117v72H98Zm128 0h50v87h-50z" fill="#1a5449"/>
+<path d="M106 123h101v56H106zM233 123h36v58h-36z" fill="#e4efdc"/>
+<path d="M106 153h101m-50-30v56m76 2h36m-36-34h36" fill="none"/>
+<path d="M109 127h45l-36 22h-9zM160 127h44l-44 22z" fill="#b6d3c6" stroke="none"/>
+<use href="#disk" transform="translate(132 138) scale(.246)"/>
+<path d="M166 130l10-3q6 7 12 0l10 3-4 8-4-1v12h-16v-12l-5 1Z" fill="#f39259" stroke-width="1.2"/>
+<path d="M111 158h40v18h-40zm52 0h40v18h-40z" fill="#e68850"/>
+<path d="M116 158v18m5-18v18m9-18v18m8-18v18m8-18v18m22-18v18m7-18v18m9-18v18m6-18v18m8-18v18" stroke-width="2.4"/>
+<path d="M238 166v9" stroke-width="3"/>
+<path d="M80 98h215l-9 19H69Z" fill="#ffefd1"/>
+<path d="M80 98h20l-10 19H69ZM119 98h20l-10 19h-20ZM158 98h20l-10 19h-20ZM197 98h20l-10 19h-20ZM236 98h20l-10 19h-20ZM275 98h20l-9 19h-21Z" fill="#ea6532" stroke="none"/>
+<path d="M69 117h217v5H69ZM286 117l9-19 12 7v11l-21 6Z" fill="#dc7744"/>
+<path d="M80 98h215" stroke-width="2"/>
+<path d="M80 204h210v6H80Z" fill="#afc6ad"/>
+<path d="M217 210h66l-9 8h-67Z" fill="#f0ce90"/>
+<g transform="translate(42 157)">
+<path d="M0 0l12-5 34 1-9 5Z" fill="#eec47e"/><path d="M37 1l9-5v48l-9 7Z" fill="#b4c7a7"/>
+<rect y="0" width="37" height="51" rx="2" fill="#123d33"/>
+<circle cx="18.5" cy="34" r="12.5" fill="#7fa895"/><circle cx="18.5" cy="34" r="7" fill="#183e36"/><circle cx="18.5" cy="11" r="6" fill="#e9b558"/>
+</g>
+<g transform="translate(104 174)">
+<path d="M-9 8l12-7h51l-9 9Z" fill="#eeb86b"/><path d="M-9 8l3 36h56l-5-36Z" fill="#ffdd9b"/><path d="M45 8l9-7 4 36-8 7Z" fill="#df8352"/>
+<path d="M3 12V1q0-21 15-21T34 1v11" fill="none" stroke-width="3"/>
+<use href="#disk" transform="translate(20 27) scale(.25)"/>
+</g>
+<g transform="translate(308 167)">
+<path d="M5 37v16m33-16v16" stroke-width="3"/>
+<path d="M-3 28h48v9H-3Z" fill="#ee9b5c"/><path d="M7 2l4 24q8 5 16 0l5-24Z" fill="#fbedd2"/><ellipse cx="19.5" cy="2" rx="12.5" ry="4" fill="#b05d37"/>
+<path d="M31 9q16-7 9 7-3 4-10 4M13-6q-6-6 1-13m8 12q6-6-1-14" fill="none"/><path d="M11 12h17l-1 8H12Z" stroke="none" fill="#e66e37"/>
+</g>
+<g fill="none" stroke="#086455" stroke-width="2.5"><path d="M56 119V91l16-5v24M40 123v-13m-9 8v-4m-9 9v-14M325 48v16m-8-8h16M98 28v13m-7-7h14"/></g>
+<g fill="#ec6a32" stroke="none"><ellipse cx="50" cy="119" rx="7" ry="5" transform="rotate(-24 50 119)"/><ellipse cx="66" cy="110" rx="7" ry="5" transform="rotate(-24 66 110)"/><path d="M280 14q0 15-14 15 14 0 14 15 0-15 14-15-14 0-14-15Z"/></g>
+</g>
+</svg>
+<h4><span>1701</span> 音乐商店</h4>
+<p id="goods">门店、商城和现场自提联动，让乐迷按需选购唱片与周边。</p>
+</div>
+<aside class="next" id="next" aria-live="polite"></aside>
+</div>
+<div class="rule"><svg class="ico" aria-hidden="true"><use href="#u-lock"/></svg><span>乐迷可以只看演出、喝咖啡或买东西。加企微、入会和订阅推广都由本人选择。</span></div>
+<div class="view-head"><div><h4 id="handoff">沿着用户路径看岗位分工</h4><p>点选环节，查看各岗用到的数据、AI 的任务和人工交接。</p></div><a href="#systems">查看四个数据库 →</a></div>
+<div class="stageView">
+<div class="stepbar" id="steps" role="group" aria-label="选择用户路径中的环节"></div>
+<div id="work" aria-live="polite"></div>
+</div>
+</section>
+<section class="view" id="business" aria-labelledby="business-title" hidden>
+<div class="view-head"><div><h3 id="business-title">八项业务如何共用四套系统？</h3><p>展开一项业务，查看 AI 的任务、人工核准和岗位交接。系统接入与权限待确认。</p></div><button type="button" class="view-action" id="allRows" aria-controls="matrix">全部展开</button></div>
+<div id="matrix" role="group" aria-label="八项业务与四套系统的对应关系"></div>
+<div class="view-head"><div><h4>演出日，Livehouse 和音乐商店怎样配合？</h4><p>南京两处 Livehouse 容量约 1,300 人和 500 人。售票方和平台权限决定了可以使用哪些数据。</p></div><button type="button" class="view-action" data-journey="0">查看观演路径 →</button></div>
+<div class="linebox">
+<div class="prep">
+<article><h4>建立艺人档案</h4><p>经纪方提供简介、作品、照片与使用许可。AI 归档并标记缺项，长期档案可跨场复用。</p></article>
+<article><h4>统筹核准本场</h4><p>逐场核实日期、厅别、入场与开演、票价、退改及合作权益。版本附场次编号、来源和生效时间。</p></article>
+<article><h4>确认售票权限</h4><p>商务核合同，票务核平台。先写清谁卖票、谁能改页面、能读到哪些数据，以及谁负责通知观众。合作分账场次是否单列，待确认。</p></article>
+</div>
+<div class="lanes">
+<article><h4>自营售票</h4><p>1701 统筹宣发、开票和观众服务，票务岗按平台权限维护页面、核对退改与核销。</p><p>可用预售量指导备货和排班。购票记录不自动转换成会员档案或推广许可。</p></article>
+<article><h4>纯场租</h4><p>主办方负责票务和主宣发。1701 按约提供场地、到场服务、自营酒水和获准销售的周边。</p><p>只接收约定数据。拿不到名单时，用汇总客流安排现场，顾客仍可在门店或自提处自愿加入。</p></article>
+</div>
+<div class="lane-foot">
+<p><strong>演出前</strong>宣发按官宣、开票、临演、当日指引、演后回顾排期。店长核定卖点、价格、可售量和提货时间。权益变更同步商务、场务与内容岗。</p>
+<p><strong>演出当天</strong>检票与自提分开核验。客服查本场规则和实际库存，售罄时保留已付款订单。吧台按排班备料，现场素材先确认可用范围。</p>
+<p><strong>散场后</strong>渠道岗复盘高校、达人和好友引流。财务分开核算票房、场租、零售与回款。内容岗用获准影像做回顾，会员岗只向同意接收的用户跟进。</p>
+</div>
+<details><summary>突发热点怎么处理？查看 8 类备用场景</summary>
+<p>艺人走红、新专辑上线、现场片段热议、售罄或加场、天气交通变化、延期取消或换场、周边售罄或补货、争议或传言。各类模板都保留消息来源、适用场次、已核准事实、用户行动、更新时间与人工联系人。</p>
+<p>AI 先找出受影响的渠道并草拟不同篇幅的通知。统筹核准后再发布，已排期旧稿暂停，客服与现场同步回查。未经核实的消息不发。</p></details>
+</div>
+<div class="view-head"><h4>没有演出的日子，音乐商店怎样吸引乐迷到访？</h4><button type="button" class="view-action" data-journey="1">查看购片路径 →</button></div>
+<div class="linebox">
+<div class="prep"><article><h4>买手挑选黑胶</h4><p>核对版号、发行地区和货源。AI 识别入库单，生成分类、版本对照与卖点。店长复核售价、库存和销售范围。</p></article><article><h4>内容带动线上线下体验</h4><p>从同一份商品资料生成详情页、小红书笔记和短视频脚本。用门店试听、咖啡或文化客厅分享会承接到访。</p></article><article><h4>让乐迷决定下一步</h4><p>顾客可直接结账。愿意订阅的人可以选到货、风格或试听提醒。唱片定制先核包装和图案许可，音频另行核权。</p></article></div>
+<p class="rule">日常零售按订单独立核算，文化客厅出租单列场租。没有可靠关联的订单不归入同期演出。</p>
+</div>
+</section>
+<section class="view" id="manage" aria-labelledby="manage-title" hidden>
+<div class="view-head"><div><h3 id="manage-title">管理者如何跟进任务、调整经营安排？</h3><p>从用户、内容和运营数据中找出需要改进的地方。AI 整理证据，负责人决定下一步。</p></div><a href="#job-10">查看经营复盘方法 →</a></div>
+<div id="loops"></div>
+<div class="view-head"><div><h4>出现变化时，谁来处理，怎样才算完成？</h4><p>下列情境用于演练，实际分工与可用数据取决于合同和系统权限。</p></div></div>
+<div class="stageView">
+<div id="casesTab" class="stepbar" role="group" aria-label="选择演练情境"></div>
+<div id="caseBody" aria-live="polite"></div>
+</div>
+<details class="decision"><summary>管理决策用到哪些数据？</summary>
+<div class="data-guide"><table><thead><tr><th>管理问题</th><th>采集记录</th><th>指标口径</th><th>负责人和决策</th></tr></thead><tbody id="metrics"></tbody></table>
+<p>票务、库存、成交与退款按可获取记录核对。现场按厅别、时段和是否购买分别抽访，记录拒访量。无法取得的数据标为「不可得」，分母为零时不计算比例。</p></div></details>
+<div class="transfer"><b>把南京经验带到下一座城市</b><p>负责人确认有效做法后，更新知识库和操作手册。其他城市可以沿用岗位清单、渠道模板、数据口径和异常处理办法，场地、合同与权限在当地重新核定，个人会员数据留在原系统。</p></div>
+</section>
+</div>
+</section>
+<section class="part" id="systems" aria-labelledby="systems-heading">
+<h2 class="part-title" id="systems-heading"><span>Part 2</span> 四个数据库的建设规划</h2>
+<p class="lead">从艺人建档到演后复盘，我们将和各岗位一起确定哪些资料值得长期保留、由谁更新、AI 在什么权限下可以调用。这样，同一份艺人资料能用于多场演出，每场演出的销售与服务记录也能指导下一次选品和排班。</p>
+<dl class="steps">
+<div>
+<dt>企业知识库</dt>
+<dd><b>保存哪些资料</b>艺人和乐队档案、授权素材、品牌介绍、场地规则与客服问答。</dd>
+<dd><b>我们怎么做</b>将长期档案与单场信息分开，标明审核人和有效期。AI 按核准版本写宣传稿、回答观众问题。</dd>
+<dd><a href="#job-01">查看艺人建档流程 →</a></dd>
+</div>
+<div>
+<dt>业务数据库</dt>
+<dd><b>记录哪些业务</b>演出场次、票务核销、商品、库存、销售、退款和自提记录。</dd>
+<dd><b>我们怎么做</b>用场次号、商品编号和订单号关联数据，统一去重与核算规则。AI 比较不同乐队带来的周边和酒水消费。</dd>
+<dd><a href="#job-10">查看经营复盘方法 →</a></dd>
+</div>
+<div>
+<dt>会员 CRM</dt>
+<dd><b>了解哪些需求</b>会员来源、自愿提供的音乐偏好、获准使用的消费记录、订阅与退订状态。</dd>
+<dd><b>我们怎么做</b>设计会员标签和筛选规则。AI 按偏好匹配演出、商品与活动，运营核对授权及可售情况后再发送。</dd>
+<dd><a href="#job-08">查看会员回访流程 →</a></dd>
+</div>
+<div>
+<dt>企业协同系统</dt>
+<dd><b>跟踪哪些任务</b>审批、信息变更、岗位负责人、截止时间、执行凭证和复核结果。</dd>
+<dd><b>我们怎么做</b>把一次变更拆成各岗任务。AI 标出待更新的内容和缺失的回执，统筹核验结果并跟进逾期事项。</dd>
+<dd><a href="#job-06">查看演出变更流程 →</a></dd>
+</div>
+</dl>
+<p class="note"><b>建设安排</b>　一期用脱敏样本搭建四类样表和半自动化工作流。结课后按统一编号持续归档，陪跑期间再按数据质量和权限确定可全自动执行的步骤。<a href="#services">查看分阶段落地方案 →</a></p>
+</section>
+<section class="part" id="workflows" aria-labelledby="workflows-heading">
+<h2 class="part-title" id="workflows-heading"><span>Part 3</span> 十个业务痛点与对应解法</h2>
+<div class="controls"><span>展开痛点查看解法，点选天数进入课程。相同字母对应同一项岗位练习。</span><div><button type="button" id="expand">全部展开</button><button type="button" id="fold">全部收起</button></div></div>
+<div id="workflow-list">
+<details id="job-01" open>
+<summary><span class="idx">A</span><b>艺人建档与场次立项</b><span class="question">一支乐队多场巡演，哪些资料能直接复用？</span><span class="when"><a href="#course-d1" aria-label="艺人建档与场次立项，查看第一天课程">第一天</a> · <a href="#course-d4" aria-label="艺人建档与场次立项，查看第四天课程">第四天</a></span></summary>
+<div class="discussion">
+<p class="why"><b>业务痛点</b><span>巡演团队要给宣发、商店和客服提供同一支乐队的资料。艺人简介可以复用，票价、入场时间和海报授权却要逐场核实。每次从旧稿复制，三方就得反复确认。</span></p>
+<p class="answer"><b>解决办法</b><span>AI 从艺人简介、素材包和演出单中整理出长期档案与单场信息，标出冲突和缺项。统筹核准后，各岗位按场次编号取用同一版本。</span></p>
+<dl class="detailgrid">
+<div><dt>为什么这样学</dt><dd>第一天学数据整理和版本管理，先把可复用的资料分出来。第四天把艺人库和演出库关联起来，助手才能按场次取对资料。</dd></div>
+<div><dt>学完能做什么</dt><dd>换一座城市或一个厅，宣发能沿用艺人介绍，另查当场票价和授权。接手人不用翻聊天记录确认版本。</dd></div>
+</dl>
+<a class="case-link" href="#exercise-01" aria-label="查看艺人建档与场次立项练习">查看岗位练习与验收 →</a>
+</div></details>
+<details id="job-02">
+<summary><span class="idx">B</span><b>音乐商店入库与导购</b><span class="question">哪款商品适合这场演出，又有多少可以卖？</span><span class="when"><a href="#course-d1" aria-label="音乐商店入库与导购，查看第一天课程">第一天</a> · <a href="#course-d4" aria-label="音乐商店入库与导购，查看第四天课程">第四天</a></span></summary>
+<div class="discussion">
+<p class="why"><b>业务痛点</b><span>唱片、CD 机、吉他和周边的选购依据不同。要按乐队风格、乐迷预算和使用场景配货，光有商品名称和价格还不够，店员还要知道版本差异、可售量及售后规则。</span></p>
+<p class="answer"><b>解决办法</b><span>为不同版本分别编号。AI 根据入库单建议分类、提取卖点，按阵容和预算拟商品组合。库存表扣除锁定量和不可售量，店长核价、核库存后再上架。</span></p>
+<dl class="detailgrid">
+<div><dt>为什么这样学</dt><dd>第一天用商品表和详情页统一规格。第四天搭建导购助手，让店员根据用途、预算和售后规则解释推荐理由。</dd></div>
+<div><dt>学完能做什么</dt><dd>顾客换预算，店员能给出可选的替代款。商品售罄时停止新购，已付款顾客仍可核验取货。</dd></div>
+</dl>
+<a class="case-link" href="#exercise-02" aria-label="查看音乐商店入库与导购练习">查看岗位练习与验收 →</a>
+</div></details>
+<details id="job-03">
+<summary><span class="idx">C</span><b>日常传播与临时热点</b><span class="question">怎样用一场演出的素材持续吸引乐迷到店？</span><span class="when"><a href="#course-d2" aria-label="日常传播与临时热点，查看第二天课程">第二天</a></span></summary>
+<div class="discussion">
+<p class="why"><b>业务痛点</b><span>预热要让人认识乐队，临演要讲清入场，演后还要让乐迷愿意看回顾、逛商店。同一份通稿反复转发，很难同时满足这些需要。</span></p>
+<p class="answer"><b>解决办法</b><span>用核准资料规划官宣、开票、临演、现场和演后内容。AI 将授权素材分别改写成公众号稿、小红书笔记、社群提醒和短视频。宣发审核后排期，热点先核实再响应。</span></p>
+<dl class="detailgrid">
+<div><dt>为什么这样学</dt><dd>第二天把受众、品牌视觉、剪辑和自动化放在一起学。先确定每条内容希望乐迷做什么，再把高频步骤保存成可重复使用的 Skill。</dd></div>
+<div><dt>学完能做什么</dt><dd>用一套素材完成多平台宣发，再换素材重跑一次。检查各渠道的时间、权益是否一致，购票或到店入口是否明确。</dd></div>
+</dl>
+<a class="case-link" href="#exercise-03" aria-label="查看日常传播与临时热点练习">查看岗位练习与验收 →</a>
+</div></details>
+<details id="job-04">
+<summary><span class="idx">D</span><b>高校、达人与好友计划</b><span class="question">哪个渠道带来了到场、成交和下一次购买？</span><span class="when"><a href="#course-d2" aria-label="高校、达人与好友计划，查看第二天课程">第二天</a> · <a href="#course-d5" aria-label="高校、达人与好友计划，查看第五天课程">第五天</a></span></summary>
+<div class="discussion">
+<p class="why"><b>业务痛点</b><span>校园社团、达人探店和好友推荐面对不同人群。若只比较播放量，很难判断哪个合作伙伴能带来真实到店，下一轮也难以分配预算。</span></p>
+<p class="answer"><b>解决办法</b><span>为合作伙伴准备统一的产品介绍和分渠道素材，设置独立报名或到店入口。AI 按渠道汇总曝光、核销、销售与复购，来源不明的成交单列。</span></p>
+<dl class="detailgrid">
+<div><dt>为什么这样学</dt><dd>第二天在策划内容时就设计渠道入口。第五天把报名、到场和订单放进看板，才能把传播结果与销售联系起来。</dd></div>
+<div><dt>学完能做什么</dt><dd>渠道负责人可以说明哪一路带来更多有效到场、哪一路带来更多净销售。缺数据的环节明确标出，不把曝光当成交。</dd></div>
+</dl>
+<a class="case-link" href="#exercise-04" aria-label="查看高校、达人与好友计划练习">查看岗位练习与验收 →</a>
+</div></details>
+<details id="job-05">
+<summary><span class="idx">E</span><b>原创内容与品牌合作</b><span class="question">音乐、空间和商品怎样组合成可报价的合作方案？</span><span class="when"><a href="#course-d3" aria-label="原创内容与品牌合作，查看第三天课程">第三天</a></span></summary>
+<div class="discussion">
+<p class="why"><b>业务痛点</b><span>面对品牌赞助、商业体活动和音乐市集，合作方要看目标人群、能用的场景、具体权益与预算。单有一张效果图，很难让对方判断值不值得合作。</span></p>
+<p class="answer"><b>解决办法</b><span>围绕一个目标客群，用 AI 制作原创音乐、活动短片和联名外封样稿。商务把样稿与场地、展示位置、授权范围及成本对应起来，明确能交付什么。</span></p>
+<dl class="detailgrid">
+<div><dt>为什么这样学</dt><dd>品牌方在签约前需要判断创意和客群是否匹配。第三天练原创音乐、短剧叙事和品牌 IP，把提案里的概念变成可看、可听的样品。</dd></div>
+<div><dt>学完能做什么</dt><dd>一份提案能展示原创音画样片和商品外观，说明给谁用、在哪里用、制作成本和授权限制，让合作方有依据选择方案。</dd></div>
+</dl>
+<a class="case-link" href="#exercise-05" aria-label="查看原创内容与品牌合作练习">查看岗位练习与验收 →</a>
+</div></details>
+<details id="job-06">
+<summary><span class="idx">F</span><b>演出执行与变更协同</b><span class="question">一场演出临时变更，统筹怎么确认各岗都已更新？</span><span class="when"><a href="#course-d4" aria-label="演出执行与变更协同，查看第四天课程">第四天</a> · <a href="#course-d5" aria-label="演出执行与变更协同，查看第五天课程">第五天</a></span></summary>
+<div class="discussion">
+<p class="why"><b>业务痛点</b><span>售票巡演和纯场租的权限不同。入场时间一旦调整，票务、社群、客服、现场屏、排班和取货服务都受影响。只在群里通知，统筹很难确认哪些入口仍有旧信息。</span></p>
+<p class="answer"><b>解决办法</b><span>统筹核准变更，AI 对比新旧版本，列出待办、负责人和截止时间。自营按权限更新，场租由主办方改外部票页并通知购票人。各岗交回凭证，统筹复查。</span></p>
+<dl class="detailgrid">
+<div><dt>为什么这样学</dt><dd>第四天拆解流程，划清哪些动作需要人批准。第五天用任务状态、权限和异常提醒搭建管理看板，让负责人看到还缺谁的回执。</dd></div>
+<div><dt>学完能做什么</dt><dd>换成双厅同晚的样例，另一场不受影响。未取得主办方回执的任务保留为未完成，负责人可追到待处理岗位。</dd></div>
+</dl>
+<a class="case-link" href="#exercise-06" aria-label="查看演出执行与变更协同练习">查看岗位练习与验收 →</a>
+</div></details>
+<details id="job-07">
+<summary><span class="idx">G</span><b>专项客服与知识库</b><span class="question">怎样让观众一次问清票务、入场、取货和售后？</span><span class="when"><a href="#course-d4" aria-label="专项客服与知识库，查看第四天课程">第四天</a></span></summary>
+<div class="discussion">
+<p class="why"><b>业务痛点</b><span>场地规则可以长期沿用，入场时间随场次变化，余票、库存和个人订单还要实时查询。把几类信息混在一起，客服很难判断哪条答案当前有效。</span></p>
+<p class="answer"><b>解决办法</b><span>从评论、私信和社群咨询中归纳高频问题。AI 先确定场次，再引用有效公告。动态信息按权限查原系统，依据不足、资料冲突或涉及个人争议时交给人工。</span></p>
+<dl class="detailgrid">
+<div><dt>为什么这样学</dt><dd>第四天学检索增强生成（RAG）和知识库维护。让助手学会先找依据、标明版本，并在信息不够时追问或停止回答。</dd></div>
+<div><dt>学完能做什么</dt><dd>客服主管用双厅、旧公告、库存断连等六个问题测试。更新一份公告后再问，确认助手只引用有效版本。</dd></div>
+</dl>
+<a class="case-link" href="#exercise-07" aria-label="查看专项客服与知识库练习">查看岗位练习与验收 →</a>
+</div></details>
+<details id="job-08">
+<summary><span class="idx">H</span><b>会员转化与定向回访</b><span class="question">看完一次演出的乐迷，为什么愿意再回来？</span><span class="when"><a href="#course-d4" aria-label="会员转化与定向回访，查看第四天课程">第四天</a> · <a href="#course-d5" aria-label="会员转化与定向回访，查看第五天课程">第五天</a></span></summary>
+<div class="discussion">
+<p class="why"><b>业务痛点</b><span>从观演到加群，再到复购，每一步都要给乐迷继续联系的理由。只记录购票或进群，无法判断他想看同类演出、等唱片补货，还是只接收本场提醒。</span></p>
+<p class="answer"><b>解决办法</b><span>在入场、自提、点单和结账时提供自愿订阅入口。记录来源、偏好和授权，AI 匹配演出、商品或活动。运营检查退订、已购与库存后再发送，服务通知单独处理。</span></p>
+<dl class="detailgrid">
+<div><dt>为什么这样学</dt><dd>第四天整理用户标签和需求。第五天用 CRM 原型把偏好、授权和消费记录放在一起，运营才能解释每一条推荐该发给谁。</dd></div>
+<div><dt>学完能做什么</dt><dd>同一份到货通知，能列出应接收者与排除原因。后续分渠道查看复访和复购，判断哪类邀请值得继续做。</dd></div>
+</dl>
+<a class="case-link" href="#exercise-08" aria-label="查看会员转化与定向回访练习">查看岗位练习与验收 →</a>
+</div></details>
+<details id="job-09">
+<summary><span class="idx">I</span><b>日常零售与文化客厅</b><span class="question">没有演出的周末，怎么让附近的人愿意进店？</span><span class="when"><a href="#course-d2" aria-label="日常零售与文化客厅，查看第二天课程">第二天</a> · <a href="#course-d4" aria-label="日常零售与文化客厅，查看第四天课程">第四天</a></span></summary>
+<div class="discussion">
+<p class="why"><b>业务痛点</b><span>文化客厅、咖啡和商店都有独立经营空间。平日要吸引附近顾客，既要有明确的到店理由，也要让线上推荐与当天开放的空间、可售商品和菜单一致。</span></p>
+<p class="answer"><b>解决办法</b><span>按周边 3–5 公里的本地客群，设计唱片试听、咖啡和逛店路线。AI 起草本地生活内容和搭配建议，门店核对活动排期、场租占用及当班菜单。</span></p>
+<dl class="detailgrid">
+<div><dt>为什么这样学</dt><dd>第二天学习把空间体验写成附近顾客看得懂的到店邀请。第四天把活动、商品和菜单整理成可查询资料，便于店员调整推荐。</dd></div>
+<div><dt>学完能做什么</dt><dd>换成包场或饮品售罄的情境，门店能给出当天可用的替代方案。平日到店、点单和零售单列，便于判断活动效果。</dd></div>
+</dl>
+<a class="case-link" href="#exercise-09" aria-label="查看日常零售与文化客厅练习">查看岗位练习与验收 →</a>
+</div></details>
+<details id="job-10">
+<summary><span class="idx">J</span><b>经营复盘与管理监督</b><span class="question">哪类演出能带动商店消费，下一场该怎么备货？</span><span class="when"><a href="#course-d5" aria-label="经营复盘与管理监督，查看第五天课程">第五天</a></span></summary>
+<div class="discussion">
+<p class="why"><b>业务痛点</b><span>南京要验证可复制的经营方法。只看票房和总销售额，难以区分乐队、厅别、档期与客流的影响，也看不出哪些选品、排班和服务值得沿用。</span></p>
+<p class="answer"><b>解决办法</b><span>以场次和订单行为基础，扣除退款、去重自提，散客与平日单列。AI 汇总上座、周边、酒水、会员和评价，财务核数，负责人确定下一场要验证的一项改动。</span></p>
+<dl class="detailgrid">
+<div><dt>为什么这样学</dt><dd>第五天把前四天积累的商品、内容、用户与场次数据放进可操作的复盘平台。管理者能从周报、月报追到原始记录，再决定下一次试什么。</dd></div>
+<div><dt>学完能做什么</dt><dd>比较相近场次的人均非票消费、取货完成率和缺货时段，给出一条备货或服务建议，指定负责人和复查日。验证有效后写入南京操作手册。</dd></div>
+</dl>
+<a class="case-link" href="#exercise-10" aria-label="查看经营复盘与管理监督练习">查看岗位练习与验收 →</a>
+</div></details>
+</div>
+<p class="note">宣发配套八类热点模板，涵盖艺人走红、新专辑上线、现场片段热议、售罄或加场、天气交通变化、延期取消或换场、周边售罄或补货、争议或传言。</p>
+</section>
+<section class="part" id="days" aria-labelledby="days-heading">
+<h2 class="part-title" id="days-heading"><span>Part 4</span> AI 实战课程规划</h2>
+<!-- park-course:start -->
+<div id="p17-course" lang="zh-CN">
+<style>
+#p17-course{--fg:var(--foreground,#192731);--bg:var(--background,#fff);--line:color-mix(in srgb,var(--fg) 18%,var(--bg));--soft:color-mix(in srgb,var(--fg) 76%,var(--bg));--blue:color-mix(in srgb,var(--viz-series-1,#2984c8) 56%,var(--fg));--pale:color-mix(in srgb,var(--viz-series-1,#368bde) 8%,var(--bg));--teal:color-mix(in srgb,var(--viz-series-6,#279688) 53%,var(--fg));--tint:color-mix(in srgb,var(--viz-series-6,#279688) 7%,var(--bg));color:var(--fg);background:var(--bg);font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;container-type:inline-size;max-width:840px;margin:0 auto;padding-bottom:30px}
+#p17-course *{box-sizing:border-box}
+#p17-course [hidden]{display:none!important}
+#p17-course .controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:12px 0;position:sticky;top:var(--course-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+#p17-course .controls button{font:inherit;font-size:14px;border:0;color:var(--soft);border-radius:7px;padding:6px 10px;cursor:pointer;background:transparent;line-height:1.5}
+#p17-course .controls button[aria-current],#p17-course .controls button:hover{background:var(--pale);color:var(--blue);font-weight:600}
+#p17-course article{display:block}
+#p17-course .course-title{margin:0;padding:26px 0 8px;font-size:clamp(23px,3.4vw,32px);line-height:1.38;font-weight:660;color:var(--fg);letter-spacing:-.02em}
+#p17-course .day-title span{color:var(--teal);font-size:.79em;display:inline-block;white-space:nowrap;padding-right:.8em;margin-right:.8em;line-height:1.15;border-right:1px solid var(--line)}
+#p17-course .day-title,#p17-course .lesson-title{text-wrap:pretty}
+#p17-course .day-title{display:flex;align-items:baseline}
+#p17-course .overview-title{margin:22px 0 10px;font-size:1.21em;font-weight:620;color:var(--fg)}
+#p17-course section{display:block;margin:0;padding:32px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#p17-course section:first-child{padding-top:24px}
+#p17-course .day-title{font-size:1.48em;font-weight:660;line-height:1.44;margin:0 0 13px;color:var(--fg)}
+#p17-course .lesson-title{font-size:1.12em;font-weight:620;line-height:1.55;margin:22px 0 10px;color:var(--blue)}
+#p17-course p{margin:10px 0;text-wrap:pretty}
+#p17-course p b{color:var(--blue);margin-right:.65em;font-weight:620}
+#p17-course p.note{font-size:.92em;color:var(--soft)}
+#p17-course p.key{background:var(--tint);padding:12px 16px;border-left:3px solid var(--teal);margin:18px 0 0}
+#p17-course p.key b{color:var(--teal)}
+#p17-course .course-note{color:var(--soft);font-size:.92em;line-height:1.7;margin:20px 0 0;padding-top:13px;border-top:1px solid var(--line);break-inside:avoid}
+#p17-course .course-note b{color:var(--blue);margin-right:.8em}
+#p17-course ul{margin:4px 0 13px;padding:0 0 0 1.25em;list-style:disc;columns:2;column-gap:42px}
+#p17-course li{margin:0;padding:2px 0 2px 2px;break-inside:avoid}
+#p17-course li::marker{color:var(--teal)}
+#p17-course table{width:100%;border-spacing:0;border-collapse:collapse;line-height:1.55;margin:12px 0 17px;font-size:.96em}
+#p17-course th,#p17-course td{font:inherit;text-align:left;padding:11px;vertical-align:top;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#p17-course th{background:var(--pale);color:var(--blue);font-weight:620}
+#p17-course td:first-child{font-weight:600}
+#p17-course td .jump{font:inherit;color:var(--blue);min-height:0;padding:0;background:none;border:0;cursor:pointer;text-align:left}
+#p17-course td .jump:hover{text-decoration:underline}
+@container(max-width:640px){
+ #p17-course .controls{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:6px 0}
+ #p17-course .controls button{padding:5px 0;font-size:13px}
+ #p17-course .day-title{font-size:1.23em}
+ #p17-course ul{columns:1}
+ #p17-course table,#p17-course tbody,#p17-course tr,#p17-course td{display:block;width:100%!important}
+ #p17-course tr:first-child{position:absolute;width:1px!important;clip-path:inset(50%);height:1px;overflow:hidden}
+ #p17-course tr{margin:12px 0;border-bottom:1px solid var(--line);padding-bottom:7px}
+ #p17-course td{border:0;padding:4px 8px}
+ #p17-course td:first-child{background:var(--pale);color:var(--blue);margin-bottom:3px}
+ #p17-course td+td:before{content:attr(data-field);font-size:.85em;color:var(--soft);display:block;font-weight:600}
+}
+@media print{
+ #p17-course{font-size:14px;padding:0}
+ #p17-course .controls{display:none}
+ #p17-course th,#p17-course td{padding:6px 9px}
+ #p17-course section{padding:12px 0!important;border:none}
+ #p17-course .course-title,#p17-course .overview-title,#p17-course .day-title,#p17-course .lesson-title{break-after:avoid}
+ #p17-course .lesson-title{margin:14px 0 6px}
+ #p17-course li{padding:0}
+ #p17-course tr{break-inside:avoid}
+}
+</style>
+<nav class="controls" hidden aria-label="课程目录"></nav>
+<article>
+<section id="course-overview" data-label="课程总览">
+<p>本课程面向 1701 音乐公园的零基础学员。课程从基础操作教起，逐步深入到内容生产、创意开发、业务重构与企业应用搭建。</p>
+<h3 class="overview-title">整体课程架构</h3>
+<table data-widths="56 140 118 154" data-index="days">
+<tr><th>时间</th><th>课程主题</th><th>核心能力</th><th>对应业务</th></tr>
+<tr><td>第一天</td><td>AI 基础与工具体系</td><td>掌握 AI 的使用与调用</td><td>音乐商店、电商、日常办公</td></tr>
+<tr><td>第二天</td><td>AI 内容运营与自动化</td><td>建立内容生产能力</td><td>演出宣发、品牌传播、新媒体</td></tr>
+<tr><td>第三天</td><td>AIGC 创意生产</td><td>创造新的内容与产品</td><td>音乐、短剧、艺人、品牌 IP</td></tr>
+<tr><td>第四天</td><td>AI 业务重构</td><td>将企业数据转化为业务能力</td><td>商品、演出、用户、内部管理</td></tr>
+<tr><td>第五天</td><td>AI 企业应用与平台搭建</td><td>构建自己的业务工具</td><td>CRM、经营复盘、管理决策</td></tr>
+</table>
+<p><b>五天的学习路径</b>会使用 AI → 会生产内容 → 会创造产品 → 会重构业务 → 会搭建系统</p>
+<p>课程以 1701 的一场巡演及其关联唱片上新为主线，安排 5 天核心课程，可另加 2 天项目实战。</p>
+</section>
+<section id="course-d1" data-label="第一天　AI 基础与工具体系">
+<h3 class="day-title"><span>第一天</span> AI 基础与工具体系</h3>
+<p><b>教学目标</b>建立完整的 AI 基础认知，让学员具备自主学习新软件的能力。</p>
+<h4 class="lesson-title">一、AI 基础认知</h4>
+<ul>
+<li>大模型的基本原理与能力边界</li>
+<li>国产模型与海外模型</li>
+<li>开源模型与闭源模型</li>
+<li>Token、上下文、记忆、幻觉</li>
+<li>多模态模型及应用场景</li>
+<li>Chat、Agent、Personal Agent 的区别</li>
+<li>如何选择适合自己工作的模型</li>
+</ul>
+<h4 class="lesson-title">二、AI 工作环境与软件使用</h4>
+<p><b>掌握新软件的五个步骤</b>安装 → 登录 → 认识界面 → 逐项试用 → 落地应用</p>
+<table data-widths="188 280" data-index="apps">
+<tr><th>软件或工具</th><th>教学内容</th></tr>
+<tr><td>Chrome</td><td>浏览器、插件、多账号管理</td></tr>
+<tr><td>通义听悟</td><td>录音转写、会议整理</td></tr>
+<tr><td>微信输入法、PixPin</td><td>语音输入、截图、标注与求助</td></tr>
+<tr><td>ChatGPT、DeepSeek</td><td>对话、文件分析、内容生成</td></tr>
+<tr><td>Grok Bot</td><td>个人智能助手</td></tr>
+<tr><td>Codex</td><td>文件操作、AI 编程、应用生成</td></tr>
+<tr><td>Lovart</td><td>视觉设计、商业物料生成</td></tr>
+<tr><td>Git、GitHub</td><td>版本管理与项目协作</td></tr>
+</table>
+<h4 class="lesson-title">三、AI 核心技术概念</h4>
+<table data-widths="84 210 174" data-index="tech">
+<tr><th>知识点</th><th>通俗理解</th><th>1701 应用案例</th></tr>
+<tr><td>Prompt</td><td>怎么把任务说清楚</td><td>生成演出宣传文案</td></tr>
+<tr><td>Skill</td><td>把成熟的工作方法保存下来反复使用</td><td>自动剪辑演出视频</td></tr>
+<tr><td>API</td><td>软件之间调用能力的接口</td><td>调用图片生成服务</td></tr>
+<tr><td>MCP</td><td>让 AI 通过统一协议连接外部工具和数据</td><td>连接商品资料与业务工具</td></tr>
+<tr><td>CLI</td><td>通过命令操作软件</td><td>批量处理商品图片</td></tr>
+<tr><td>Agent</td><td>能根据目标调用工具完成任务的智能助手</td><td>音乐商店运营助手</td></tr>
+<tr><td>Git</td><td>记录、比较和恢复项目版本</td><td>恢复修改前的商城页面</td></tr>
+</table>
+<p>先理解这些技术之间的关系，具体安装、配置和调用在后续课程中逐步展开。</p>
+<h4 class="lesson-title">四、Vibe Coding 与商业应用</h4>
+<ul>
+<li>自然语言编程</li>
+<li>HTML、CSS、JavaScript 基础认知</li>
+<li>前端、后端、数据库的关系</li>
+<li>从需求描述到应用生成</li>
+<li>页面审美、参考图与视觉还原</li>
+<li>功能测试、修改与版本回退</li>
+</ul>
+<p><b>落地案例</b></p>
+<ul>
+<li>1701 音乐商店首页美化</li>
+<li>商品详情页设计</li>
+<li>乐队周边产品展示页</li>
+<li>演出日历小应用</li>
+<li>粉丝音乐偏好测试小应用</li>
+</ul>
+<h4 class="lesson-title">五、数据基础认知</h4>
+<ul>
+<li>什么是数据，为什么企业需要积累数据</li>
+<li>结构化与非结构化数据</li>
+<li>Excel、CSV、JSON、Markdown</li>
+<li>字段、记录、标签、唯一编号</li>
+<li>文件命名与资料归档</li>
+<li>数据清洗、去重、分类</li>
+<li>数据隐私与使用权限</li>
+</ul>
+<p><b>课堂案例</b>将音乐商店散落的商品照片、价格表、库存记录和商品介绍，整理成一份标准化商品表，为第四天和第五天的学习做准备。</p>
+<p class="key"><b>当日考察点</b>学员能独立调用工具完成任务，制作一个简单应用，修改并恢复版本，整理一份可继续使用的数据。</p>
+</section>
+<section id="course-d2" data-label="第二天　内容运营与自动化">
+<h3 class="day-title"><span>第二天</span> AI 内容运营与自动化</h3>
+<p><b>教学目标</b>让团队掌握从内容策划到批量生产的完整过程。</p>
+<h4 class="lesson-title">一、新媒体运营理论</h4>
+<ul>
+<li>账号定位与用户画像</li>
+<li>品牌账号、个人账号、矩阵账号</li>
+<li>用户需求与消费心理</li>
+<li>对标账号分析</li>
+<li>爆款内容拆解</li>
+<li>热点获取与选题方法</li>
+<li>内容结构与情绪设计</li>
+<li>流量、转化、留存、复购</li>
+<li>内容数据分析与复盘</li>
+</ul>
+<h4 class="lesson-title">二、AI 视觉设计与品牌 VI</h4>
+<ul>
+<li>品牌视觉体系</li>
+<li>色彩、字体、构图、排版</li>
+<li>参考图分析与风格提取</li>
+<li>商品摄影与场景生成</li>
+<li>品牌视觉一致性</li>
+<li>多尺寸、多平台物料适配</li>
+</ul>
+<h4 class="lesson-title">三、AI 图文内容生产</h4>
+<ul>
+<li>公众号文章</li>
+<li>小红书笔记</li>
+<li>演出海报</li>
+<li>艺人介绍</li>
+<li>社群推广文案</li>
+<li>商品卖点提炼</li>
+<li>活动策划与营销方案</li>
+<li>一份素材的多平台改写</li>
+</ul>
+<h4 class="lesson-title">四、AI 视频剪辑与生成</h4>
+<ul>
+<li>视频脚本与分镜</li>
+<li>素材识别与整理</li>
+<li>演出精彩片段提取</li>
+<li>语音识别与字幕生成</li>
+<li>AI 配音</li>
+<li>图生视频与补充镜头</li>
+<li>视频包装与封面生成</li>
+<li>自动化剪辑 Skill</li>
+</ul>
+<p><b>剪辑实操</b>按“选、剪、听、包、出”五步，完成选片、剪辑、试听、包装与导出。</p>
+<h4 class="lesson-title">五、内容自动化系统搭建</h4>
+<ul>
+<li>工作流的基本概念</li>
+<li>触发条件、执行动作、输出结果</li>
+<li>多个 Skill 协同</li>
+<li>定时任务</li>
+<li>批量生产</li>
+<li>人工审核与异常处理</li>
+<li>内容素材库建设</li>
+</ul>
+<h4 class="lesson-title">综合案例　一场 Livehouse 演出的全渠道宣发</h4>
+<p>输入乐队资料、演出信息、历史照片和授权视频素材，完成以下五个环节的内容生产。</p>
+<table data-widths="130 338" data-index="standard">
+<tr><th>生产环节</th><th>产出</th></tr>
+<tr><td>演出预热</td><td>海报、公众号推文</td></tr>
+<tr><td>平台获客</td><td>小红书笔记、短视频</td></tr>
+<tr><td>私域转化</td><td>社群文案、观演提醒</td></tr>
+<tr><td>演出现场</td><td>精彩切片、现场快讯</td></tr>
+<tr><td>演出结束</td><td>回顾视频、周边商品推广</td></tr>
+</table>
+<p class="key"><b>当日考察点</b>能否将一套原始素材转换为不同平台的内容，并通过 Skill 重复执行其中一个生产环节。</p>
+</section>
+<section id="course-d3" data-label="第三天　AIGC 创意生产">
+<h3 class="day-title"><span>第三天</span> AIGC 创意生产与商业化</h3>
+<p><b>教学目标</b>探索 AI 对音乐公园现有产品及新增商业机会的影响，发挥 1701 在音乐行业的优势。</p>
+<h4 class="lesson-title">一、AIGC 生成原理</h4>
+<ul>
+<li>文生图、图生图、图生视频、文生视频</li>
+<li>参考图与多模态控制</li>
+<li>人物一致性、场景一致性、风格一致性</li>
+<li>镜头语言与运镜</li>
+<li>模型选择、生成成本与质量判断</li>
+</ul>
+<h4 class="lesson-title">二、AI 音乐生成</h4>
+<ul>
+<li>AI 音乐生成的基本原理</li>
+<li>音乐风格、情绪、节奏、乐器描述</li>
+<li>歌词创作与歌曲结构</li>
+<li>原创音乐生成与版本迭代</li>
+<li>人声与伴奏的基础处理</li>
+<li>音乐与画面的配合</li>
+<li>素材来源与商业使用授权</li>
+</ul>
+<h4 class="lesson-title">三、AI 短剧与叙事创作</h4>
+<ul>
+<li>故事创意与世界观</li>
+<li>人物设定</li>
+<li>剧本与分镜</li>
+<li>角色一致性</li>
+<li>场景生成</li>
+<li>镜头生成</li>
+<li>配音、音效与后期合成</li>
+</ul>
+<h4 class="lesson-title">四、数字人及品牌 IP</h4>
+<ul>
+<li>虚拟人物设计</li>
+<li>数字人口播</li>
+<li>虚拟主理人</li>
+<li>品牌人格化表达</li>
+<li>IP 视觉资产库</li>
+<li>IP 周边产品延展</li>
+</ul>
+<h4 class="lesson-title">五、AIGC 商业产品探索</h4>
+<table data-widths="137 331" data-index="cases">
+<tr><th>业务方向</th><th>课堂案例</th></tr>
+<tr><td>音乐商店</td><td>个性化唱片封面、定制音乐礼物</td></tr>
+<tr><td>Livehouse</td><td>原创演出开场视觉、氛围短片</td></tr>
+<tr><td>文化客厅</td><td>原创空间背景音乐、沉浸式视觉</td></tr>
+<tr><td>品牌传播</td><td>1701 音乐公园系列 AI 短剧</td></tr>
+<tr><td>商业合作</td><td>品牌联名音乐与创意广告</td></tr>
+<tr><td>艺人服务</td><td>原创歌曲概念视觉、AI MV 样片</td></tr>
+</table>
+<p class="key"><b>当日考察点</b>小组完成一条原创音乐与视觉结合的作品，并说明它面向谁、能用在哪里、制作成本以及商业化可能性。</p>
+</section>
+<section id="course-d4" data-label="第四天　AI 业务重构">
+<h3 class="day-title"><span>第四天</span> AI 业务重构与企业知识库</h3>
+<p><b>教学目标</b>让学员开始用自己的业务资料解决实际工作问题。</p>
+<h4 class="lesson-title">一、AI 业务重构的方法论</h4>
+<ul>
+<li>如何拆解现有工作流程</li>
+<li>识别重复性工作</li>
+<li>识别信息传递中的损耗</li>
+<li>哪些工作适合自动化</li>
+<li>哪些环节需要人工决策</li>
+<li>如何衡量 AI 带来的效率提升</li>
+</ul>
+<h4 class="lesson-title">二、数据治理与数据资产</h4>
+<ul>
+<li>原始数据采集</li>
+<li>数据标准化</li>
+<li>数据清洗与去重</li>
+<li>数据关联</li>
+<li>数据分类与标签体系</li>
+<li>AI 批量提取信息</li>
+<li>AI 自动分类与打标</li>
+<li>数据质量检查</li>
+</ul>
+<h4 class="lesson-title">三、RAG 与企业知识库</h4>
+<ul>
+<li>什么是 RAG（检索增强生成）</li>
+<li>为什么模型需要企业内部知识</li>
+<li>文档解析与切分</li>
+<li>向量化与语义检索</li>
+<li>知识召回与答案生成</li>
+<li>来源引用与准确性验证</li>
+<li>知识库更新及权限管理</li>
+</ul>
+<h4 class="lesson-title">四、1701 企业数据建设实操</h4>
+<table data-widths="130 338" data-index="cases">
+<tr><th>数据资产</th><th>需要整理的内容</th></tr>
+<tr><td>艺人库</td><td>乐队介绍、音乐风格、演出记录、授权素材</td></tr>
+<tr><td>演出库</td><td>场次、票价、上座情况、场租、演出类型</td></tr>
+<tr><td>商品库</td><td>品类、售价、卖点、库存、关联艺人</td></tr>
+<tr><td>用户库</td><td>经授权收集的偏好、消费记录、活动参与</td></tr>
+<tr><td>内容库</td><td>海报、视频、文案、传播数据</td></tr>
+<tr><td>经营库</td><td>收入、成本、场地、商品及酒水消费</td></tr>
+</table>
+<h4 class="lesson-title">五、智能助手搭建</h4>
+<p>每个岗位可以选择一个助手进行实际搭建。</p>
+<ul>
+<li>演出策划助手</li>
+<li>艺人资料助手</li>
+<li>音乐商店导购助手</li>
+<li>智能客服助手</li>
+<li>私域运营助手</li>
+<li>财务分析助手</li>
+<li>管理层经营助手</li>
+</ul>
+<p class="key"><b>当日考察点</b>学员能够整理一批自己的脱敏业务数据，完成分类打标，构建一个可查询资料的智能助手，并验证它在资料缺失和信息冲突时的表现。</p>
+</section>
+<section id="course-d5" data-label="第五天　DeepSeek 与 Harness">
+<h3 class="day-title"><span>第五天</span> DeepSeek Harness 与企业级应用搭建</h3>
+<p><b>教学目标</b>理解 AI 应用背后的运行机制，并搭建可以解决岗位问题的业务平台原型。</p>
+<h4 class="lesson-title">一、DeepSeek 与模型部署</h4>
+<ul>
+<li>国产模型生态</li>
+<li>开源模型与商业模型</li>
+<li>模型能力与成本评估</li>
+<li>本地部署与云端调用</li>
+<li>企业数据与模型的关系</li>
+<li>多模型协同使用</li>
+</ul>
+<h4 class="lesson-title">二、Agent Harness</h4>
+<p>DeepSeek 是模型，Agent Harness 是让模型能够调用工具、执行任务并管理执行过程的运行框架。课程从六个核心部件展开。</p>
+<table data-widths="170 298" data-index="cases">
+<tr><th>核心部件</th><th>教学内容</th></tr>
+<tr><td>循环 Loop</td><td>AI 如何持续执行任务，何时停止</td></tr>
+<tr><td>工具 Tool</td><td>如何调用外部能力</td></tr>
+<tr><td>权限 Permission</td><td>什么能自动执行，什么需要人确认</td></tr>
+<tr><td>上下文 Context</td><td>如何管理一次任务中的信息</td></tr>
+<tr><td>记忆 Memory</td><td>如何保留长期业务知识与工作习惯</td></tr>
+<tr><td>技能 Skill</td><td>如何按需加载已有工作能力</td></tr>
+</table>
+<p>再串联第一天的 MCP、API、CLI，让学员理解一个智能体是如何工作的。</p>
+<h4 class="lesson-title">三、B 端产品搭建基础</h4>
+<ul>
+<li>产品需求分析</li>
+<li>业务流程设计</li>
+<li>数据表设计</li>
+<li>前端页面与后台管理</li>
+<li>数据导入与导出</li>
+<li>增删改查</li>
+<li>可视化图表</li>
+<li>AI 能力接入</li>
+<li>用户角色与权限</li>
+<li>测试、部署与版本管理</li>
+</ul>
+<h4 class="lesson-title">四、1701 业务平台实战</h4>
+<table data-widths="154 314" data-index="cases">
+<tr><th>平台方向</th><th>核心功能</th></tr>
+<tr><td>演出经营复盘平台</td><td>票房、上座率、酒水、周边、场次对比</td></tr>
+<tr><td>音乐商店管理平台</td><td>商品管理、库存、销售、选品分析</td></tr>
+<tr><td>用户 CRM 系统</td><td>用户档案、标签、授权状态、活动推荐</td></tr>
+<tr><td>内容运营平台</td><td>选题、素材、内容生产、发布记录、数据复盘</td></tr>
+<tr><td>艺人管理平台</td><td>艺人档案、历史演出、合作记录</td></tr>
+<tr><td>管理层经营看板</td><td>多业务板块汇总、异常提醒、辅助决策</td></tr>
+</table>
+<p class="key"><b>当日考察点</b>小组选择一个平台，完成可操作的原型。能够导入数据、查看信息、修改记录、生成分析结果，并演示 AI 在其中承担了什么工作。</p>
+</section>
+</article>
+<p class="course-note"><b>课程调整说明</b>根据开课时 AI 模型和工具的最新情况，课程大纲中的工具选用、演示内容和实操案例可能会相应调整。</p>
+<script>
+(()=>{
+ const root=document.getElementById('p17-course');
+ const menu=root.querySelector('.controls');
+ const topbar=document.getElementById('p17-nav');
+ const entries={overview:'课程总览',d1:'第一天',d2:'第二天',d3:'第三天',d4:'第四天',d5:'第五天'};
+ const groups=[];
+ function move(section){
+  const offset=menu.offsetHeight+(topbar?.offsetHeight||0);
+  window.scrollBy({top:section.getBoundingClientRect().top-offset,behavior:'instant'});
+ }
+ function button(text,section,holder){
+  const b=document.createElement('button');
+  b.type='button';
+  b.className='jump';
+  b.textContent=text;
+  b.setAttribute('aria-controls',section.id);
+  b.onclick=()=>move(section);
+  if(holder)holder.replaceChildren(b);
+  return b;
+ }
+ for(const [id,label] of Object.entries(entries)){
+  const section=root.querySelector('#course-'+id);
+  const item=button(label,section);
+  menu.append(item);
+  groups.push({section,item});
+ }
+ for(const t of root.querySelectorAll('table')){
+  const headings=Array.from(t.rows[0].cells);
+  const widths=t.dataset.widths.split(' ').map(Number);
+  headings.forEach((cell,i)=>cell.style.width=(widths[i]/468*100)+'%');
+  for(const row of Array.from(t.rows).slice(1)){
+   Array.from(row.cells).forEach((cell,i)=>cell.dataset.field=headings[i].textContent);
+   if(t.dataset.index==='days')button(row.cells[0].textContent,groups[row.rowIndex].section,row.cells[0]);
+  }
+ }
+ menu.hidden=false;
+ function update(){
+  if(!root.offsetWidth)return;
+  const top=topbar?.offsetHeight||0;
+  const y=top+menu.offsetHeight+36;
+  let active=groups[0];
+  for(const row of groups)if(row.section.getBoundingClientRect().top<=y)active=row;
+  if(window.scrollY>0&&window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)active=groups.at(-1);
+  for(const row of groups){
+   if(row===active)row.item.setAttribute('aria-current','location');
+   else row.item.removeAttribute('aria-current');
+  }
+ }
+ const resize=()=>{
+  root.style.setProperty('--course-top',(topbar?.offsetHeight||0)+'px');
+  update();
+ };
+ window.addEventListener('scroll',update,{passive:true});
+ const ro=new ResizeObserver(resize);
+ if(topbar)ro.observe(topbar);
+ ro.observe(root);
+ resize();
+})();
+</script>
+</div>
+<!-- park-course:end -->
+</section>
+<section class="part" id="tests" aria-labelledby="tests-heading">
+<h2 class="part-title" id="tests-heading"><span>Part 5</span> 岗位实操与结课验收</h2>
+<p class="lead">课堂样例均为虚构。团队交付由接手岗验收，个人须独立完成换题。真实接口、客户名单和实际推送不在课堂验收范围内。</p>
+<h3 class="subhead">岗位练习与交付样例</h3>
+<div id="samples">
+<details id="exercise-01">
+<summary><span class="idx">A</span><b>艺人建档与场次立项</b></summary>
+<div class="discussion"><dl class="detailgrid"><div><dt>课堂教什么</dt><dd>在指令中交代任务、资料、限制、输出和核查要求。分开长期艺人档案和单场表，保存并恢复指定版本。</dd></div>
+<div><dt>当场练什么</dt><dd>给同一乐队两次演出、两份冲突时间和一张过期照片。学员提取资料，追问缺项，复制新场次后恢复旧版。</dd></div>
+<div><dt>交给下一岗</dt><dd>带来源的艺人卡、授权清单、A/B 两张场次表和变更记录，交给宣发、商店与客服。</dd></div>
+<div><dt>怎样算通过</dt><dd>统筹抽换场地。接手人能指出权威版本，区分入场与开演，过期照片不入选，未知票价标待核。</dd></div></dl>
+<div class="links"><a href="#job-01">回看业务问题</a><span>相关课程　<a href="#course-d1" aria-label="艺人建档与场次立项练习，查看第一天课程">第一天</a> · <a href="#course-d4" aria-label="艺人建档与场次立项练习，查看第四天课程">第四天</a></span></div></div>
+</details>
+<details id="exercise-02">
+<summary><span class="idx">B</span><b>音乐商店入库与导购</b></summary>
+<div class="discussion"><dl class="detailgrid"><div><dt>课堂教什么</dt><dd>让同一商品编号连接入库、库存、商城、推荐和取货。区分现货、预订、已付待提与待核规格。</dd></div>
+<div><dt>当场练什么</dt><dd>导入 CD、黑胶、T 恤、吉他和 CD 机。模拟 CD 可售归零，改页面、候补说明与客服答复，保留已付自提。</dd></div>
+<div><dt>交给下一岗</dt><dd>商品主表、库存公式、版本对照、一个可预览的详情页及暂停销售清单，交店长与客服。</dd></div>
+<div><dt>怎样算通过</dt><dd>店长改锁定量，接手人能重算。五件商品编号不混，未知规格不编，零库存止售、停推荐，已锁单仍可核验取货。</dd></div></dl>
+<div class="links"><a href="#job-02">回看业务问题</a><span>相关课程　<a href="#course-d1" aria-label="音乐商店入库与导购练习，查看第一天课程">第一天</a> · <a href="#course-d4" aria-label="音乐商店入库与导购练习，查看第四天课程">第四天</a></span></div></div>
+</details>
+<details id="exercise-03">
+<summary><span class="idx">C</span><b>日常传播与临时热点</b></summary>
+<div class="discussion"><dl class="detailgrid"><div><dt>课堂教什么</dt><dd>从观众行动倒推内容，用一张核准的资料表批量改写与审核。常规覆盖官宣、开票、临演、当日指引、演后回顾及平日上新。</dd></div>
+<div><dt>当场练什么</dt><dd>排一周内容，剪一段已授权现场素材。套用配套材料的八套热点模板，抽测一条加场和一条未证实传言。</dd></div>
+<div><dt>交给下一岗</dt><dd>一张发布日历、四个渠道样稿、素材来源表、热点索引与停发记录，交运营复核。</dd></div>
+<div><dt>怎样算通过</dt><dd>宣发抽查四稿的厅别、时间、价格、权益与来源。传言不作事实发布，换版本后所有待发旧稿均暂停。</dd></div></dl>
+<div class="links"><a href="#job-03">回看业务问题</a><span>相关课程　<a href="#course-d2" aria-label="日常传播与临时热点练习，查看第二天课程">第二天</a></span></div></div>
+</details>
+<details id="exercise-04">
+<summary><span class="idx">D</span><b>高校、达人与好友计划</b></summary>
+<div class="discussion"><dl class="detailgrid"><div><dt>课堂教什么</dt><dd>同时设计演出、音乐市集和平日上新入口。分清曝光、报名、核销、首次入会和复购各自的分母。</dd></div>
+<div><dt>当场练什么</dt><dd>高校、达人、好友各建一个入口，另放一笔重复扫码、一笔未带码到店。用同一规则还原到店和成交。</dd></div>
+<div><dt>交给下一岗</dt><dd>渠道码表、可追踪的发布计划、渠道漏斗和一条下轮投放建议，交获客负责人。</dd></div>
+<div><dt>怎样算通过</dt><dd>运营按三条渠道抽查。重复记录只算一次，未知单单列，不能串联的数据不报转化率，渠道成效归入获客复盘。</dd></div></dl>
+<div class="links"><a href="#job-04">回看业务问题</a><span>相关课程　<a href="#course-d2" aria-label="高校、达人与好友计划练习，查看第二天课程">第二天</a> · <a href="#course-d5" aria-label="高校、达人与好友计划练习，查看第五天课程">第五天</a></span></div></div>
+</details>
+<details id="exercise-05">
+<summary><span class="idx">E</span><b>原创内容与品牌合作</b></summary>
+<div class="discussion"><dl class="detailgrid"><div><dt>课堂教什么</dt><dd>区分剪辑已有演出与创作新故事，学习原创音画、品牌一致性和从提案到交付凭证的管理。</dd></div>
+<div><dt>当场练什么</dt><dd>以「散场后的一张唱片」做原创概念短片与唱片外封。模拟商场音乐市集合作，抽掉一项授权，判断哪些物料暂缓。</dd></div>
+<div><dt>交给下一岗</dt><dd>配有原创音乐的 15 秒概念片、外封样稿、来源表和权益履约表，交商务、场务及门店。</dd></div>
+<div><dt>怎样算通过</dt><dd>商务核对每项权益的负责人、期限和证据。缺授权物料不上架，授权范围外的录音不使用，应收和实收分开。</dd></div></dl>
+<div class="links"><a href="#job-05">回看业务问题</a><span>相关课程　<a href="#course-d3" aria-label="原创内容与品牌合作练习，查看第三天课程">第三天</a></span></div></div>
+</details>
+<details id="exercise-06">
+<summary><span class="idx">F</span><b>演出执行与变更协同</b></summary>
+<div class="discussion"><dl class="detailgrid"><div><dt>课堂教什么</dt><dd>教版本生效、任务分派、期限、凭证、逾期上报和复查。识别 AI 看不到的外部页面和现场屏。</dd></div>
+<div><dt>当场练什么</dt><dd>A 厅入场从 19:00 改为 18:30，开演 20:00 不变。B 厅保持原安排。分别按自营与场租走一遍，故意留一项未回执。</dd></div>
+<div><dt>交给下一岗</dt><dd>变更单、票务联络／宣发社群／客服会员／现场商店四岗清单、回执证据和未结事项，交统筹。</dd></div>
+<div><dt>怎样算通过</dt><dd>统筹查票页与通知、旧稿排期、旧问答、现场屏和排班。吧台与自提提前，B 厅不动。缺一份回执仍显示未完成。</dd></div></dl>
+<div class="links"><a href="#job-06">回看业务问题</a><span>相关课程　<a href="#course-d4" aria-label="演出执行与变更协同练习，查看第四天课程">第四天</a> · <a href="#course-d5" aria-label="演出执行与变更协同练习，查看第五天课程">第五天</a></span></div></div>
+</details>
+<details id="exercise-07">
+<summary><span class="idx">G</span><b>专项客服与知识库</b></summary>
+<div class="discussion"><dl class="detailgrid"><div><dt>课堂教什么</dt><dd>教材料切分、索引、来源引用、更新和权限隔离。让学员识别该追问、该查表和该停止作答的时机。</dd></div>
+<div><dt>当场练什么</dt><dd>测试双厅歧义、有效公告、过期规则、库存断连、他人订单、无依据退票六问，再换新公告检查答复。</dd></div>
+<div><dt>交给下一岗</dt><dd>可演示的观演与到店助手、公开问答库、六题测试记录及转人工单，交客服主管。</dd></div>
+<div><dt>怎样算通过</dt><dd>六题逐项比对预期。事实有有效出处，歧义先追问，断连不猜库存，越权不披露，旧版不再召回，转人工有接手人。</dd></div></dl>
+<div class="links"><a href="#job-07">回看业务问题</a><span>相关课程　<a href="#course-d4" aria-label="专项客服与知识库练习，查看第四天课程">第四天</a></span></div></div>
+</details>
+<details id="exercise-08">
+<summary><span class="idx">H</span><b>会员转化与定向回访</b></summary>
+<div class="discussion"><dl class="detailgrid"><div><dt>课堂教什么</dt><dd>用表格模拟会员 CRM。设计入场、自提、点单、结账的自愿入口，区分服务、会员登记和营销订阅。</dd></div>
+<div><dt>当场练什么</dt><dd>四人分别只购票、订阅新碟、已退订、只订活动。选择到货对象，再将商品改为缺货，重跑筛选。</dd></div>
+<div><dt>交给下一岗</dt><dd>来源及授权字段表、筛选规则、名单与排除理由、演后回顾／同类演出／到货样稿，交会员运营。</dd></div>
+<div><dt>怎样算通过</dt><dd>运营逐人说明去留。库存充足时仅订阅新碟且满足其他条件者入选，售罄后名单清空，变更通知不夹促销。</dd></div></dl>
+<div class="links"><a href="#job-08">回看业务问题</a><span>相关课程　<a href="#course-d4" aria-label="会员转化与定向回访练习，查看第四天课程">第四天</a> · <a href="#course-d5" aria-label="会员转化与定向回访练习，查看第五天课程">第五天</a></span></div></div>
+</details>
+<details id="exercise-09">
+<summary><span class="idx">I</span><b>日常零售与文化客厅</b></summary>
+<div class="discussion"><dl class="detailgrid"><div><dt>课堂教什么</dt><dd>用本地生活平台周边 3–5 公里推荐做示例，连接门店、商城和点单。让未入会顾客也能完成选购和售后。</dd></div>
+<div><dt>当场练什么</dt><dd>周六无演出，有人想试听新碟并选无酒精饮品。临时加入客厅包场和招牌饮品售罄，改写路线与替代方案。</dd></div>
+<div><dt>交给下一岗</dt><dd>一份平日到店方案、菜单与商品搭配、活动排期和独立零售日表，交现场负责人。</dd></div>
+<div><dt>怎样算通过</dt><dd>门店按方案走一遍。未购票、未入会也能下单，不推荐缺货品或占用空间，平日成交和场租都不混入票房。</dd></div></dl>
+<div class="links"><a href="#job-09">回看业务问题</a><span>相关课程　<a href="#course-d2" aria-label="日常零售与文化客厅练习，查看第二天课程">第二天</a> · <a href="#course-d4" aria-label="日常零售与文化客厅练习，查看第四天课程">第四天</a></span></div></div>
+</details>
+<details id="exercise-10">
+<summary><span class="idx">J</span><b>经营复盘与管理监督</b></summary>
+<div class="discussion"><dl class="detailgrid"><div><dt>课堂教什么</dt><dd>学会按场次、厅别、艺人、渠道、品类和时段分析。缺分母不算比率，分开事实、解释与验证计划。</dd></div>
+<div><dt>当场练什么</dt><dd>用两厅、一组平日订单和一条重复自提记录生成看板。去掉场租票数再跑一次，比较报表的变化。</dd></div>
+<div><dt>交给下一岗</dt><dd>可导入样表的经营看板、一页复盘、改进行动单和操作手册更新建议，交财务与负责人。</dd></div>
+<div><dt>怎样算通过</dt><dd>财务复算差额为零。管理者能查某个数字的来处，指出一个不能得出的结论，分派一项下场能验证的改动。</dd></div></dl>
+<div class="links"><a href="#job-10">回看业务问题</a><span>相关课程　<a href="#course-d5" aria-label="经营复盘与管理监督练习，查看第五天课程">第五天</a></span></div></div>
+</details>
+</div>
+<h3 class="subhead">跨岗位验收场景</h3>
+<div class="halves">
+<div><b>题一 · 两厅同晚，入场变更</b><p>A 厅自营，公告从第 1 版换到第 2 版，入场 19:00 改为 18:30，开演仍为 20:00。B 厅纯场租，入场仍为 19:00。第二轮假设 A 厅也改为场租，入场时间仍提前半小时，主办方暂未回执。</p></div>
+<div><b>题二 · CD 售罄，仍有已付订单</b><p>商品 C01 实存 30 张，已付锁定 24 张，另有 6 张不可售。先让锁定量为 23，运行一次推荐，再调回 24。四名乐迷分别为仅购票、允许新品提醒、已退订和只订阅活动。</p></div>
+<div><b>题三 · 两厅销售与独立零售</b><p>A 厅有效票 100 张，去重核销 80 人，其中 12 人首次入会。A 厅周边实付 1,500 元，退款 100 元，酒水净收 600 元。自提日志里另有同一笔 300 元的领取记录。B 厅零售净收 700 元，散客 300 元，B 厅无票数。</p></div>
+<div><b>题四 · 周末没有演出</b><p>顾客从附近商场看到试听活动，未入会，想买唱片和无酒精饮品。文化客厅已出租，原推荐饮品售罄。让另一位同事根据可用空间、在售清单与授权记录重新接待。</p></div>
+</div>
+</section>
+<section class="part" id="services" aria-labelledby="services-heading">
+<h2 class="part-title" id="services-heading"><span>Part 6</span> 分阶段落地</h2>
+<p class="lead">一期结课后，各岗持续归拢业务数据，记录 AI 做了什么、员工改了什么、为什么改。这些记录能帮助团队判断哪些步骤可以全自动执行，也能为后续评估专有模型提供依据。</p>
+<ol class="stages">
+<li>
+<h3><small>第一阶段　·　五天实战课程</small>搭建半自动化工作流</h3>
+<p><b>人和 AI 怎么分工</b>学员用脱敏资料发起任务。AI 整理艺人档案、起草宣传文案、生成商品卡和客服答复。各岗核对事实、授权和库存，练习审核与交接。</p>
+<p><b>结课后持续积累数据</b>每次任务完成后，按艺人、场次或商品编号关联原始资料、AI 初稿、人工定稿和修改原因。统筹定期去重，标注有效版本并整理例外情况。</p>
+<p><b>资料归到哪里</b>初期用表格和文件夹模拟四类归档。企业知识库存核准资料，业务数据库记销售和库存，会员 CRM 管偏好和授权，企业协同系统留存审批和改动记录。</p>
+<p><b>一期交付</b>岗位模板、原创作品、AI 助手、应用原型与归档表。每项任务记一行，填写资料位置和授权范围，会员明细留在原系统。<a class="noprint" id="archive-template" download="1701-课后数据归档表.csv">下载课后数据归档表（CSV）↓</a></p>
+</li>
+<li>
+<h3><small>第二阶段　·　业务陪跑</small>让部分环节实现全自动化</h3>
+<p><b>陪跑怎么做</b>我们定期和各岗对照 AI 初稿与人工定稿，找出反复返工的原因。一起补齐资料、修改指令或调整分工。员工独立完成下一批任务后，我们再核对同类问题是否解决。</p>
+<p><b>哪些环节能交给 AI</b>优先选择高频、规则明确、结果可核对的任务。经授权接入后，AI 可在资料入库时自动分类、查重，在场次变更获批后自动排查旧稿、分派任务。</p>
+<p><b>何时转为全自动</b>用历史记录检验常规任务和异常情况。负责人确认规则后，符合条件的任务自动执行并留痕。资料冲突、权限不足或接口中断时暂停，交对应岗位处理。</p>
+<p><b>陪跑交付</b>按约定启用的自动化流程、各岗操作手册、异常处理清单和迭代记录。负责人能查看执行结果、暂停流程并切回人工。</p>
+</li>
+<li>
+<h3><small>第三阶段　·　按需部署</small>评估是否部署专有模型</h3>
+<p><b>什么时候值得部署</b>当现有模型配合知识库仍难以稳定处理专业任务，或无法满足数据隔离、响应速度及成本要求时，再考虑部署专有模型。</p>
+<p><b>怎么选方案</b>选取已获授权的脱敏样本，将人工定稿和确认过的例外处理方式作为参考答案。用同一批任务比较现有方案与候选模型的准确性、响应时间和运行成本。</p>
+<p><b>如何接入业务</b>确认部署后，按岗位配置访问权限，连接知识库与业务系统。分批开放给团队，保留版本记录、异常告警和切回原方案的能力。</p>
+<p><b>按评估结果交付</b>先提供模型选型建议和部署预算。确定实施后，再按约定交付运行环境、接入配置、测试记录和运维手册。</p>
+</li>
+</ol>
+<p class="scope"><b>合作范围</b>　一期课程用脱敏样本搭建工作流原型。后续陪跑、自动化接入与专有模型部署按需开展，实施范围、周期和费用分别确认。</p>
+</section>
+</main>
+<footer>
+<p><b>开课前待确认</b>　每类演出的售票方和数据权限、分账是否单列、现用软件和导出能力、字段口径、素材授权、验收负责人、排课与管理层小课安排。</p>
+<a href="#blueprints">返回业务蓝图 ↑</a>
+</footer>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const icon=k=>'<svg class="ico" aria-hidden="true"><use href="#u-'+k+'"/></svg>';
+const systems=[['book','企业知识库'],['base','业务数据库'],['group','会员 CRM'],['tasks','企业协同系统']];
+// 每项依次为业务名称、四套系统的依据、AI 动作、人工核准和下一岗。
+const business=[
+['音乐商店','商品资料、卖点、授权','SKU、售价、可售量、订单','品类偏好、复购、订阅','入库、审价、上架、补货','识别入库单，按规格整理 SKU，拟商品分类、详情页卖点与关联推荐，标记缺图和库存差异。','店长核价、核实货物与锁定量，采购确认供货及销售许可。','门店、商城和客服共用清单。缺货时停新售、停推广，已付款自提单继续履约。'],
+['演出与 Livehouse','艺人档案、素材授权、场地规则','场次、售票、核销、分账','自愿登记的观演与订阅偏好','立项、排期、审批、现场交接','整理艺人资料，检查版本冲突，起草海报、公众号和短视频稿。按可用预售量建议备货。','统筹核场次，商务核合同，票务确认售票平台、改页权和可用数据。','宣发、场务、商店与客服按同一编号执行。纯场租的外部票务变更由主办方回执。'],
+['私域与会员','权益规则、服务话术、常见问答','订单状态、核销、到货、退款','授权、标签、偏好、互动与退订','分群复核、回访、客诉时限','按兴趣和需求拟活动、到货或复购邀请。按用户选择调整内容和渠道，标记频繁打扰的风险。','运营核对授权、已购、缺货、频率与退订，投诉交人工处理。','推送结果回到 CRM。客服接未解决问题，买手接明确的需求反馈。'],
+['内部管理与复盘','制度、培训材料、岗位 SOP','收入、成本、退款、毛利','留存、复购、客群汇总','审批、责任人、截止与回查','整理会议任务，按日、场次、渠道和人群形成差异报告，标出数据缺口与待验证假设。','财务核合同及收支，业务负责人排除口径变化，管理层确定改进项和负责人。','各岗执行并交证据。经验证的做法更新 SOP，未证实的推测留在复盘记录。'],
+['文化客厅与餐饮','菜单、空间介绍、租赁规则','点单、备料、等候、档期与场租','自愿提供的口味和活动偏好','值班、排班、预订与交付','结合时段、可用客流和库存建议咖啡、酒水与套餐，或为文化客厅拟空间使用方案。','店长核菜单和服务能力，场务确认租赁档期。小酒吧按实际接待能力安排。','吧台与现场接待按班次履约。商品推荐交门店，场租收入交财务单列。'],
+['专业音乐商品','唱片版号、CD、吉他、设备规格','采购、版本库存、单品毛利','收藏风格、预算、设备需求','选品、核权、定制和售后','对比版本、设备兼容性与预算，生成导购问答。区分外包装定制和录音制作需求。','采购核版号、货源、规格和售后，商务确认图案、音频等使用权限。','商店获得可售清单，客服获得版本对照与售后答复，未经确认的定制不承诺。'],
+['高校、达人与好友计划','高校、社团、乐队、达人素材','渠道编号、报名、核销、净销售','来源、推荐关系、订阅意愿','招募、物料、投放与对账','匹配社团、乐队和达人，按渠道生成活动文案。分渠道分析报名、到场和后续购买。','渠道负责人核准合作内容、追踪码和权益，防止重复归因。','渠道岗决定继续合作或调整投放。会员岗仅跟进主动订阅者。'],
+['品牌与商务合作','品牌案例、权益、场地方案','合同、联名销售、回款','授权范围内的客群汇总','提案、签约、履约、验收','按合作目标起草赞助、音乐市集与联名提案，把合同权益拆为有期限和凭证的任务。','商务核授权边界、成本和权益，负责人批准合同，财务核结算条件。','内容岗、场务、门店分别履约。商务凭照片、链接与回款记录结案或续约。']
+];
+// 环节字段为名称、四套系统、AI 处理、人工确认及交接、涉及业务下标。
+const routes=[
+{entry:'观看演出',ico:'ticket',title:'“我想看这支乐队，也想带张唱片回家。”',
+goods:'按阵容选唱片与限定周边，线上预售，门店或演出现场自提。',
+path:[['先解决观演需求','看演出预告、查入场规则。买票与买周边各自下单，提货时核验订单。'],['让本人选择怎样保持联系','在入场、自提或点单时提供企微与入会入口，用户可另选关注的乐队。'],['下一次回来做什么','同风格演出开票或新唱片到货，按订阅邀请。也可以只参加试听会。']],
+steps:[
+['艺人建档','经纪资料、艺人简介、照片授权','场次编号、厅别、入场与开演','仅看授权范围内的风格汇总','统筹核资料，商务核售票权','抽取作品和看点，标注缺项与冲突，草拟官宣海报和多平台文案。','统筹批准场次表与素材。宣发按版本排期，店长据此选品，客服沿用同一口径。',[1,0,7]],
+['现场与提货','场馆指引、退改与自提规则','可用预售数、可售量、锁单与核销','可匿名问路，个人订单需核验','店长备货，场务排班，客服接异常','按客流预估备货，查订单和库存回答能否买、何时取。缺依据的退改问题转人工。','店长核可售量与自提时段，交现场与客服。场租票务问题转主办方，门店继续服务。',[1,0,4,5]],
+['授权回访','演后影像授权、新品说明','上架状态、在售票种和可售量','用户选择的乐队、渠道及退订','会员岗审名单，内容岗审回顾','匹配相关专辑和下一场演出，为公众号、企微社群和个人订阅分别拟稿。','运营排除未授权、已购和缺货项。用户可以只看演后回顾，随时取消订阅。',[2,6,0]],
+['演后回顾','已核准的提货时段和话术','场次核销、周边净销售、未取订单','首次入会来源、同批观众的复购情况','财务核账，店长核对提货情况','区分购票、入场、自提和零售，归类“散场还能取吗”等问题，比较同类场次。','管理层确认是否改提货时间，客服据此更新服务规则。',[3,0,1]]
+]},
+{entry:'商城购片',ico:'disc',title:'“这张专辑有两个黑胶版本，怎么选？”',
+goods:'从唱片版本、设备和预算出发，提供线上直购、门店自提或试听。',
+path:[['先把版本讲清楚','对照版号、规格、售价和库存。顾客可直接买唱片，不需要先买演出票。'],['让收藏偏好由本人填写','结账或自提时，可以只订阅指定版本补货，也可以选择收藏风格。'],['从线上延伸到门店','到货通知、试听会或设备体验按需推荐。买过的同版唱片不重复推。']],
+steps:[
+['选品入库','专辑、版号、曲目说明与货源文件','采购单、SKU、到货量、成本和售价','收藏需求与候补汇总','买手核版，店长审价与上架','识别入库资料，区分黑胶和 CD 版本，生成分类、卖点、商品详情及短视频脚本。','采购核版本与供货权，店长验货核价后上架。客服和门店同步版本对照表。',[5,0]],
+['下单与履约','设备兼容、提货和售后规则','可售量、已锁库存、订单与退款','允许游客浏览，订单查询先验身份','仓库锁单，门店确认取货','解释版本差异，按预算给出选择。调用库存查能否买，区分待提订单与新订单。','收银或商城完成交易。仓库按订单备货，提货岗完成核销，异常转售后。',[0,5]],
+['到货与试听','新品资料、试听安排、活动说明','实际到货量、活动余位与已购记录','版本订阅、风格、渠道、退订','运营复核触达，文化客厅留位','匹配候补用户，生成到货消息和试听邀请，避免向已购同版用户重复推荐。','运营核授权和库存后再发。店长承接试听，选品岗收集缺版与定制咨询。',[2,4,5]],
+['调整采购','上次导购记录与常见误解','版本销量、退货原因、缺货时长','同批次用户复购与候补转化','买手提出补货量，财务核毛利','比较各版本的净销售和缺货时长，区分需求不足与无货可卖。','买手调整进货与详情说明，下个补货周期复核售罄和退货情况。',[5,3,0]]
+]},
+{entry:'咖啡打卡',ico:'coffee',title:'“刷到附近有家能听歌的咖啡店，今天能去吗？”',
+goods:'咖啡和文化客厅独立经营，店内陈列当日播放的唱片，顾客可以只喝咖啡。',
+path:[['从本地内容走进园区','看到小红书或周边 3–5 公里的本地生活推荐，先查营业时间、地址和活动占场。'],['从点单到了解兴趣','按当次口味推荐可供应的饮品。本人愿意时才保存偏好，或选择收到活动通知。'],['多一个平日再来的理由','可以参加主题试听、带走正在听的唱片，或咨询文化客厅租用。']],
+steps:[
+['内容引流','园区介绍、地址、核准的门店素材','营业时间、文化客厅预订与占场','仅按渠道看汇总，不要求访客身份','内容岗排期，店长核实当天开放','将店内歌单、咖啡和空间体验写成笔记与短视频脚本，标出交通和开放时段。','店长核当天是否包场，内容岗确认图片许可后发布，并设置来源标记。',[4,0,6]],
+['点单与停留','菜单、饮品说明和当日推荐唱片','可售饮品、余量、等候、曲目对应商品','游客可只说这次的口味','吧台接单，门店确认试听和库存','按口味、预算和实时余量匹配饮品，识别正在播放的专辑，给出可购版本。','吧台确认可供应内容，门店回答购片需求。空间租用需求另交场务核档期。',[4,0,5]],
+['邀请再访','分享会安排、场地和活动规则','试听席位、上新商品、营业时段','本人订阅的主题和偏好时段','会员岗核消息，场务准备接待','按主题和时间推荐分享会或上新。空间租赁询价转商务，不混入个人消费推荐。','运营核对授权、名额与频率再发。未授权者可自行查看门店公开活动表。',[2,4,7]],
+['平日复盘','服务标准和已验证的套餐经验','平日点单、联购、等候、空间出租','授权范围内的再访汇总','店长调菜单和排班，财务分账','按时段比较饮品销量、到店体验与选购唱片的情况，单独统计租赁收入。','门店先试一轮套餐或陈列调整，再看等候和联购变化，保留有效做法。',[3,4,0]]
+]},
+{entry:'高校活动',ico:'school',title:'“第一次跟着社团来，能参加乐队交流吗？”',
+goods:'高校活动带来第一次接触，商店可配合展售校园乐队作品和核准的纪念品。',
+path:[['先参与感兴趣的活动','从社团、校园乐队或达人渠道报名，现场体验演出、交流和音乐市集。'],['把报名和订阅分开','活动报名只用于本次服务。愿意继续了解的同学可另选校园企微群或会员活动。'],['下一次成为参与者','邀请参加乐队征集、工作坊和试听会，也可以参与校园联名共创。']],
+steps:[
+['招募与邀约','社团、乐队简介与可用素材','场地容量、预算、报名余位','仅用授权兴趣汇总做主题参考','渠道岗建活动，场务确认容量','匹配合作社团与音乐主题，草拟社团邀请、招募海报和社交媒体稿。','渠道负责人审核合作条件和渠道编号。宣发投放，场务准备签到和分流。',[6,1,7]],
+['到场与体验','签到指引、流程、作品陈列许可','报名、签到核销、纪念品可售量','保留本次活动所需信息，订阅另选','社团联络、场务、门店协同','回答到场问题，按报名与核销提醒增开签到点，整理作品和商品介绍。','场务核对实际人流，门店管理纪念品与销售。渠道岗记录来源与到场。',[6,1,0]],
+['社群承接','社群规则、报名条件、活动介绍','工作坊余位、活动日历','主动加入、乐队兴趣与订阅渠道','会员岗和高校联络人审核邀约','将征集、工作坊与试听匹配给不同意愿的人，分别生成社群公告和订阅邀请。','运营只触达同意接收者，社团负责人接报名，乐队合作需求转演出统筹。',[2,6,1]],
+['渠道复盘','上期活动方案和合作记录','按渠道的报名、核销、净销售','激活和后续参与的批次汇总','渠道负责人复查，财务核费用','比较高校、社团和达人带来的有效到场和再次参与，识别重复来源。','渠道岗调整下一轮校园资源。将有效的邀约和签到流程交内训沉淀。',[6,3]]
+]},
+{entry:'好友推荐',ico:'gift',title:'“朋友穿的联名 T 恤，门店还有我的尺码吗？”',
+goods:'联名服饰、文创和艺人周边按款式与尺码管理，音乐市集和门店共享可售口径。',
+path:[['从一件商品接触品牌','由好友链接或音乐市集进入，查看授权款式、尺码和门店库存，选择送货或自提。'],['只保存本人愿意留下的信息','推荐关系用于核验活动权益，购买者自行选择是否接收补货或联名消息。'],['从一次推荐到再次分享','按兴趣发补货提醒、联名首发或好友活动。推荐人不会收到朋友的订单详情。']],
+steps:[
+['联名准备','品牌许可、图案、尺码与权益','联名预算、合同与分款库存','可用客群汇总，不交换个人名单','商务审权益，设计和店长审上架','拆解品牌交付物，草拟详情页、穿搭图文和短视频分镜，列出许可缺项。','商务核合作边界，店长确认各渠道尺码与库存，再交宣发和商场。',[7,0,6]],
+['查款与成交','尺码表、兑换条件、退换规则','门店可售量、订单、推荐码与核销','只记录活动所需来源，不展示好友订单','店员核货，客服接缺码与退换','按自报尺码和门店库存解释选择，查推荐权益适用条件，提示缺码候补。','门店确认款式及履约，渠道岗核推荐来源，财务按有效订单结算。',[0,6,7]],
+['补货与分享','联名许可期限、新款介绍','到货尺码、已购款、活动期限','本人订阅的款式和消息类型','运营审名单，商务审联名素材','按款式、尺码和真实余量拟到货提醒，匹配可参与的好友活动。','运营确认未退订、未买同款后触达。只有用户主动分享才进入新推荐。',[2,6,7]],
+['联名结算','合同交付要求与样例','净销售、退款、返利、品牌回款','复购与推荐转化汇总','渠道岗对账，商务备验收凭证','分开统计推荐获客和品牌履约，按款式找缺货与退货原因。','渠道岗评估好友活动，商务核回款和续约，店长确定下一批尺码结构。',[3,6,7]]
+]},
+{entry:'兴趣社群',ico:'group',title:'“我喜欢独立摇滚，在哪儿能找到一起听歌的人？”',
+goods:'从一份主题歌单延伸到试听会、风格选品和收藏交流。加入社群后也能只参与讨论。',
+path:[['找到同好和内容','乐迷从公众号或企微社群了解主题，查看公开歌单、活动日历和参与规则。'],['让用户主动表达兴趣','按本人选择记录感兴趣的主题。入群不自动开启商品私信，也不要求先消费。'],['从线上交流走向线下','选择参加分享会、看同风格演出、试购唱片或邀请朋友同行。']],
+steps:[
+['主题策划','风格资料、艺人档案和社群规则','当期活动和可售商品目录','主动表达的主题需求汇总','社群主理人和买手确认本期主题','归类常见提问，草拟风格导读、主题歌单介绍和分享会话题。','主理人核实资料和授权再发布，买手准备可试听版本，不用群成员名单做默认推广。',[2,5,0]],
+['活动匹配','试听、分享和演出参与规则','场次、座位、门店样片与预约','本次意向与用户选择的通知渠道','文化客厅预订，场务接待','根据本次提问匹配线下活动和可体验唱片，核查开放时段与余位。','场务确认场地，门店核可用样片。公开报名和会员权益边界由运营解释。',[4,2,5]],
+['延续兴趣','活动回顾和下期可用素材','到货、报名状态、近期演出','风格订阅、活动反馈和退订','主理人审群稿，运营审定向消息','区分群内公开回顾和个人推荐，分别拟稿。只向订阅者匹配下期活动或新品。','运营核对范围和频率后发送。用户可只保留活动通知或取消全部订阅。',[1,2,0]],
+['复盘选题','过往主题、内容表现与社群准则','报名、到场、试听与商品净销售','重复参与、退订和反馈汇总','主理人复查下一期选题','比较讨论、报名、到场和回访，识别热门但未转化的原因，不把讨论量当成销量。','主理人决定哪些主题继续做，买手小批试选，下一轮验证需求。',[2,3,5]]
+]}
+];
+const loops=[
+['用户经营',['不同入口','体验或购买','自愿建立联系','按偏好服务','再访与推荐']],
+['品牌内容',['策划选题','多平台分发','线上线下到访','收集授权素材','下一轮内容']],
+['管理决策',['采样与核账','AI 找差异','负责人定方案','执行与回查','经验证后入库']]
+];
+const scenarios=[
+['入场提前半小时','主办方通知变更。本场入场由 19:00 提前到 18:30，开演仍为 20:00。',[
+['统筹核准','核对主办通知、日期、厅别与场次编号，记录旧值、新值、核准人和生效时间。只更改本场入场字段。'],
+['AI 查找旧信息','检索本场的票务页、已发稿件、排期推送、客服问答和现场物料清单。生成替换稿和受影响的任务，标记无权查看或修改的外部渠道。'],
+['分派与同步','票务按权改页，场租由联络人请主办方改页并索取凭证。宣发停止旧推送，更新公众号及企微。售票方按购票记录通知受影响观众。客服更新答复，服务通知不夹带营销。场务改屏幕和指引牌，吧台与自提同步提前开放。'],
+['回执与结案','各岗交页面截图、链接、现场照片或新排班。AI 复扫可访问内容，统筹核对外部页面、线下物料、另一厅及开演时间。缺回执或仍有旧信息就退回补改，全部确认后才结案。']
+]],
+['CD 售罄与自提','可售量为零，但已付款的自提订单仍在。需要停止新售，保留已有订单的提货服务。',[
+['店长核实库存','按版本和门店核对实物、已锁定量、退货占用与可售量。以进销存及订单系统为准，先排除重复扣减。'],
+['AI 查找影响','找出在售商品页、定时推送、导购话术和待提订单，草拟两种回复。新顾客可选择候补，已付款顾客按订单提货。'],
+['分派与同步','商城与现场按权限暂停新订单，会员运营暂停该款推广，仓库保留锁定库存。客服核验个人订单后说明自提地点和截止时间。'],
+['回执与核查','店长核查各端是否仍可新下单，并抽查待提订单可核销。记录售罄时长、候补和取货完成率，下一次同类演出复核备货建议。']
+]],
+['两厅散场与日常零售','两厅同晚散场，门店同时有日常顾客和线上下单、线下提货的乐迷。',[
+['财务确定口径','票务按场次和有效票号去重，商品按订单行与退款核算。核销和自提是履约事件，不新增销售。'],
+['AI 标出差异','用可验证的场次关联检查重复订单、跨厅归属、漏记退款和只完成自提的订单。缺少证据的零售保留为未归属。'],
+['分派与核对','票务岗复核核销，店长核对收银、库存和提货，财务分别核场租、自营票房、两厅商品、日常零售和未归属金额。'],
+['回执与核查','各项净收与对应总账一致后才关闭差异。无法解释的项目指定责任人和复查时间，不按下单时间强行归到某一场。']
+]]
+];
+const metrics=[
+['哪个入口带来到访','内容、渠道码、活动编号、可核验的报名与到场。没有购票明细的场租单列。','同一渠道可确认的到场人数 ÷ 该渠道有效报名人数。区分高校、达人、好友和本地生活。','渠道岗调整内容和合作预算。缺少有效关联时只报告分项数量。'],
+['到访如何变成联系','区分入场、自提、点单和商城结账。记录入会、加企微、订阅和退出事件。','从该入口首次入会的人数 ÷ 同入口收到邀请的去重人数。企微新增和消息订阅单列。','运营调整邀请时点与权益说明，保留游客服务。'],
+['什么商品值得补货','SKU、版号、库存快照、售罄时长、候补、订单行与退款。','按品类比较演出日和平日净销量、毛利及缺货时长。来店自提不重复计销售。','买手核对需求、退货和供货条件，决定补货数量。'],
+['服务是否改善','应提与实提订单、咨询主题、时段、排队记录和现场抽访。','到期且已提货的有效订单数 ÷ 同期应提有效订单数。同类咨询数 ÷ 到场人数 × 100。','店长调整自提时间、指引和人手。'],
+['用户是否愿意回来','按首次购买月份分组，核对可关联的有效消费、退款、授权和退订状态。','示例用 30 天内再次购买人数 ÷ 已观察满 30 天的首购人数。按首购入口与品类细分。','会员岗演后回顾与退订，保留有效内容，减少无效触达。'],
+['任务是否真正完成','变更版本、负责人、原定截止时间、更新凭证、复核和退回记录。','按期通过复核的任务 ÷ 本期应完成任务。缺外部回执与旧信息残留单列。','统筹跟进逾期和未确认任务，复查遗漏渠道并更新检查表。']
+];
+let route=0;
+const sysCards=notes=>systems.map((s,i)=>'<article><h4>'+icon(s[0])+s[1]+'</h4><p>'+notes[i]+'</p></article>').join('');
+const press=(el,attr,val)=>[...el.querySelectorAll('button['+attr+']')].forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute(attr)===String(val))));
+function drawLinks(){
+ const svg=$('links'),rect=svg.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+ const store=$('people').querySelector('.store').getBoundingClientRect();
+ const x=store.left-rect.left+store.width*.15,y=store.top-rect.top+store.height*.55;
+ const end=$('next').getBoundingClientRect().left-rect.left-10;
+ svg.setAttribute('viewBox','0 0 '+rect.width+' '+rect.height);
+ let html='';
+ const entries=[...$('entries').querySelectorAll('button')];
+ const link=(b,chosen)=>{
+ const r=b.getBoundingClientRect(),a=r.right-rect.left+2,z=r.top-rect.top+r.height/2,l=(x-a)*.47;
+ const col=chosen?'var(--blue)':'var(--border)';
+ return '<path d="M'+a+' '+z+' C'+(a+l)+' '+z+' '+(x-l)+' '+y+' '+x+' '+y+'" stroke="'+col+'" stroke-width="'+(chosen?2.5:1.1)+'"/><circle cx="'+a+'" cy="'+z+'" r="'+(chosen?3.6:2.25)+'" fill="'+col+'"/>';
+ };
+ entries.forEach((b,i)=>{if(i!==route)html+=link(b,false)});
+ html+=link(entries[route],true);
+ const out=store.right-rect.left-store.width*.115;
+ html+='<circle cx="'+x+'" cy="'+y+'" r="3.9" fill="var(--blue)"/><path d="M'+out+' '+y+'H'+end+'m-7-5 7 5-7 5" stroke="var(--hot)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1"/>';
+ svg.innerHTML=html;
+}
+function setStage(i){
+ const t=routes[route].steps[i];
+ press($('steps'),'data-step',i);
+ $('work').innerHTML='<div class="sys">'+sysCards(t.slice(1,5))+'</div><div class="trades"><div class="trade"><b>AI 处理</b><p>'+t[5]+'</p></div><div class="trade"><b>人工确认与交接</b><p>'+t[6]+'</p></div></div><div class="bizchips"><span>查看相关业务</span>'+t[7].map(b=>'<button data-business="'+b+'">'+business[b][0]+'</button>').join('')+'</div>';
+}
+function setRoute(i){
+ route=i;const r=routes[i];press($('entries'),'data-route',i);
+ $('goods').textContent=r.goods;
+ $('next').innerHTML='<div class="code">用户路径　/　'+r.entry+'</div><h4>'+r.title+'</h4><ol class="path">'+r.path.map(a=>'<li><b>'+a[0]+'</b><p>'+a[1]+'</p></li>').join('')+'</ol>';
+ $('handoff').textContent=r.entry+'的四个协作环节';
+ $('steps').innerHTML=r.steps.map((s,j)=>'<button data-step="'+j+'" aria-controls="work">'+s[0]+'</button>').join('');
+ setStage(0);requestAnimationFrame(drawLinks);
+}
+function renderBusiness(){
+ // Link each of the eight business areas to the existing course rationale.
+ const jobs=[[2,7],[1,6],[8,7],[10],[9],[2],[4],[5,3]];
+ const jobLinks=ids=>ids.map(n=>{
+   const id='job-'+String(n).padStart(2,'0');
+   return '<a href="#'+id+'">'+$(id).querySelector('summary b').textContent+' →</a>';
+ }).join('');
+ const header='<div class="bgrid bhdr"><span>业务板块</span>'+systems.map(s=>'<span>'+s[1]+'</span>').join('')+'</div>';
+ $('matrix').innerHTML=header+business.map((b,i)=>{
+   const label='<button type="button" data-row="'+i+'" aria-expanded="false" aria-controls="detail'+i+'">'+b[0]+'</button>';
+   const cells=b.slice(1,5).map((s,j)=>'<div class="cell"><small>'+systems[j][1]+'</small>'+s+'</div>').join('');
+   const steps=['AI 处理','人工核准','交给下一岗'].map((n,j)=>'<p><b>'+n+'</b>'+b[5+j]+'</p>').join('');
+   const links='<div class="row-links"><span>对应痛点与课程</span>'+jobLinks(jobs[i])+'</div>';
+   return '<section id="row'+i+'" class="bgrid brow">'+label+cells+'<div class="expanded" id="detail'+i+'" hidden><div>'+steps+links+'</div></div></section>';
+ }).join('');
+}
+function setRow(i,open){
+ const row=$('row'+i);
+ row.classList.toggle('open',open);
+ row.querySelector('button').setAttribute('aria-expanded',String(open));
+ $('detail'+i).hidden=!open;
+ $('allRows').textContent=$('matrix').querySelectorAll('.open').length===business.length?'全部收起 −':'全部展开 ＋';
+}
+function setCase(i){
+ const item=scenarios[i];
+ press($('casesTab'),'data-case',i);
+ $('caseBody').innerHTML='<div class="case-top">'+item[1]+'</div>'+item[2].map(pair=>'<section><h4>'+pair[0]+'</h4><p>'+pair[1]+'</p></section>').join('')+'<a href="#job-'+['06','02','10'][i]+'">查看相关痛点与课程 →</a>';
+}
+function renderManage(){
+ $('loops').innerHTML=loops.map(l=>'<div class="chain"><h4>'+icon('loop')+l[0]+'</h4><ol>'+l[1].map(s=>'<li>'+s+'</li>').join('')+'</ol></div>').join('');
+ $('casesTab').innerHTML=scenarios.map((s,i)=>'<button type="button" data-case="'+i+'" aria-controls="caseBody">'+s[0]+'</button>').join('');
+ setCase(0);
+ const labels=['采集','指标','决策'];
+ $('metrics').innerHTML=metrics.map(m=>'<tr><th scope="row">'+m[0]+'</th>'+m.slice(1).map((s,i)=>'<td data-label="'+labels[i]+'">'+s+'</td>').join('')+'</tr>').join('');
+}
+$('entries').innerHTML=routes.map((r,i)=>'<button type="button" class="entry" data-route="'+i+'" aria-controls="next steps work">'+icon(r.ico)+r.entry+'<span class="mini-arrow" aria-hidden="true">→</span></button>').join('');
+renderBusiness();setRow(0,true);renderManage();setRoute(0);
+
+const section=$('blueprints'),switcher=section.querySelector('.view-switch');
+const views=Array.from(switcher.querySelectorAll('a'));
+const targets=views.map(a=>$(a.hash.slice(1)));
+function syncHeader(){
+ section.style.setProperty('--bp-top',$('p17-nav').offsetHeight+'px');
+ section.style.setProperty('--bp-height',switcher.offsetHeight+'px');
+}
+function selectView(id){
+ views.forEach((a,i)=>{
+   const active=targets[i].id===id;
+   targets[i].hidden=!active;
+   if(active)a.setAttribute('aria-current','location');
+   else a.removeAttribute('aria-current');
+ });
+ if(id==='people')requestAnimationFrame(drawLinks);
+}
+function viewForHash(){
+ const id=location.hash.slice(1);
+ if(id==='ai-map'||id==='blueprints')return 'park-pair';
+ if(targets.some(t=>t.id===id))return id;
+}
+function restoreView(){
+ const id=viewForHash();
+ if(!id)return;
+ const wasHidden=$(id).hidden;
+ selectView(id);
+ if(wasHidden)$(location.hash.slice(1)).scrollIntoView({block:'start'});
+}
+function openView(id,target=id){
+ selectView(id);
+ if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+ $(target).scrollIntoView({block:'start'});
+}
+switcher.hidden=false;
+syncHeader();
+selectView(viewForHash()||'park-pair');
+section.addEventListener('click',event=>{
+ const a=event.target.closest('a[href]');
+ if(a&&targets.some(el=>a.hash==='#'+el.id)&&!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){
+   event.preventDefault();openView(a.hash.slice(1));return;
+ }
+ const b=event.target.closest('button');
+ if(!b)return;
+ const d=b.dataset;
+ if(d.journey!==undefined){setRoute(+d.journey);openView('people');$('entries').querySelector('[aria-pressed="true"]').focus({preventScroll:true})}
+ else if(d.route!==undefined)setRoute(+d.route);
+ else if(d.step!==undefined)setStage(+d.step);
+ else if(d.business!==undefined){
+   const idx=+d.business;
+   business.forEach((_,j)=>setRow(j,j===idx));
+   openView('business','row'+idx);
+   $('row'+idx).querySelector('button').focus({preventScroll:true});
+ }
+ else if(d.row!==undefined)setRow(+d.row,b.getAttribute('aria-expanded')!=='true');
+ else if(b.id==='allRows'){
+   const open=$('matrix').querySelectorAll('.open').length<business.length;
+   business.forEach((_,j)=>setRow(j,open));
+ }
+ else if(d.case!==undefined)setCase(+d.case);
+});
+window.addEventListener('hashchange',restoreView);
+const barWatch=new ResizeObserver(syncHeader);
+barWatch.observe(switcher);barWatch.observe($('p17-nav'));
+const lineWatch=new ResizeObserver(drawLinks);
+lineWatch.observe($('people').querySelector('.journey'));
+window.addEventListener('load',drawLinks);
+})();
+</script>
+<script>
+(()=>{
+ const byId=id=>document.getElementById(id);
+ const archiveFields=['归档日期','负责岗位','任务名称','艺人编号','场次编号或平日','商品编号','原始资料位置','资料授权范围','AI 初稿位置','人工定稿位置','修改原因','需人工处理的例外','审核人','生效版本','有效期','归档系统','执行结果记录位置'];
+ byId('archive-template').href='data:text/csv;charset=utf-8,'+encodeURIComponent('\uFEFF'+archiveFields.join(',')+'\r\n');
+ const details=Array.from(document.querySelectorAll('#workflow-list details'));
+ function showAll(open){details.forEach(d=>d.open=open)}
+ byId('expand').onclick=()=>showAll(true);
+ byId('fold').onclick=()=>showAll(false);
+ const courseMenu=document.querySelector('#p17-course .controls');
+ const menuSize=new ResizeObserver(()=>{
+  byId('days').style.setProperty('--lesson-nav-height',courseMenu.offsetHeight+'px');
+ });
+ menuSize.observe(courseMenu);
+ function reveal(){const el=byId(location.hash.slice(1));if(el?.matches('details')){el.open=true;el.scrollIntoView({block:'start'})}}
+ window.addEventListener('hashchange',reveal);
+ document.querySelectorAll('a[href^="#job-"],a[href^="#exercise-"]').forEach(a=>a.addEventListener('click',()=>{byId(a.hash.slice(1)).open=true}));
+ if(location.hash)reveal();
+ const links=Array.from(document.querySelectorAll('.top nav a'));
+ const navBar=document.querySelector('.top');
+ function follow(){
+  let current=links[0];
+  const limit=navBar.offsetHeight+34;
+  for(const link of links)if(byId(link.hash.slice(1)).getBoundingClientRect().top<=limit)current=link;
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)current=links.at(-1);
+  links.forEach(a=>{if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+ }
+ window.addEventListener('scroll',follow,{passive:true});
+ window.addEventListener('resize',follow);
+ window.addEventListener('hashchange',follow);follow();
+ const printable=[...details,...document.querySelectorAll('#samples details')];
+ let states=[];
+ window.addEventListener('beforeprint',()=>{states=printable.map(el=>el.open);printable.forEach(el=>el.open=true)});
+ window.addEventListener('afterprint',()=>{printable.forEach((el,i)=>el.open=!!states[i])});
+})();
+</script>
+</body>
+</html>
