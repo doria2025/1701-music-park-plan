@@ -273,7 +273,7 @@ summary:after{display:none}
 @media(max-width:1000px){
  #explore .journey{grid-template-columns:42% 58%}
  #explore .entries{grid-column:1/-1;border-bottom:1px solid var(--border);padding:13px 0}
- #entries{grid-template-columns:repeat(6,1fr)}
+ #entries{grid-template-columns:repeat(4,1fr)}
  #entries .entry{flex-direction:column;padding:8px 2px;gap:4px;font-size:14px}
  #entries .mini-arrow,#links{display:none}
  #explore .store{width:96%}
@@ -302,7 +302,7 @@ summary:after{display:none}
  #explore .view-head h4{font-size:17px}
  #explore .view-head p{font-size:14px}
  #explore .journey{grid-template-columns:1fr}
- #entries{grid-template-columns:repeat(3,1fr)}
+ #entries{grid-template-columns:repeat(2,1fr)}
  #entries .entry{flex-direction:row;justify-content:center;gap:5px;min-height:40px}
  #explore .hub{display:grid;grid-template-columns:42% 1fr;grid-template-rows:auto auto auto;align-items:center;justify-items:start;text-align:left;padding:14px 3px;gap:3px 10px}
  #explore .store{grid-area:1/1/4/2;max-width:196px;justify-self:center}
@@ -367,7 +367,7 @@ summary:after{display:none}
 <header>
 <div class="eyebrow">南京　/　AI 培训与落地服务方案</div>
 <h1>1701 音乐公园业务蓝图</h1>
-<p>1701 通过音乐内容吸引乐迷，靠演出和日常活动带动到访，以音乐商店为核心促进消费与复购。引入 AI 后，一份核准的艺人资料就能同时用于多渠道宣发、周边选品和客服答疑。</p>
+<p>1701 以场地租赁为主业，为演出主办方、品牌方、企业和粉丝应援团体提供活动空间与现场服务，音乐商店、餐饮和内容宣传作为配套。引入 AI 后，一份核准的场地资料就能同时用于招租推广、询场答复、方案报价和活动执行。</p>
 </header>
 <h2 class="part-title" id="blueprints-heading"><span>Part 1</span> 业务蓝图</h2>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
@@ -391,7 +391,7 @@ summary:after{display:none}
 </svg>
 <nav class="view-switch" aria-label="切换业务蓝图视角" hidden>
 <a href="#park-pair" aria-controls="park-pair" aria-current="location"><svg class="ico" aria-hidden="true"><use href="#u-compare"/></svg><span>蓝图对照<small>原有业务与 AI 分工</small></span></a>
-<a href="#people" aria-controls="people"><svg class="ico" aria-hidden="true"><use href="#u-person"/></svg><span>用户视角<small>6 个乐迷入口</small></span></a>
+<a href="#people" aria-controls="people"><svg class="ico" aria-hidden="true"><use href="#u-person"/></svg><span>客户视角<small>4 类租场客户</small></span></a>
 <a href="#business" aria-controls="business"><svg class="ico" aria-hidden="true"><use href="#u-grid"/></svg><span>业务视角<small>8 项业务与 4 套系统</small></span></a>
 <a href="#manage" aria-controls="manage"><svg class="ico" aria-hidden="true"><use href="#u-report"/></svg><span>管理者视角<small>3 个跨岗协作场景</small></span></a>
 </nav>
@@ -498,11 +498,26 @@ summary:after{display:none}
 </style>
 <div class="maps">
 <section class="track">
-<h3><a href="#ai-map" class="jump-ai">看 AI 分工 ↓</a>原有业务蓝图<small>乐迷从哪里来、在哪里消费、为什么会再来？</small></h3>
-<div class="entry"><b>艺人资料、品牌内容与乐迷获客</b>整理艺人介绍，发布巡演预告、商店上新和本地生活推荐<br>公众号与社群 · 高校、达人、好友计划</div>
+<h3><a href="#ai-map" class="jump-ai">看 AI 分工 ↓</a>原有业务蓝图<small>客户从哪里来、怎样租场、为什么会再来？</small></h3>
+<div class="entry"><b>招租推广与客户询场</b>整理场地介绍和活动案例，回复询问，安排看场<br>演出主办方 · 品牌方 · 企业 · 粉丝应援团体</div>
 <div class="fork"></div>
 <div class="places">
 <div class="place"><svg class="art" viewBox="0 0 164 104" aria-hidden="true">
+    <path d="M7 65L63 36 156 59 99 91Z" fill="var(--ice)"/>
+    <path d="M7 65v4l92 26 57-32v-4L99 91ZM99 91v4" fill="var(--shade)"/>
+    <path d="M36 47V8L124 30V69Z"/><path d="M36 8l4-2 88 22-4 2ZM124 30l4-2v39l-4 2Z" fill="var(--shade)"/>
+    <path d="M43 15l34 9v24l-34-9ZM82 25l34 8v24l-34-8Z" fill="var(--ice)"/>
+    <path d="M47 32l7-7 6 8 7-3 6 7m15 1 21 5m-21 0 13 3" stroke="var(--ink)" stroke-width="1.4" fill="none"/>
+    <path d="M44 46L54 40 119 57 109 63Z" fill="var(--shade)"/><path d="M44 46v17l65 17V63Z"/><path d="M109 63l10-6v17l-10 6Z" fill="var(--shade)"/>
+    <path d="M47 50l60 16m-27-7v13" fill="none"/>
+    <path d="M27 66v9m14-5v10m13-7v10" stroke-width="1.4"/>
+    <ellipse cx="40" cy="64" rx="22" ry="7"/><path d="M29 50v10c0 6 15 6 15 0V50Zm15 4c7-3 7 7 0 6"/>
+    <ellipse cx="36.5" cy="50" rx="7.5" ry="3"/><ellipse cx="36.5" cy="50" rx="5.3" ry="1.8" fill="var(--ink)" stroke="none"/>
+    <path d="M34 44c2-3-3-5 0-9m5 10c3-4-3-4 0-8" fill="none" stroke="var(--line)"/>
+    <path d="M120 54l3 14c0 4 14 4 14 0l3-14Z"/><ellipse cx="130" cy="54" rx="10" ry="3"/>
+    <g fill="var(--ice)" stroke="var(--ink)"><path d="M130 55q-19-9-14-22 12 3 14 22Zm0 0q-4-26 7-32 6 15-7 32Zm0 0q7-19 19-16-1 13-19 16Z"/></g>
+   </svg><div><b>文化客厅与小酒吧</b>分享会、生咖应援<br>小型活动与聚会</div></div>
+<div class="place shop"><svg class="art" viewBox="0 0 164 104" aria-hidden="true">
     <path d="M9 66L60 40 155 62 104 91Z" fill="var(--ice)"/>
     <path d="M9 66L104 91 155 62V66L104 95 9 70Z" fill="var(--shade)"/><path d="M104 91v4"/>
     <path d="M26 54L51 41V8L26 21Z" fill="var(--shade)"/><path d="M51 41L139 62V29L51 8Z"/>
@@ -515,8 +530,8 @@ summary:after{display:none}
     <path d="M36 43l9 2v15l-9-2Zm60 15 8 2v14l-8-2Z" fill="var(--shade)"/><path d="M36 43l4-2 9 2-4 2m0 15 4-2V43M96 58l4-2 8 2-4 2m0 14 4-2V58" fill="none"/>
     <path d="M45 73l-5 3 30 8 5-3M40 76v3l30 8 5-3v-3m-5 3v3" fill="var(--shade)"/>
     <g stroke="var(--ink)" stroke-width="1.25" fill="var(--ice)"><circle cx="55" cy="53" r="3"/><circle cx="68" cy="56" r="3"/><circle cx="82" cy="60" r="3"/><path d="M49 64v-3q5-8 11 1v5m2 1v-5q6-7 12 1v7m2 0v-4q6-7 12 1v6"/></g>
-   </svg><div><b>Livehouse</b>售票巡演与场租<br>周边预订与自提</div></div>
-<div class="place shop"><svg class="art" viewBox="0 0 224 142" aria-hidden="true">
+   </svg><div><b>1701 场地租赁</b>两处 Livehouse 为主<br>演出、发布会、年会</div></div>
+<div class="place"><svg class="art" viewBox="0 0 224 142" aria-hidden="true">
     <path d="M6 97L78 60 217 93 145 134Z" fill="var(--sun)" stroke="var(--coral)"/>
     <path d="M6 97v3l139 37 72-41v-3l-72 41ZM145 134v3" fill="var(--shade)"/>
     <path d="M33 90V28L147 57V120Z" fill="var(--b)"/><path d="M147 57L186 36V98L147 120Z" fill="var(--shade)"/>
@@ -543,27 +558,12 @@ summary:after{display:none}
     <path d="M33 89v4m4-7v12m4-9v6" stroke="var(--hot)" stroke-width="1.9"/>
     <path d="M166 113l4-23 17 4-4 23ZM187 94l6 18-10 5" fill="var(--b)"/>
     <path d="M173 96l10 3m-11 2 9 3m-10 2 6 2" stroke="var(--hot)" fill="none"/>
-   </svg><div><b>1701 音乐商店</b>商城直购、门店零售<br>唱片、服饰、文创、乐器</div></div>
-<div class="place"><svg class="art" viewBox="0 0 164 104" aria-hidden="true">
-    <path d="M7 65L63 36 156 59 99 91Z" fill="var(--ice)"/>
-    <path d="M7 65v4l92 26 57-32v-4L99 91ZM99 91v4" fill="var(--shade)"/>
-    <path d="M36 47V8L124 30V69Z"/><path d="M36 8l4-2 88 22-4 2ZM124 30l4-2v39l-4 2Z" fill="var(--shade)"/>
-    <path d="M43 15l34 9v24l-34-9ZM82 25l34 8v24l-34-8Z" fill="var(--ice)"/>
-    <path d="M47 32l7-7 6 8 7-3 6 7m15 1 21 5m-21 0 13 3" stroke="var(--ink)" stroke-width="1.4" fill="none"/>
-    <path d="M44 46L54 40 119 57 109 63Z" fill="var(--shade)"/><path d="M44 46v17l65 17V63Z"/><path d="M109 63l10-6v17l-10 6Z" fill="var(--shade)"/>
-    <path d="M47 50l60 16m-27-7v13" fill="none"/>
-    <path d="M27 66v9m14-5v10m13-7v10" stroke-width="1.4"/>
-    <ellipse cx="40" cy="64" rx="22" ry="7"/><path d="M29 50v10c0 6 15 6 15 0V50Zm15 4c7-3 7 7 0 6"/>
-    <ellipse cx="36.5" cy="50" rx="7.5" ry="3"/><ellipse cx="36.5" cy="50" rx="5.3" ry="1.8" fill="var(--ink)" stroke="none"/>
-    <path d="M34 44c2-3-3-5 0-9m5 10c3-4-3-4 0-8" fill="none" stroke="var(--line)"/>
-    <path d="M120 54l3 14c0 4 14 4 14 0l3-14Z"/><ellipse cx="130" cy="54" rx="10" ry="3"/>
-    <g fill="var(--ice)" stroke="var(--ink)"><path d="M130 55q-19-9-14-22 12 3 14 22Zm0 0q-4-26 7-32 6 15-7 32Zm0 0q7-19 19-16-1 13-19 16Z"/></g>
-   </svg><div><b>文化客厅</b>咖啡酒水、听歌<br>日常活动与出租</div></div>
+   </svg><div><b>商店与餐饮配套</b>活动餐饮、酒水<br>周边与定制礼物</div></div>
 </div>
-<div class="partners">品牌与商场 · 赞助、音乐市集、联名定制</div>
-<div class="user"><b>从观众、顾客到愿意再来的乐迷</b>入场、自提、点单或结账时自愿加企微或入会<br>按偏好与授权发送演出邀请、上新和到货提醒</div>
-<div class="end"><b>经营复盘 → 下一轮内容与选品</b>按乐队和场次看上座、酒水、周边与商店消费<br>平日零售单列，获授权的现场素材用于下一轮传播</div>
-<div class="foot">经营目标 · 在南京验证，再向其他城市复制</div>
+<div class="partners">选空间、查档期 → 方案与报价 → 签约</div>
+<div class="user"><b>从签约到搭建、活动和撤场</b>按合同安排设备、人员和餐饮，核对进撤场时间<br>现场变更由客户与统筹确认后，通知各岗位</div>
+<div class="end"><b>结算与复盘 → 再次合作</b>核对尾款、押金和配套消费，记录客户反馈<br>按下次活动时间回访，把空档留给合适的客户</div>
+<div class="foot">经营目标 · 用好四处空间的档期，积累长期客户</div>
 <svg class="routes" aria-hidden="true"></svg>
 </section>
 <section id="ai-map" class="ai-map" aria-labelledby="ai-map-title" data-mode="guided">
@@ -577,50 +577,50 @@ summary:after{display:none}
 <p class="ai-caption" aria-live="polite"><span class="guided">员工发起任务，AI 整理资料、起草内容，各岗审核后执行。</span><span class="auto">授权接入后，系统按规则触发任务。AI 自动处理常规步骤，异常转人工。</span></p>
 <div id="ai-flow">
 <div class="origin">
-<div class="guided"><b>艺人资料 + 场次单 → AI 分开建档</b><p>长期简介可复用，单场时间和授权逐项核对。统筹核准后，各岗共用。</p></div>
-<div class="auto"><b>新资料入库 → AI 自动查重、归类、比对版本</b><p>已核准的资料自动关联到场次。新版有冲突或缺授权，交统筹确认。</p></div>
+<div class="guided"><b>场地资料 + 询场记录 → AI 整理需求单</b><p>核对人数、日期、预算和设备需求，标出缺项。商务补齐后，各岗共用。</p></div>
+<div class="auto"><b>新询场进入 → AI 自动登记、归类、查缺项</b><p>按客户和活动类型建立记录，自动提醒跟进。需求不清或资料冲突，转商务确认。</p></div>
 </div>
 <div class="branches">
 <div>
-<b>宣发与合作</b>
-<div class="guided"><strong>AI 起草多渠道内容</strong><p>生成推文、短视频脚本和联名提案，宣发与商务审稿。</p></div>
-<div class="auto"><strong>自动生成渠道稿</strong><p>场次核准后，按渠道生成待审稿。发布和合作权益由人确认。</p></div>
+<b>招租推广</b>
+<div class="guided"><strong>AI 起草多平台内容</strong><p>用核准的场地资料写手册、笔记和短视频脚本，内容岗审稿。</p></div>
+<div class="auto"><strong>按空档生成推广稿</strong><p>发现空档后，生成待审内容。发布时间和优惠由人确认。</p></div>
 </div>
 <div>
-<b>演出协同</b>
-<div class="guided"><strong>AI 生成变更清单</strong><p>找出旧稿、问答和排期，统筹派单并核对各岗回执。</p></div>
-<div class="auto"><strong>自动派单、催办</strong><p>时间变更获批后，自动查旧稿、派单、催回执。统筹处理缺项。</p></div>
+<b>询场答复</b>
+<div class="guided"><strong>AI 查资料拟回复</strong><p>引用容量、设备和租赁规则，商务核对来源后回复。</p></div>
+<div class="auto"><strong>常见问题自动答复</strong><p>按核准资料回答容量和规则。报价和特殊要求转人工。</p></div>
 </div>
 </div>
 <div class="store-flow">
-<b>1701 音乐商店</b>
+<b>空间、档期与报价</b>
 <div class="guided">
-<div class="chain"><span>到货清单</span><i>→</i><strong>AI 分类并提炼卖点</strong><i>→</i><span>商品卡草稿</span></div>
-<p>AI 按乐队风格推荐唱片和周边。店长选品，核对价格和可售库存后上架。</p>
+<div class="chain"><span>需求单</span><i>→</i><strong>AI 查档期、拟方案</strong><i>→</i><span>报价草稿</span></div>
+<p>AI 对照进撤场时间检查冲突。档期、价格和合同条款由负责人确认。</p>
 </div>
 <div class="auto">
-<div class="chain"><span>到货确认</span><i>→</i><strong>AI 自动生成商品卡</strong><i>→</i><span>自动存稿</span></div>
-<p>系统核对库存并自动排除缺货商品。店长处理异常、核价上架。</p>
+<div class="chain"><span>需求确认</span><i>→</i><strong>AI 自动查冲突、列方案</strong><i>→</i><span>提交审批</span></div>
+<p>预留快到期时自动提醒。价格、预留和签约仍由负责人批准。</p>
 </div>
 </div>
 <div class="branches">
 <div>
-<b>客服答疑</b>
-<div class="guided"><strong>AI 查资料拟回复</strong><p>引用本场公告和自提规则，客服核对来源后回复乐迷。</p></div>
-<div class="auto"><strong>常见问题自动答复</strong><p>按核准规则答复入场和自提问题。资料冲突或遇退票争议时转人工。</p></div>
+<b>搭建执行</b>
+<div class="guided"><strong>AI 生成任务与变更清单</strong><p>拆出进场、搭建和撤场任务，统筹派单并核对回执。</p></div>
+<div class="auto"><strong>自动派单、催办</strong><p>变更获批后，自动通知相关岗位并催回执。统筹处理缺项。</p></div>
 </div>
 <div>
-<b>会员与日常到访</b>
-<div class="guided"><strong>AI 按偏好做推荐</strong><p>匹配到货、听歌会和饮品。运营核对库存、档期及授权后发送。</p></div>
-<div class="auto"><strong>自动筛选、生成邀约</strong><p>按偏好匹配新品和活动，排除未授权或已退订会员，运营确认发送。</p></div>
+<b>结算与回访</b>
+<div class="guided"><strong>AI 整理结算和回访清单</strong><p>对照合同列出待结款项，按活动时间起草回访，经办人核对。</p></div>
+<div class="auto"><strong>自动提醒、生成邀约</strong><p>到期提醒付款和回访。财务核金额，商务确认后联系客户。</p></div>
 </div>
 </div>
 <div class="feedback">
-<div class="guided"><b>AI 汇总消费和咨询 → 负责人调整选品与服务</b><p>财务核对演出日和平日数据。各岗归档定稿、修改原因和有效问答。</p></div>
-<div class="auto"><b>自动汇总场次与日常数据 → AI 标出异常</b><p>财务核对差异，负责人确定下轮备货。核准后的新规则同步到知识库。</p></div>
+<div class="guided"><b>AI 汇总场租、成本和空档 → 负责人调整招租重点</b><p>财务核对收支。各岗归档定稿、修改原因和客户反馈。</p></div>
+<div class="auto"><b>自动汇总档期与收支 → AI 标出异常</b><p>财务核对差异，负责人确定下季度安排。核准后的新规则同步到知识库。</p></div>
 </div>
 </div>
-<div class="ai-foot"><span>↺</span> 核准资料供下一场演出和日常上新复用</div>
+<div class="ai-foot"><span>↺</span> 核准资料供下一次询场、报价和活动执行复用</div>
 </section>
 </div>
 <script>
@@ -664,113 +664,84 @@ root.querySelectorAll('.track').forEach(t=>{watcher.observe(t);redraw(t)});
 </div>
 <div id="explore">
 <section class="view" id="people" aria-labelledby="people-title" hidden>
-<div class="view-head"><div><h3 id="people-title">乐迷怎样从第一次到访走向复购？</h3><p>选择一个入口，看音乐商店怎样回应乐迷的需求。以下为模拟路径。</p></div><a href="#business">查看八项业务分工 →</a></div>
+<div class="view-head"><div><h3 id="people-title">客户怎样从第一次询场走向再次合作？</h3><p>选择一类客户，看 1701 怎样回应他们的需求。以下为模拟路径。</p></div><a href="#business">查看八项业务分工 →</a></div>
 <div class="journey">
 <svg id="links" aria-hidden="true"></svg>
-<div class="entries"><div class="pick-label">乐迷从哪里来<small>切换入口</small></div><div id="entries" role="group" aria-label="六种用户入口"></div></div>
+<div class="entries"><div class="pick-label">谁来租场<small>切换客户</small></div><div id="entries" role="group" aria-label="四类租场客户"></div></div>
 <div class="hub">
-<div class="store-label">商城 · 门店 · 现场自提</div>
-<svg class="store" viewBox="0 0 390 252" role="img" aria-label="1701 音乐商店，门外有黑胶唱片、音箱、咖啡和乐队周边">
+<div class="store-label">选空间 · 查档期 · 做方案</div>
+<svg class="store" viewBox="0 0 390 252" role="img" aria-label="1701 音乐公园的演出场地，舞台上有灯光、音响和屏幕，台前可以摆放座位">
 <defs>
 <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V5" stroke="#b4cabf" stroke-width="1"/></pattern>
-<pattern id="grooves" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M2 0v4" stroke="#ffdd99" stroke-width="1"/></pattern>
-<g id="disk">
-<circle r="50" fill="#153e36" stroke="#0c302b"/><g fill="none" stroke="#598177" stroke-width=".8"><circle r="46"/><circle r="42"/><circle r="38"/><circle r="34"/><circle r="30"/><circle r="26"/><circle r="22"/></g>
-<path d="M-39-27L-30-37-13-16-18-12ZM39 27L30 37 13 16 18 12Z" fill="#adc5ab" opacity=".55" stroke="none"/><circle r="17" fill="#ec6a32"/><circle r="13" stroke="#f3bc74" stroke-width=".9" fill="none"/><circle r="3.6" fill="#fffae9"/>
-</g></defs>
-<path d="M41 206L113 151 323 167 373 206 297 238 129 239Z" fill="url(#hatch)"/>
+<linearGradient id="beam-a" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffd58a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></linearGradient>
+<linearGradient id="beam-b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff9a63" stop-opacity=".8"/><stop offset="1" stop-color="#ff9a63" stop-opacity="0"/></linearGradient>
+<g id="spk"><path d="M0 0h26v46H0z" fill="#123d33"/><path d="M26 0l7-4v46l-7 4Z" fill="#0c302b"/><path d="M0 0l7-4h26l-7 4Z" fill="#b4c7a7"/><circle cx="13" cy="31" r="9.5" fill="#7fa895"/><circle cx="13" cy="31" r="4.5" fill="#183e36"/><circle cx="13" cy="11" r="5" fill="#e9b558"/></g>
+<g id="lamp"><path d="M-6 0h12l3 11h-18Z" fill="#ec6a32"/><path d="M-9 11h18" stroke-width="2.4"/><path d="M0 0v-5"/></g>
+<g id="seat"><path d="M-9 0h18v12h-18Z" fill="#ee9b5c"/><path d="M-11 12h22v6h-22Z" fill="#ffdd9b"/><path d="M-8 18v7m16-7v7"/></g>
+</defs>
+<path d="M14 214L82 150h226l68 64-64 30H78Z" fill="url(#hatch)"/>
 <g stroke="#163d33" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-<path d="M51 201L133 169 337 179 287 222H91Z" fill="#ccded0"/>
-<path d="M87 75h203v129H87z" fill="#f4eacd"/>
-<path d="M290 75l34 17v100l-34 12Z" fill="#9fbeac"/>
-<path d="M86 75l36-15h176l26 14-34 12Z" fill="#d1e1ce"/>
-<path d="M299 102l18 6v71l-18 6Z" fill="#24574a"/>
-<path d="M303 117l10 3m-10 5 10 3m-10 5 10 3" fill="none" stroke="#eac979"/>
-<path d="M79 67h216v31H79Z" fill="#174d43"/>
-<path d="M295 67l31 15v28l-31-12Z" fill="#0d372f"/>
-<path d="M79 67l31-13h187l29 28-31-15Z" fill="#b4c8b9"/>
-<use href="#disk" transform="translate(190 63) scale(1.03)"/>
-<path d="M79 67h216v31H79Z" fill="#113e34"/>
-<path d="M89 73h196v19H89z" fill="none" stroke="#b9ceb2" stroke-width="1"/>
-<text x="187" y="88.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" font-weight="900" letter-spacing="4" fill="#ffedd3" stroke="none">1701</text>
-<path d="M111 82h23m105 0h23" stroke="#ee8e52" stroke-width="2.6"/>
-<path d="M98 117h117v72H98Zm128 0h50v87h-50z" fill="#1a5449"/>
-<path d="M106 123h101v56H106zM233 123h36v58h-36z" fill="#e4efdc"/>
-<path d="M106 153h101m-50-30v56m76 2h36m-36-34h36" fill="none"/>
-<path d="M109 127h45l-36 22h-9zM160 127h44l-44 22z" fill="#b6d3c6" stroke="none"/>
-<use href="#disk" transform="translate(132 138) scale(.246)"/>
-<path d="M166 130l10-3q6 7 12 0l10 3-4 8-4-1v12h-16v-12l-5 1Z" fill="#f39259" stroke-width="1.2"/>
-<path d="M111 158h40v18h-40zm52 0h40v18h-40z" fill="#e68850"/>
-<path d="M116 158v18m5-18v18m9-18v18m8-18v18m8-18v18m22-18v18m7-18v18m9-18v18m6-18v18m8-18v18" stroke-width="2.4"/>
-<path d="M238 166v9" stroke-width="3"/>
-<path d="M80 98h215l-9 19H69Z" fill="#ffefd1"/>
-<path d="M80 98h20l-10 19H69ZM119 98h20l-10 19h-20ZM158 98h20l-10 19h-20ZM197 98h20l-10 19h-20ZM236 98h20l-10 19h-20ZM275 98h20l-9 19h-21Z" fill="#ea6532" stroke="none"/>
-<path d="M69 117h217v5H69ZM286 117l9-19 12 7v11l-21 6Z" fill="#dc7744"/>
-<path d="M80 98h215" stroke-width="2"/>
-<path d="M80 204h210v6H80Z" fill="#afc6ad"/>
-<path d="M217 210h66l-9 8h-67Z" fill="#f0ce90"/>
-<g transform="translate(42 157)">
-<path d="M0 0l12-5 34 1-9 5Z" fill="#eec47e"/><path d="M37 1l9-5v48l-9 7Z" fill="#b4c7a7"/>
-<rect y="0" width="37" height="51" rx="2" fill="#123d33"/>
-<circle cx="18.5" cy="34" r="12.5" fill="#7fa895"/><circle cx="18.5" cy="34" r="7" fill="#183e36"/><circle cx="18.5" cy="11" r="6" fill="#e9b558"/>
-</g>
-<g transform="translate(104 174)">
-<path d="M-9 8l12-7h51l-9 9Z" fill="#eeb86b"/><path d="M-9 8l3 36h56l-5-36Z" fill="#ffdd9b"/><path d="M45 8l9-7 4 36-8 7Z" fill="#df8352"/>
-<path d="M3 12V1q0-21 15-21T34 1v11" fill="none" stroke-width="3"/>
-<use href="#disk" transform="translate(20 27) scale(.25)"/>
-</g>
-<g transform="translate(308 167)">
-<path d="M5 37v16m33-16v16" stroke-width="3"/>
-<path d="M-3 28h48v9H-3Z" fill="#ee9b5c"/><path d="M7 2l4 24q8 5 16 0l5-24Z" fill="#fbedd2"/><ellipse cx="19.5" cy="2" rx="12.5" ry="4" fill="#b05d37"/>
-<path d="M31 9q16-7 9 7-3 4-10 4M13-6q-6-6 1-13m8 12q6-6-1-14" fill="none"/><path d="M11 12h17l-1 8H12Z" stroke="none" fill="#e66e37"/>
-</g>
-<g fill="none" stroke="#086455" stroke-width="2.5"><path d="M56 119V91l16-5v24M40 123v-13m-9 8v-4m-9 9v-14M325 48v16m-8-8h16M98 28v13m-7-7h14"/></g>
-<g fill="#ec6a32" stroke="none"><ellipse cx="50" cy="119" rx="7" ry="5" transform="rotate(-24 50 119)"/><ellipse cx="66" cy="110" rx="7" ry="5" transform="rotate(-24 66 110)"/><path d="M280 14q0 15-14 15 14 0 14 15 0-15 14-15-14 0-14-15Z"/></g>
+<path d="M58 44h274v132H58Z" fill="#174d43"/>
+<path d="M58 44L34 30v164l24-18ZM332 44l24-14v164l-24-18Z" fill="#0d372f"/>
+<path d="M34 30h322l-24 14H58Z" fill="#b4c8b9"/>
+<path d="M104 70h182v82H104Z" fill="#e4efdc"/>
+<path d="M110 76h170v70H110Z" fill="#113e34"/>
+<g stroke="none"><path d="M88 63h12l52 113H66Z" fill="url(#beam-a)"/><path d="M290 63h12l22 113h-86Z" fill="url(#beam-a)"/><path d="M142 63h12l66 113h-76Z" fill="url(#beam-b)"/><path d="M236 63h12l-2 113h-76Z" fill="url(#beam-b)"/></g>
+<text x="197" y="113" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="900" letter-spacing="5" fill="#ffedd3" stroke="none">1701</text>
+<path d="M136 131v-6m8 6v-12m8 12v-9m8 9v-16m8 16v-7m8 7v-13m8 13v-9m8 9v-17m8 17v-11m8 11v-7m8 7v-15m8 15v-9m8 9v-12m8 12v-6m8 6v-4" stroke="#f39259" stroke-width="3" fill="none"/>
+<path d="M66 46h258v8H66Z" fill="#d1e1ce"/><path d="M66 54l10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8 10 8 10-8" fill="none" stroke-width="1.1"/>
+<use href="#lamp" transform="translate(94 59)"/><use href="#lamp" transform="translate(148 59)"/><use href="#lamp" transform="translate(242 59)"/><use href="#lamp" transform="translate(296 59)"/>
+<path d="M76 164h238l22 22H54Z" fill="#f4eacd"/><path d="M54 186h282v12H54Z" fill="#dc7744"/><path d="M54 192h282" stroke="#f3bc74" stroke-width="1"/>
+<use href="#spk" transform="translate(66 132)"/><use href="#spk" transform="translate(292 132)"/>
+<path d="M195 176v-28m0 0l9-6M187 177h16" fill="none" stroke-width="2.2"/><path d="M203 138l6 4-5 7-6-4Z" fill="#ec6a32"/>
+<path d="M234 176v-15h38v15Z" fill="#fbedd2"/><path d="M230 158h46v5h-46Z" fill="#24574a"/><path d="M238 158v-3m6 3v-3m6 3v-3m6 3v-3m6 3v-3" stroke-width="1.2"/>
+<path d="M120 178l8-20m8 20l-8-20" fill="none"/><path d="M121 163q7-9 13 0 9 9-1 14-11 1-13-6-2-4 1-8Z" fill="#e9b558" stroke-width="1.4"/><path d="M129 160l9-25" stroke-width="2.6"/>
+<use href="#seat" transform="translate(98 207)"/><use href="#seat" transform="translate(136 207)"/><use href="#seat" transform="translate(174 207)"/><use href="#seat" transform="translate(216 207)"/><use href="#seat" transform="translate(254 207)"/><use href="#seat" transform="translate(292 207)"/>
 </g>
 </svg>
-<h4><span>1701</span> 音乐商店</h4>
-<p id="goods">门店、商城和现场自提联动，让乐迷按需选购唱片与周边。</p>
+<h4><span>1701</span> 场地租赁</h4>
+<p id="goods">按活动类型、人数和设备需求，选择合适的空间与档期。</p>
 </div>
 <aside class="next" id="next" aria-live="polite"></aside>
 </div>
-<div class="rule"><svg class="ico" aria-hidden="true"><use href="#u-lock"/></svg><span>乐迷可以只看演出、喝咖啡或买东西。加企微、入会和订阅推广都由本人选择。</span></div>
-<div class="view-head"><div><h4 id="handoff">沿着用户路径看岗位分工</h4><p>点选环节，查看各岗用到的数据、AI 的任务和人工交接。</p></div><a href="#systems">查看四个数据库 →</a></div>
+<div class="rule"><svg class="ico" aria-hidden="true"><use href="#u-lock"/></svg><span>档期、报价和合同条款由负责人确认。客户资料只用于本次服务，后续联系按客户意愿安排。</span></div>
+<div class="view-head"><div><h4 id="handoff">沿着客户路径看岗位分工</h4><p>点选环节，查看各岗用到的数据、AI 的任务和人工交接。</p></div><a href="#systems">查看四个数据库 →</a></div>
 <div class="stageView">
-<div class="stepbar" id="steps" role="group" aria-label="选择用户路径中的环节"></div>
+<div class="stepbar" id="steps" role="group" aria-label="选择客户路径中的环节"></div>
 <div id="work" aria-live="polite"></div>
 </div>
 </section>
 <section class="view" id="business" aria-labelledby="business-title" hidden>
 <div class="view-head"><div><h3 id="business-title">八项业务如何共用四套系统？</h3><p>展开一项业务，查看 AI 的任务、人工核准和岗位交接。系统接入与权限待确认。</p></div><button type="button" class="view-action" id="allRows" aria-controls="matrix">全部展开</button></div>
 <div id="matrix" role="group" aria-label="八项业务与四套系统的对应关系"></div>
-<div class="view-head"><div><h4>演出日，Livehouse 和音乐商店怎样配合？</h4><p>南京两处 Livehouse 容量约 1,300 人和 500 人。售票方和平台权限决定了可以使用哪些数据。</p></div><button type="button" class="view-action" data-journey="0">查看观演路径 →</button></div>
+<div class="view-head"><div><h4>一次场地租赁，各岗位怎样配合？</h4><p>1701 有四处可租空间：两处 Livehouse、文化客厅和小酒吧。各空间的容量、面积和设备以核准的场地资料表为准。</p></div><button type="button" class="view-action" data-journey="0">查看演出主办方路径 →</button></div>
 <div class="linebox">
 <div class="prep">
-<article><h4>建立艺人档案</h4><p>经纪方提供简介、作品、照片与使用许可。AI 归档并标记缺项，长期档案可跨场复用。</p></article>
-<article><h4>统筹核准本场</h4><p>逐场核实日期、厅别、入场与开演、票价、退改及合作权益。版本附场次编号、来源和生效时间。</p></article>
-<article><h4>确认售票权限</h4><p>商务核合同，票务核平台。先写清谁卖票、谁能改页面、能读到哪些数据，以及谁负责通知观众。合作分账场次是否单列，待确认。</p></article>
+<article><h4>询场与选空间</h4><p>商务登记活动类型、人数、日期和预算。AI 查找合适的空间，标出需要补充的信息，场务核对设备与搭建条件。</p></article>
+<article><h4>查档期与报价</h4><p>档期负责人核对进场、活动和撤场时间。商务分项报价，写明包含的服务、有效期和预留期限。</p></article>
+<article><h4>签约与准备</h4><p>双方确认费用、付款节点、押金和责任分工。合同生效后，档期由预留转为确认，各岗位开始准备。</p></article>
 </div>
 <div class="lanes">
-<article><h4>自营售票</h4><p>1701 统筹宣发、开票和观众服务，票务岗按平台权限维护页面、核对退改与核销。</p><p>可用预售量指导备货和排班。购票记录不自动转换成会员档案或推广许可。</p></article>
-<article><h4>纯场租</h4><p>主办方负责票务和主宣发。1701 按约提供场地、到场服务、自营酒水和获准销售的周边。</p><p>只接收约定数据。拿不到名单时，用汇总客流安排现场，顾客仍可在门店或自提处自愿加入。</p></article>
+<article><h4>只租场地</h4><p>客户负责活动内容、票务和主要宣传。1701 按合同提供空间、约定设备和到场服务。</p><p>1701 只使用客户同意提供的人数和现场信息，不默认取得购票人名单。</p></article>
+<article><h4>场地加配套服务</h4><p>按客户需要增加活动策划、舞台搭建、灯光音响、餐饮定制或衍生品，并逐项写进报价和合同。</p><p>每项服务都有负责人、交付时间和验收办法。场租与配套收入分别核算。</p></article>
 </div>
 <div class="lane-foot">
-<p><strong>演出前</strong>宣发按官宣、开票、临演、当日指引、演后回顾排期。店长核定卖点、价格、可售量和提货时间。权益变更同步商务、场务与内容岗。</p>
-<p><strong>演出当天</strong>检票与自提分开核验。客服查本场规则和实际库存，售罄时保留已付款订单。吧台按排班备料，现场素材先确认可用范围。</p>
-<p><strong>散场后</strong>渠道岗复盘高校、达人和好友引流。财务分开核算票房、场租、零售与回款。内容岗用获准影像做回顾，会员岗只向同意接收的用户跟进。</p>
+<p><strong>活动前</strong>统筹确认倒排时间表、人员和设备。客户提交进场名单、物料清单与素材授权，场务核对搭建和安全要求。</p>
+<p><strong>活动当天</strong>场务管理进场、搭建和撤场，技术岗保障灯光音响，餐饮按确认人数备料。临时变更先由统筹核准，再通知各岗位。</p>
+<p><strong>活动后</strong>场务检查场地和设备，财务核对尾款、押金与配套收入。商务收集反馈，约定下次联系时间。</p>
 </div>
-<details><summary>突发热点怎么处理？查看 8 类备用场景</summary>
-<p>艺人走红、新专辑上线、现场片段热议、售罄或加场、天气交通变化、延期取消或换场、周边售罄或补货、争议或传言。各类模板都保留消息来源、适用场次、已核准事实、用户行动、更新时间与人工联系人。</p>
-<p>AI 先找出受影响的渠道并草拟不同篇幅的通知。统筹核准后再发布，已排期旧稿暂停，客服与现场同步回查。未经核实的消息不发。</p></details>
+<details><summary>活动有变化怎么处理？查看 6 类常见情况</summary>
+<p>档期冲突、进场时间调整、人数变化、设备故障、活动改期、活动取消。每类情况都记录消息来源、原安排、新安排、额外费用、批准人和各岗回执。</p>
+<p>AI 先找出受影响的任务，起草通知和待办清单。统筹核准后再发出，涉及合同条款、退款或押金时，由商务和财务处理。</p></details>
 </div>
-<div class="view-head"><h4>没有演出的日子，音乐商店怎样吸引乐迷到访？</h4><button type="button" class="view-action" data-journey="1">查看购片路径 →</button></div>
+<div class="view-head"><h4>没有活动的日子，怎样把空档用起来？</h4><button type="button" class="view-action" data-journey="2">查看企业客户路径 →</button></div>
 <div class="linebox">
-<div class="prep"><article><h4>买手挑选黑胶</h4><p>核对版号、发行地区和货源。AI 识别入库单，生成分类、版本对照与卖点。店长复核售价、库存和销售范围。</p></article><article><h4>内容带动线上线下体验</h4><p>从同一份商品资料生成详情页、小红书笔记和短视频脚本。用门店试听、咖啡或文化客厅分享会承接到访。</p></article><article><h4>让乐迷决定下一步</h4><p>顾客可直接结账。愿意订阅的人可以选到货、风格或试听提醒。唱片定制先核包装和图案许可，音频另行核权。</p></article></div>
-<p class="rule">日常零售按订单独立核算，文化客厅出租单列场租。没有可靠关联的订单不归入同期演出。</p>
+<div class="prep"><article><h4>先看哪里有空档</h4><p>按空间和月份查看可出租日期，扣除维修、自办活动与搭建占用。AI 列出连续空档和快到期的预留。</p></article><article><h4>再选主推活动</h4><p>根据季节、空间条件和过往成交，选择演出、发布会、年会或生咖应援，准备对应的场地介绍与效果示意。</p></article><article><h4>用配套增加到访</h4><p>音乐商店、咖啡和小型分享会承接日常客流。店长核对营业和包场安排，避免影响已签约的活动。</p></article></div>
+<p class="rule">自办活动、场地租赁和日常零售分别记账。同一天的配套消费没有可靠依据时，不归入某一场租赁。</p>
 </div>
 </section>
 <section class="view" id="manage" aria-labelledby="manage-title" hidden>
-<div class="view-head"><div><h3 id="manage-title">管理者如何跟进任务、调整经营安排？</h3><p>从用户、内容和运营数据中找出需要改进的地方。AI 整理证据，负责人决定下一步。</p></div><a href="#job-10">查看经营复盘方法 →</a></div>
+<div class="view-head"><div><h3 id="manage-title">管理者如何跟进任务、调整经营安排？</h3><p>从客户、档期和收支数据中找出需要改进的地方。AI 整理证据，负责人决定下一步。</p></div><a href="#job-10">查看经营复盘方法 →</a></div>
 <div id="loops"></div>
 <div class="view-head"><div><h4>出现变化时，谁来处理，怎样才算完成？</h4><p>下列情境用于演练，实际分工与可用数据取决于合同和系统权限。</p></div></div>
 <div class="stageView">
@@ -779,38 +750,38 @@ root.querySelectorAll('.track').forEach(t=>{watcher.observe(t);redraw(t)});
 </div>
 <details class="decision"><summary>管理决策用到哪些数据？</summary>
 <div class="data-guide"><table><thead><tr><th>管理问题</th><th>采集记录</th><th>指标口径</th><th>负责人和决策</th></tr></thead><tbody id="metrics"></tbody></table>
-<p>票务、库存、成交与退款按可获取记录核对。现场按厅别、时段和是否购买分别抽访，记录拒访量。无法取得的数据标为「不可得」，分母为零时不计算比例。</p></div></details>
-<div class="transfer"><b>把南京经验带到下一座城市</b><p>负责人确认有效做法后，更新知识库和操作手册。其他城市可以沿用岗位清单、渠道模板、数据口径和异常处理办法，场地、合同与权限在当地重新核定，个人会员数据留在原系统。</p></div>
+<p>档期、合同、收款与成本按可获取的记录核对。纯场租活动的票务数据归主办方，1701 只使用双方约定提供的数据。无法取得的数据标为「不可得」，分母为零时不计算比例。</p></div></details>
+<div class="transfer"><b>把南京经验带到下一座城市</b><p>负责人确认有效做法后，更新知识库和操作手册。其他城市可以沿用岗位清单、报价和内容模板、数据口径和异常处理办法，场地条件、合同与权限在当地重新核定，客户联系人资料留在原系统。</p></div>
 </section>
 </div>
 </section>
 <section class="part" id="systems" aria-labelledby="systems-heading">
 <h2 class="part-title" id="systems-heading"><span>Part 2</span> 四个数据库的建设规划</h2>
-<p class="lead">从艺人建档到演后复盘，我们将和各岗位一起确定哪些资料值得长期保留、由谁更新、AI 在什么权限下可以调用。这样，同一份艺人资料能用于多场演出，每场演出的销售与服务记录也能指导下一次选品和排班。</p>
+<p class="lead">从客户询场到活动结算，各岗位一起确定哪些资料值得长期保留、由谁更新、AI 在什么权限下可以调用。这样，同一份场地资料能用于介绍、报价和执行，每场活动的记录也能帮助下一次报价和排期。</p>
 <dl class="steps">
 <div>
 <dt>企业知识库</dt>
-<dd><b>保存哪些资料</b>艺人和乐队档案、授权素材、品牌介绍、场地规则与客服问答。</dd>
-<dd><b>我们怎么做</b>将长期档案与单场信息分开，标明审核人和有效期。AI 按核准版本写宣传稿、回答观众问题。</dd>
-<dd><a href="#job-01">查看艺人建档流程 →</a></dd>
+<dd><b>保存哪些资料</b>各空间的面积、容量、设备、平面图与租赁规则，活动策划、搭建、灯光音响和餐饮服务说明，以及授权照片和活动案例。</dd>
+<dd><b>我们怎么做</b>把前后不一致的资料标出来，由负责人确认有效版本。AI 只引用核准资料回答询场，并注明出处。</dd>
+<dd><a href="#job-01">查看场地资料整理流程 →</a></dd>
 </div>
 <div>
 <dt>业务数据库</dt>
-<dd><b>记录哪些业务</b>演出场次、票务核销、商品、库存、销售、退款和自提记录。</dd>
-<dd><b>我们怎么做</b>用场次号、商品编号和订单号关联数据，统一去重与核算规则。AI 比较不同乐队带来的周边和酒水消费。</dd>
-<dd><a href="#job-10">查看经营复盘方法 →</a></dd>
+<dd><b>记录哪些业务</b>档期的预留与确认状态、进撤场时间、报价、合同付款节点、场租收入、成本、押金与结算，以及配套消费。</dd>
+<dd><b>我们怎么做</b>用活动编号把档期、报价、合同和结算关联起来。AI 检查档期冲突，汇总空档和回款情况。</dd>
+<dd><a href="#job-02">查看档期管理方法 →</a></dd>
 </div>
 <div>
-<dt>会员 CRM</dt>
-<dd><b>了解哪些需求</b>会员来源、自愿提供的音乐偏好、获准使用的消费记录、订阅与退订状态。</dd>
-<dd><b>我们怎么做</b>设计会员标签和筛选规则。AI 按偏好匹配演出、商品与活动，运营核对授权及可售情况后再发送。</dd>
-<dd><a href="#job-08">查看会员回访流程 →</a></dd>
+<dt>客户 CRM</dt>
+<dd><b>了解哪些需求</b>联系人、客户类型、活动类型、预算范围、询场与合作记录，以及下次可能办活动的时间。</dd>
+<dd><b>我们怎么做</b>统一客户标签和跟进状态。AI 整理沟通记录、提醒回访，商务核对后再联系客户。</dd>
+<dd><a href="#job-08">查看客户回访流程 →</a></dd>
 </div>
 <div>
 <dt>企业协同系统</dt>
-<dd><b>跟踪哪些任务</b>审批、信息变更、岗位负责人、截止时间、执行凭证和复核结果。</dd>
-<dd><b>我们怎么做</b>把一次变更拆成各岗任务。AI 标出待更新的内容和缺失的回执，统筹核验结果并跟进逾期事项。</dd>
-<dd><a href="#job-06">查看演出变更流程 →</a></dd>
+<dd><b>跟踪哪些任务</b>报价审批、合同节点、搭建与人员安排、现场变更、负责人、截止时间和完成凭证。</dd>
+<dd><b>我们怎么做</b>把一场活动拆成各岗任务。AI 标出受变更影响的事项和缺失的回执，统筹核验并跟进。</dd>
+<dd><a href="#job-06">查看活动变更流程 →</a></dd>
 </div>
 </dl>
 <p class="note"><b>建设安排</b>　一期用脱敏样本搭建四类样表和半自动化工作流。结课后按统一编号持续归档，陪跑期间再按数据质量和权限确定可全自动执行的步骤。</p>
@@ -820,101 +791,101 @@ root.querySelectorAll('.track').forEach(t=>{watcher.observe(t);redraw(t)});
 <div class="controls"><span>展开痛点查看解法。</span><div><button type="button" id="expand">全部展开</button><button type="button" id="fold">全部收起</button></div></div>
 <div id="workflow-list">
 <details id="job-01" open>
-<summary><span class="idx">A</span><b>艺人建档与场次立项</b><span class="question">一支乐队多场巡演，哪些资料能直接复用？</span></summary>
+<summary><span class="idx">A</span><b>场地资料整理</b><span class="question">客户问容量和设备，大家的答案一致吗？</span></summary>
 <div class="discussion">
-<p class="why"><b>业务痛点</b><span>巡演团队要给宣发、商店和客服提供同一支乐队的资料。艺人简介可以复用，票价、入场时间和海报授权却要逐场核实。每次从旧稿复制，三方就得反复确认。</span></p>
-<p class="answer"><b>解决办法</b><span>AI 从艺人简介、素材包和演出单中整理出长期档案与单场信息，标出冲突和缺项。统筹核准后，各岗位按场次编号取用同一版本。</span></p>
+<p class="why"><b>业务痛点</b><span>场地手册、平面图和设备清单由不同的人保存，更新时间也不一样。客户问能容纳多少人、有哪些设备，不同岗位可能给出不同答案，后面的方案和报价也会跟着出错。</span></p>
+<p class="answer"><b>解决办法</b><span>把四处空间的容量、设备、平面图和租赁规则整理成一份标准资料表。AI 标出前后不一致和缺少的信息，负责人确认后，各岗位使用同一版本。</span></p>
 <dl class="detailgrid">
-<div><dt>学完能做什么</dt><dd>换一座城市或一个厅，宣发能沿用艺人介绍，另查当场票价和授权。接手人不用翻聊天记录确认版本。</dd></div>
+<div><dt>学完能做什么</dt><dd>客户换一种活动类型来问，商务能很快查到合适的空间，并说明资料来自哪里。没有确认的数据标为“待确认”。</dd></div>
 </dl>
 </div></details>
 <details id="job-02">
-<summary><span class="idx">B</span><b>音乐商店入库与导购</b><span class="question">哪款商品适合这场演出，又有多少可以卖？</span></summary>
+<summary><span class="idx">B</span><b>档期管理与冲突检查</b><span class="question">这一天到底是已预留、已确认，还是可以出租？</span></summary>
 <div class="discussion">
-<p class="why"><b>业务痛点</b><span>唱片、CD 机、吉他和周边的选购依据不同。要按乐队风格、乐迷预算和使用场景配货，光有商品名称和价格还不够，店员还要知道版本差异、可售量及售后规则。</span></p>
-<p class="answer"><b>解决办法</b><span>为不同版本分别编号。AI 根据入库单建议分类、提取卖点，按阵容和预算拟商品组合。库存表扣除锁定量和不可售量，店长核价、核库存后再上架。</span></p>
+<p class="why"><b>业务痛点</b><span>档期如果分散在聊天记录和个人表格里，很容易漏记搭建与撤场时间。预留没有截止日期，也会让真正想签约的客户一直等待。</span></p>
+<p class="answer"><b>解决办法</b><span>用一张档期表记录日期、空间、客户、状态、预留期限和进撤场时间。AI 检查重叠时段，提醒快到期的预留，档期负责人决定确认或释放。</span></p>
 <dl class="detailgrid">
-<div><dt>学完能做什么</dt><dd>顾客换预算，店员能给出可选的替代款。商品售罄时停止新购，已付款顾客仍可核验取货。</dd></div>
+<div><dt>学完能做什么</dt><dd>加入一场需要提前搭建的活动，团队能看到它会影响哪些档期，并给出可换的日期或空间。</dd></div>
 </dl>
 </div></details>
 <details id="job-03">
-<summary><span class="idx">C</span><b>日常传播与临时热点</b><span class="question">怎样用一场演出的素材持续吸引乐迷到店？</span></summary>
+<summary><span class="idx">C</span><b>询场接待与需求整理</b><span class="question">客户发来一大段需求，怎样一次问清楚？</span></summary>
 <div class="discussion">
-<p class="why"><b>业务痛点</b><span>预热要让人认识乐队，临演要讲清入场，演后还要让乐迷愿意看回顾、逛商店。同一份通稿反复转发，很难同时满足这些需要。</span></p>
-<p class="answer"><b>解决办法</b><span>用核准资料规划官宣、开票、临演、现场和演后内容。AI 将授权素材分别改写成公众号稿、小红书笔记、社群提醒和短视频。宣发审核后排期，热点先核实再响应。</span></p>
+<p class="why"><b>业务痛点</b><span>客户会从电话、微信和线上平台来询问，人数、日期、预算、设备需求散落在不同对话里。换人跟进时，同样的问题常常要再问一遍。</span></p>
+<p class="answer"><b>解决办法</b><span>AI 把沟通记录整理成固定的需求单，标出缺项，并根据场地资料起草回复。常见的容量和规则问题可以由咨询助手回答，报价和特殊要求转人工。</span></p>
 <dl class="detailgrid">
-<div><dt>学完能做什么</dt><dd>用一套素材完成多平台宣发，再换素材重跑一次。检查各渠道的时间、权益是否一致，购票或到店入口是否明确。</dd></div>
+<div><dt>学完能做什么</dt><dd>商务拿到一条新询问，能整理出需求单、下一步问题和跟进时间。接手的人不用重新翻聊天记录。</dd></div>
 </dl>
 </div></details>
 <details id="job-04">
-<summary><span class="idx">D</span><b>高校、达人与好友计划</b><span class="question">哪个渠道带来了到场、成交和下一次购买？</span></summary>
+<summary><span class="idx">D</span><b>方案与报价</b><span class="question">报价包含什么，为什么比上次高？</span></summary>
 <div class="discussion">
-<p class="why"><b>业务痛点</b><span>校园社团、达人探店和好友推荐面对不同人群。若只比较播放量，很难判断哪个合作伙伴能带来真实到店，下一轮也难以分配预算。</span></p>
-<p class="answer"><b>解决办法</b><span>为合作伙伴准备统一的产品介绍和分渠道素材，设置独立报名或到店入口。AI 按渠道汇总曝光、核销、销售与复购，来源不明的成交单列。</span></p>
+<p class="why"><b>业务痛点</b><span>场租、搭建、设备、餐饮和人员费用混在一起，客户不容易比较，公司内部也难以判断利润。需求改动后，旧版报价还可能继续流传。</span></p>
+<p class="answer"><b>解决办法</b><span>按报价规则拆开各项服务，AI 根据已确认的需求起草方案和说明，标出与上一版的差别。商务核成本和价格，负责人审批优惠。</span></p>
 <dl class="detailgrid">
-<div><dt>学完能做什么</dt><dd>渠道负责人可以说明哪一路带来更多有效到场、哪一路带来更多净销售。缺数据的环节明确标出，不把曝光当成交。</dd></div>
+<div><dt>学完能做什么</dt><dd>客户增加人数或减少预算时，团队能说清哪些项目随之变化，并给出一份带日期和有效期的新报价。</dd></div>
 </dl>
 </div></details>
 <details id="job-05">
-<summary><span class="idx">E</span><b>原创内容与品牌合作</b><span class="question">音乐、空间和商品怎样组合成可报价的合作方案？</span></summary>
+<summary><span class="idx">E</span><b>活动提案与效果展示</b><span class="question">客户还没来过现场，怎样看懂活动效果？</span></summary>
 <div class="discussion">
-<p class="why"><b>业务痛点</b><span>面对品牌赞助、商业体活动和音乐市集，合作方要看目标人群、能用的场景、具体权益与预算。单有一张效果图，很难让对方判断值不值得合作。</span></p>
-<p class="answer"><b>解决办法</b><span>围绕一个目标客群，用 AI 制作原创音乐、活动短片和联名外封样稿。商务把样稿与场地、展示位置、授权范围及成本对应起来，明确能交付什么。</span></p>
+<p class="why"><b>业务痛点</b><span>发布会、年会和生咖应援需要不同的布置。只给一张空场照片，客户很难想象完成后的样子。画面做得过满，又可能与实际条件不符。</span></p>
+<p class="answer"><b>解决办法</b><span>用真实场地照片和尺寸制作活动效果图、场地概念片与原创配乐。策划和场务核对搭建可行性，画面注明为效果示意，并列出实际能提供的服务。</span></p>
 <dl class="detailgrid">
-<div><dt>学完能做什么</dt><dd>一份提案能展示原创音画样片和商品外观，说明给谁用、在哪里用、制作成本和授权限制，让合作方有依据选择方案。</dd></div>
+<div><dt>学完能做什么</dt><dd>同一处空间能做出两种活动方案，说明适合哪类客户、需要多少搭建时间，以及哪些效果会增加成本。</dd></div>
 </dl>
 </div></details>
 <details id="job-06">
-<summary><span class="idx">F</span><b>演出执行与变更协同</b><span class="question">一场演出临时变更，统筹怎么确认各岗都已更新？</span></summary>
+<summary><span class="idx">F</span><b>活动执行与变更协同</b><span class="question">进场时间变了，怎样确认每个岗位都知道？</span></summary>
 <div class="discussion">
-<p class="why"><b>业务痛点</b><span>售票巡演和纯场租的权限不同。入场时间一旦调整，票务、社群、客服、现场屏、排班和取货服务都受影响。只在群里通知，统筹很难确认哪些入口仍有旧信息。</span></p>
-<p class="answer"><b>解决办法</b><span>统筹核准变更，AI 对比新旧版本，列出待办、负责人和截止时间。自营按权限更新，场租由主办方改外部票页并通知购票人。各岗交回凭证，统筹复查。</span></p>
+<p class="why"><b>业务痛点</b><span>一项时间变更会影响搭建、技术、安保、餐饮和前后两场活动的交接。只在群里通知，统筹很难确认谁看到了，谁已经调整。</span></p>
+<p class="answer"><b>解决办法</b><span>统筹核准变更后，AI 对比新旧时间表，列出受影响的任务、负责人和截止时间。各岗交回确认或照片，统筹检查完再结案。</span></p>
 <dl class="detailgrid">
-<div><dt>学完能做什么</dt><dd>换成双厅同晚的样例，另一场不受影响。未取得主办方回执的任务保留为未完成，负责人可追到待处理岗位。</dd></div>
+<div><dt>学完能做什么</dt><dd>面对临时提前进场，团队能查出前后两场的影响。没有收到回执的任务继续显示为未完成。</dd></div>
 </dl>
 </div></details>
 <details id="job-07">
-<summary><span class="idx">G</span><b>专项客服与知识库</b><span class="question">怎样让观众一次问清票务、入场、取货和售后？</span></summary>
+<summary><span class="idx">G</span><b>合同节点与结算</b><span class="question">哪些款项该收了，押金什么时候退？</span></summary>
 <div class="discussion">
-<p class="why"><b>业务痛点</b><span>场地规则可以长期沿用，入场时间随场次变化，余票、库存和个人订单还要实时查询。把几类信息混在一起，客服很难判断哪条答案当前有效。</span></p>
-<p class="answer"><b>解决办法</b><span>从评论、私信和社群咨询中归纳高频问题。AI 先确定场次，再引用有效公告。动态信息按权限查原系统，依据不足、资料冲突或涉及个人争议时交给人工。</span></p>
+<p class="why"><b>业务痛点</b><span>付款时间、附加服务、现场变更和押金规则分散在合同与聊天中。活动结束后再逐条查找，容易漏收、错退，也会拖慢结案。</span></p>
+<p class="answer"><b>解决办法</b><span>AI 从合同中提取付款节点、双方责任和变更记录，按时间提醒经办人。商务核条款，财务核到账和金额，场务提供撤场检查结果。</span></p>
 <dl class="detailgrid">
-<div><dt>学完能做什么</dt><dd>客服主管用双厅、旧公告、库存断连等六个问题测试。更新一份公告后再问，确认助手只引用有效版本。</dd></div>
+<div><dt>学完能做什么</dt><dd>拿到一份脱敏合同，能列出付款和结算清单，并指出与报价单不一致的地方。条款解释和最终金额由人工确认。</dd></div>
 </dl>
 </div></details>
 <details id="job-08">
-<summary><span class="idx">H</span><b>会员转化与定向回访</b><span class="question">看完一次演出的乐迷，为什么愿意再回来？</span></summary>
+<summary><span class="idx">H</span><b>客户回访与再次合作</b><span class="question">去年办过年会的客户，今年什么时候联系？</span></summary>
 <div class="discussion">
-<p class="why"><b>业务痛点</b><span>从观演到加群，再到复购，每一步都要给乐迷继续联系的理由。只记录购票或进群，无法判断他想看同类演出、等唱片补货，还是只接收本场提醒。</span></p>
-<p class="answer"><b>解决办法</b><span>在入场、自提、点单和结账时提供自愿订阅入口。记录来源、偏好和授权，AI 匹配演出、商品或活动。运营检查退订、已购与库存后再发送，服务通知单独处理。</span></p>
+<p class="why"><b>业务痛点</b><span>活动结束后，客户资料如果只留在个人微信里，团队很难知道对方的反馈、下次计划和合适的联系时间。所有客户收到同一条推广，也很难产生回应。</span></p>
+<p class="answer"><b>解决办法</b><span>每场结案后记录满意度、问题和下次活动时间。AI 按客户类型和往年筹备周期列出回访名单，起草不同内容，商务核对关系与频率后发送。</span></p>
 <dl class="detailgrid">
-<div><dt>学完能做什么</dt><dd>同一份到货通知，能列出应接收者与排除原因。后续分渠道查看复访和复购，判断哪类邀请值得继续做。</dd></div>
+<div><dt>学完能做什么</dt><dd>能从历史记录中找出近期值得联系的客户，说明联系理由，并准备一段与上次活动有关的回访内容。</dd></div>
 </dl>
 </div></details>
 <details id="job-09">
-<summary><span class="idx">I</span><b>日常零售与文化客厅</b><span class="question">没有演出的周末，怎么让附近的人愿意进店？</span></summary>
+<summary><span class="idx">I</span><b>招租推广与空档利用</b><span class="question">淡季有空档，该主推哪类活动？</span></summary>
 <div class="discussion">
-<p class="why"><b>业务痛点</b><span>文化客厅、咖啡和商店都有独立经营空间。平日要吸引附近顾客，既要有明确的到店理由，也要让线上推荐与当天开放的空间、可售商品和菜单一致。</span></p>
-<p class="answer"><b>解决办法</b><span>按周边 3–5 公里的本地客群，设计唱片试听、咖啡和逛店路线。AI 起草本地生活内容和搭配建议，门店核对活动排期、场租占用及当班菜单。</span></p>
+<p class="why"><b>业务痛点</b><span>场地介绍常常只列面积和设备，没有说清适合谁、能办什么。内容发布也很少与近期空档对应，咨询来了又不知道来自哪个渠道。</span></p>
+<p class="answer"><b>解决办法</b><span>从档期表找出空档，再选择适合的活动类型。AI 将场地资料和授权案例改写成场地手册、公众号文章、小红书笔记与短视频脚本，审核后发布并记录咨询来源。</span></p>
 <dl class="detailgrid">
-<div><dt>学完能做什么</dt><dd>换成包场或饮品售罄的情境，门店能给出当天可用的替代方案。平日到店、点单和零售单列，便于判断活动效果。</dd></div>
+<div><dt>学完能做什么</dt><dd>用同一组场地素材做出面向两类客户的内容，写清适用活动和咨询入口，再按有效询场数比较渠道。</dd></div>
 </dl>
 </div></details>
 <details id="job-10">
-<summary><span class="idx">J</span><b>经营复盘与管理监督</b><span class="question">哪类演出能带动商店消费，下一场该怎么备货？</span></summary>
+<summary><span class="idx">J</span><b>场租复盘与全年规划</b><span class="question">明年每个月，四处空间分别主推什么？</span></summary>
 <div class="discussion">
-<p class="why"><b>业务痛点</b><span>南京要验证可复制的经营方法。只看票房和总销售额，难以区分乐队、厅别、档期与客流的影响，也看不出哪些选品、排班和服务值得沿用。</span></p>
-<p class="answer"><b>解决办法</b><span>以场次和订单行为基础，扣除退款、去重自提，散客与平日单列。AI 汇总上座、周边、酒水、会员和评价，财务核数，负责人确定下一场要验证的一项改动。</span></p>
+<p class="why"><b>业务痛点</b><span>只看总收入，很难看出哪些空间经常空着、哪类活动成本更高，也难以提前安排淡旺季、自办活动和招租推广。</span></p>
+<p class="answer"><b>解决办法</b><span>按空间、月份和活动类型汇总出租天数、场租收入、成本与回款。AI 标出空档和异常，管理者结合节假日、1701 节和跨年活动，制定 2027 年全年会场规划。</span></p>
 <dl class="detailgrid">
-<div><dt>学完能做什么</dt><dd>比较相近场次的人均非票消费、取货完成率和缺货时段，给出一条备货或服务建议，指定负责人和复查日。验证有效后写入南京操作手册。</dd></div>
+<div><dt>学完能做什么</dt><dd>能拿出一张逐月档期表，区分已确认、预留和可出租，说明目标的测算依据、第一季度先做的事和负责人。</dd></div>
 </dl>
 </div></details>
 </div>
-<p class="note">宣发配套八类热点模板，涵盖艺人走红、新专辑上线、现场片段热议、售罄或加场、天气交通变化、延期取消或换场、周边售罄或补货、争议或传言。</p>
+<p class="note">案例使用脱敏资料。容量、设备、价格和档期以负责人核准的记录为准，缺少的数据标为“待确认”。</p>
 </section>
 </main>
 <footer>
-<p><b>开课前待确认</b>　每类演出的售票方和数据权限、分账是否单列、现用软件和导出能力、字段口径、素材授权、验收负责人、排课与管理层小课安排。</p>
+<p><b>开课前待确认</b>　四处空间的容量、设备和租赁规则，已确认与预留的档期，合同模板和付款节点，现用软件和导出能力、素材授权、验收负责人、排课与管理层小课安排。</p>
 <a href="#blueprints">返回业务蓝图 ↑</a>
 </footer>
 <script>
@@ -922,107 +893,89 @@ root.querySelectorAll('.track').forEach(t=>{watcher.observe(t);redraw(t)});
 'use strict';
 const $=id=>document.getElementById(id);
 const icon=k=>'<svg class="ico" aria-hidden="true"><use href="#u-'+k+'"/></svg>';
-const systems=[['book','企业知识库'],['base','业务数据库'],['group','会员 CRM'],['tasks','企业协同系统']];
+const systems=[['book','企业知识库'],['base','业务数据库'],['group','客户 CRM'],['tasks','企业协同系统']];
 // 每项依次为业务名称、四套系统的依据、AI 动作、人工核准和下一岗。
 const business=[
-['音乐商店','商品资料、卖点、授权','SKU、售价、可售量、订单','品类偏好、复购、订阅','入库、审价、上架、补货','识别入库单，按规格整理 SKU，拟商品分类、详情页卖点与关联推荐，标记缺图和库存差异。','店长核价、核实货物与锁定量，采购确认供货及销售许可。','门店、商城和客服共用清单。缺货时停新售、停推广，已付款自提单继续履约。'],
-['演出与 Livehouse','艺人档案、素材授权、场地规则','场次、售票、核销、分账','自愿登记的观演与订阅偏好','立项、排期、审批、现场交接','整理艺人资料，检查版本冲突，起草海报、公众号和短视频稿。按可用预售量建议备货。','统筹核场次，商务核合同，票务确认售票平台、改页权和可用数据。','宣发、场务、商店与客服按同一编号执行。纯场租的外部票务变更由主办方回执。'],
-['私域与会员','权益规则、服务话术、常见问答','订单状态、核销、到货、退款','授权、标签、偏好、互动与退订','分群复核、回访、客诉时限','按兴趣和需求拟活动、到货或复购邀请。按用户选择调整内容和渠道，标记频繁打扰的风险。','运营核对授权、已购、缺货、频率与退订，投诉交人工处理。','推送结果回到 CRM。客服接未解决问题，买手接明确的需求反馈。'],
-['内部管理与复盘','制度、培训材料、岗位 SOP','收入、成本、退款、毛利','留存、复购、客群汇总','审批、责任人、截止与回查','整理会议任务，按日、场次、渠道和人群形成差异报告，标出数据缺口与待验证假设。','财务核合同及收支，业务负责人排除口径变化，管理层确定改进项和负责人。','各岗执行并交证据。经验证的做法更新 SOP，未证实的推测留在复盘记录。'],
-['文化客厅与餐饮','菜单、空间介绍、租赁规则','点单、备料、等候、档期与场租','自愿提供的口味和活动偏好','值班、排班、预订与交付','结合时段、可用客流和库存建议咖啡、酒水与套餐，或为文化客厅拟空间使用方案。','店长核菜单和服务能力，场务确认租赁档期。小酒吧按实际接待能力安排。','吧台与现场接待按班次履约。商品推荐交门店，场租收入交财务单列。'],
-['专业音乐商品','唱片版号、CD、吉他、设备规格','采购、版本库存、单品毛利','收藏风格、预算、设备需求','选品、核权、定制和售后','对比版本、设备兼容性与预算，生成导购问答。区分外包装定制和录音制作需求。','采购核版号、货源、规格和售后，商务确认图案、音频等使用权限。','商店获得可售清单，客服获得版本对照与售后答复，未经确认的定制不承诺。'],
-['高校、达人与好友计划','高校、社团、乐队、达人素材','渠道编号、报名、核销、净销售','来源、推荐关系、订阅意愿','招募、物料、投放与对账','匹配社团、乐队和达人，按渠道生成活动文案。分渠道分析报名、到场和后续购买。','渠道负责人核准合作内容、追踪码和权益，防止重复归因。','渠道岗决定继续合作或调整投放。会员岗仅跟进主动订阅者。'],
-['品牌与商务合作','品牌案例、权益、场地方案','合同、联名销售、回款','授权范围内的客群汇总','提案、签约、履约、验收','按合作目标起草赞助、音乐市集与联名提案，把合同权益拆为有期限和凭证的任务。','商务核授权边界、成本和权益，负责人批准合同，财务核结算条件。','内容岗、场务、门店分别履约。商务凭照片、链接与回款记录结案或续约。']
+['场地与档期','面积、容量、设备、平面图、租赁规则','日期、空间、预留与确认、进撤场时间','客户意向日期与活动类型','预留、确认、释放与到期提醒','按人数、活动类型和设备需求列出可用空间，检查日期、进场和撤场时间是否冲突，提醒快到期的预留。','场务核对实际占用和设备状态，档期负责人决定预留、确认或释放。','商务拿到可报价的空间和日期。冲突没有解决前，不向客户承诺档期。'],
+['询场与报价','场地介绍、报价规则、常见问答','询场记录、报价版本、有效期','联系人、客户类型、预算与需求','跟进人、下次联系、审批','把聊天和电话记录整理成需求单，标出人数、日期、预算等缺项，按报价规则起草方案和报价说明。','商务核对需求，确认价格、优惠和服务范围。超出权限的报价交负责人审批。','客户收到同一版本的方案与报价。成交后，需求单直接转给合同和执行岗位。'],
+['合同与结算','合同模板、双方责任、押金规则','付款节点、变更、押金、尾款','签约主体与合作记录','审批、到期提醒、结案','提取合同里的日期、付款节点、权益和责任，对照报价单标出不一致，提醒临近的付款和退押时间。','商务和法务核对条款，财务核收付款。合同内容由双方确认后生效。','场务按已确认的服务范围准备，财务按节点收款，活动结束后办理结算。'],
+['活动搭建与执行','搭建要求、灯光音响、安全规则','进场、彩排、活动、撤场时间表','现场联系人与服务要求','任务、人员、设备与回执','把合同和活动方案拆成进场、搭建、彩排、开放、撤场任务，变更后列出受影响的岗位。','活动统筹核对人员和设备，场务确认搭建安全，客户确认流程。','各岗位完成后交照片或验收单。撤场检查结果交财务核对押金。'],
+['客户关系与回访','回访话术、合作案例','历史活动、成交、取消原因','客户类型、偏好、再次合作时间','回访计划、投诉与跟进','汇总历次活动和反馈，按客户类型与往年活动时间列出回访名单，起草有针对性的邀约。','商务核对联系人、关系现状和联系频率，投诉由负责人处理。','新需求回到询场登记。未成交的原因交内容和报价岗位参考。'],
+['招租内容与品牌传播','授权照片、视频、场地卖点','内容排期、渠道来源、咨询量','来源渠道与关注的活动类型','选题、审稿、发布','用核准的场地资料生成场地手册、公众号文章、小红书笔记和短视频脚本，标出未授权的素材。','内容岗核对容量、设备和图片授权，效果图注明为示意。','线上咨询连同来源一起交给商务，渠道效果回到下一轮选题。'],
+['商店与餐饮配套','商品资料、菜单、定制规则','库存、备料、订单与净销售','活动中的餐饮和周边需求','备货、排班、交付','按活动人数和类型建议餐饮、周边与定制品，核对库存和备料，起草配套清单。','店长核价格、库存与接待能力，商务确认是否写进合同。','现场按清单交付。商店和餐饮收入单列，与场租分开核算。'],
+['内部管理与复盘','制度、岗位 SOP、复盘记录','场租收入、成本、空档、回款','复租、流失与客户组合','会议任务、负责人、截止时间','按空间、月份和活动类型汇总出租天数、收入与成本，标出空档、逾期任务和缺失数据。','财务核收入与成本，管理者排除特殊情况后决定改进项。','有效做法写进 SOP，下一季度的招租重点交内容和商务岗位。']
 ];
 // 环节字段为名称、四套系统、AI 处理、人工确认及交接、涉及业务下标。
 const routes=[
-{entry:'观看演出',ico:'ticket',title:'“我想看这支乐队，也想带张唱片回家。”',
-goods:'按阵容选唱片与限定周边，线上预售，门店或演出现场自提。',
-path:[['先解决观演需求','看演出预告、查入场规则。买票与买周边各自下单，提货时核验订单。'],['让本人选择怎样保持联系','在入场、自提或点单时提供企微与入会入口，用户可另选关注的乐队。'],['下一次回来做什么','同风格演出开票或新唱片到货，按订阅邀请。也可以只参加试听会。']],
+{entry:'演出主办方',ico:'ticket',title:'“这支乐队巡演到南京，哪个厅合适？”',
+goods:'按预计人数、舞台和灯光音响需求选厅，同时核对装台与撤场时间。',
+path:[['先确认能不能办','说明预计人数、演出日期和技术需求，查看适合的厅与可用档期。'],['再确认由谁负责','场地租赁中，票务和主宣发通常由主办方承担。双方在合同里写清设备、人员和现场分工。'],['演完接着约下一场','核对结算和场地反馈，把下一轮巡演的意向日期登记下来。']],
 steps:[
-['艺人建档','经纪资料、艺人简介、照片授权','场次编号、厅别、入场与开演','仅看授权范围内的风格汇总','统筹核资料，商务核售票权','抽取作品和看点，标注缺项与冲突，草拟官宣海报和多平台文案。','统筹批准场次表与素材。宣发按版本排期，店长据此选品，客服沿用同一口径。',[1,0,7]],
-['现场与提货','场馆指引、退改与自提规则','可用预售数、可售量、锁单与核销','可匿名问路，个人订单需核验','店长备货，场务排班，客服接异常','按客流预估备货，查订单和库存回答能否买、何时取。缺依据的退改问题转人工。','店长核可售量与自提时段，交现场与客服。场租票务问题转主办方，门店继续服务。',[1,0,4,5]],
-['授权回访','演后影像授权、新品说明','上架状态、在售票种和可售量','用户选择的乐队、渠道及退订','会员岗审名单，内容岗审回顾','匹配相关专辑和下一场演出，为公众号、企微社群和个人订阅分别拟稿。','运营排除未授权、已购和缺货项。用户可以只看演后回顾，随时取消订阅。',[2,6,0]],
-['演后回顾','已核准的提货时段和话术','场次核销、周边净销售、未取订单','首次入会来源、同批观众的复购情况','财务核账，店长核对提货情况','区分购票、入场、自提和零售，归类“散场还能取吗”等问题，比较同类场次。','管理层确认是否改提货时间，客服据此更新服务规则。',[3,0,1]]
+['询场选厅','各厅容量、舞台、灯光音响与规则','意向日期、装台和撤场时长','主办方、联系人、过往演出','商务跟进，场务核技术需求','对照技术需求和各厅设备，列出合适的空间、可用日期和需要补充的设备。','场务核对设备与装台条件，商务回复可选方案，经同意后做限时预留。',[0,1]],
+['报价签约','报价规则、合同模板、票务分工','报价版本、付款节点、预留期限','签约主体和现场联系人','商务拟合同，负责人审批','按已确认的需求起草报价说明，对照合同检查时长、设备、押金和票务责任是否写清。','商务定价，双方确认合同。财务核对首款，档期负责人将预留转为确认。',[1,2]],
+['装台演出','装台要求、安全规则、入场指引','进场、彩排、开演、撤场时间','主办方现场联系人与需求','场务、技术、安保与吧台排班','生成倒排时间表和岗位清单。时间有变时，找出受影响的任务和旧通知。','活动统筹确认时间表。票务变更由主办方更新并回执，各岗核对本场安排。',[3,6]],
+['结算续约','撤场标准、结算规则','尾款、押金、设备损耗、配套收入','合作反馈、下一轮意向日期','财务结算，商务回访','核对合同、变更和撤场记录，列出待结款项，整理反馈并起草下一轮档期邀约。','财务和场务核准结算，商务联系客户。场租与自营酒水、周边分开记账。',[2,4,7]]
 ]},
-{entry:'商城购片',ico:'disc',title:'“这张专辑有两个黑胶版本，怎么选？”',
-goods:'从唱片版本、设备和预算出发，提供线上直购、门店自提或试听。',
-path:[['先把版本讲清楚','对照版号、规格、售价和库存。顾客可直接买唱片，不需要先买演出票。'],['让收藏偏好由本人填写','结账或自提时，可以只订阅指定版本补货，也可以选择收藏风格。'],['从线上延伸到门店','到货通知、试听会或设备体验按需推荐。买过的同版唱片不重复推。']],
+{entry:'品牌方',ico:'gift',title:'“新品发布会，能不能做出音乐现场的感觉？”',
+goods:'把场地、舞台视觉、餐饮和定制礼物放进同一份提案，供品牌方比较。',
+path:[['先看到效果','查看同一空间布置成发布会的效果图和场地概念片，图上注明为效果示意。'],['再比较方案','按人数、预算和传播目标，对比空间、搭建与配套服务。'],['活动后留下可用内容','整理获得授权的现场照片和视频，供双方复盘和下次合作参考。']],
 steps:[
-['选品入库','专辑、版号、曲目说明与货源文件','采购单、SKU、到货量、成本和售价','收藏需求与候补汇总','买手核版，店长审价与上架','识别入库资料，区分黑胶和 CD 版本，生成分类、卖点、商品详情及短视频脚本。','采购核版本与供货权，店长验货核价后上架。客服和门店同步版本对照表。',[5,0]],
-['下单与履约','设备兼容、提货和售后规则','可售量、已锁库存、订单与退款','允许游客浏览，订单查询先验身份','仓库锁单，门店确认取货','解释版本差异，按预算给出选择。调用库存查能否买，区分待提订单与新订单。','收银或商城完成交易。仓库按订单备货，提货岗完成核销，异常转售后。',[0,5]],
-['到货与试听','新品资料、试听安排、活动说明','实际到货量、活动余位与已购记录','版本订阅、风格、渠道、退订','运营复核触达，文化客厅留位','匹配候补用户，生成到货消息和试听邀请，避免向已购同版用户重复推荐。','运营核授权和库存后再发。店长承接试听，选品岗收集缺版与定制咨询。',[2,4,5]],
-['调整采购','上次导购记录与常见误解','版本销量、退货原因、缺货时长','同批次用户复购与候补转化','买手提出补货量，财务核毛利','比较各版本的净销售和缺货时长，区分需求不足与无货可卖。','买手调整进货与详情说明，下个补货周期复核售罄和退货情况。',[5,3,0]]
+['需求沟通','品牌手册、场地案例、使用限制','活动日期、人数、预算范围','品牌、行业、活动目标','商务记录，策划确认需求','把沟通记录整理成一页需求单，列出目标、必备环节和待确认的问题。','商务与品牌方核对需求，场务确认空间条件，策划据此准备提案。',[1,0]],
+['创意提案','授权素材、舞台与视觉参考','搭建时长、设备与成本估算','品牌偏好与禁用元素','策划、场务、商务共同审稿','生成效果图、概念片和配乐小样，按预算整理不同搭建方案。','策划选方案，场务核可行性，商务核成本。对外材料标明效果示意和可交付内容。',[5,1,6]],
+['签约执行','品牌权益、素材授权、验收标准','付款、搭建、彩排与活动时间','品牌方审批人和现场联系人','审批、物料、供应商与回执','把合同权益拆成任务和验收项，跟踪物料、搭建和审批进度，提醒缺项。','统筹核进度，品牌方确认最终画面与流程，场务完成安全检查。',[2,3]],
+['验收回访','现场素材的使用范围','验收、尾款、押金与配套消费','满意度、后续活动计划','商务准备结案，内容岗整理素材','汇总照片、链接和验收记录，起草结案报告，并标出可公开使用的素材。','商务核权益和回款，内容岗只使用已授权素材，约定下次联系时间。',[2,4,5]]
 ]},
-{entry:'咖啡打卡',ico:'coffee',title:'“刷到附近有家能听歌的咖啡店，今天能去吗？”',
-goods:'咖啡和文化客厅独立经营，店内陈列当日播放的唱片，顾客可以只喝咖啡。',
-path:[['从本地内容走进园区','看到小红书或周边 3–5 公里的本地生活推荐，先查营业时间、地址和活动占场。'],['从点单到了解兴趣','按当次口味推荐可供应的饮品。本人愿意时才保存偏好，或选择收到活动通知。'],['多一个平日再来的理由','可以参加主题试听、带走正在听的唱片，或咨询文化客厅租用。']],
+{entry:'企业客户',ico:'grid',title:'“公司年会两百人，场地和餐饮能一起安排吗？”',
+goods:'从人数和流程出发，安排空间、舞台、餐饮、签到和音乐环节。',
+path:[['先说清活动需求','确认人数、日期、预算、用餐方式和节目，查看适合的空间与布置方式。'],['一次确认服务范围','报价分列场租、搭建、餐饮和其他服务，方便公司内部审批。'],['明年提前收到提醒','保留往年的方案和反馈，在客户开始筹备时联系，沿用合适的安排。']],
 steps:[
-['内容引流','园区介绍、地址、核准的门店素材','营业时间、文化客厅预订与占场','仅按渠道看汇总，不要求访客身份','内容岗排期，店长核实当天开放','将店内歌单、咖啡和空间体验写成笔记与短视频脚本，标出交通和开放时段。','店长核当天是否包场，内容岗确认图片许可后发布，并设置来源标记。',[4,0,6]],
-['点单与停留','菜单、饮品说明和当日推荐唱片','可售饮品、余量、等候、曲目对应商品','游客可只说这次的口味','吧台接单，门店确认试听和库存','按口味、预算和实时余量匹配饮品，识别正在播放的专辑，给出可购版本。','吧台确认可供应内容，门店回答购片需求。空间租用需求另交场务核档期。',[4,0,5]],
-['邀请再访','分享会安排、场地和活动规则','试听席位、上新商品、营业时段','本人订阅的主题和偏好时段','会员岗核消息，场务准备接待','按主题和时间推荐分享会或上新。空间租赁询价转商务，不混入个人消费推荐。','运营核对授权、名额与频率再发。未授权者可自行查看门店公开活动表。',[2,4,7]],
-['平日复盘','服务标准和已验证的套餐经验','平日点单、联购、等候、空间出租','授权范围内的再访汇总','店长调菜单和排班，财务分账','按时段比较饮品销量、到店体验与选购唱片的情况，单独统计租赁收入。','门店先试一轮套餐或陈列调整，再看等候和联购变化，保留有效做法。',[3,4,0]]
+['询场登记','各空间布置方式、餐饮服务说明','意向日期、人数、预留状态','公司、联系人、预算与审批周期','商务跟进，餐饮核接待能力','从聊天记录提取人数、用餐和流程需求，标出缺项，查找可用空间与日期。','商务补齐信息，场务核布置和人数限制，餐饮确认能否接待。',[0,1,6]],
+['方案报价','年会案例、餐饮与设备清单','分项价格、成本、报价有效期','历史活动和本次偏好','策划起草，负责人审价','生成流程、布置和分项报价草稿，对照预算给出可调整的项目。','商务定价并说明包含与不包含的内容。客户确认后再进入合同。',[1,2,6]],
+['活动当天','流程、菜单、设备操作与应急联系人','进场、签到、用餐、撤场时间','现场联系人与特殊需求','场务、技术、餐饮和接待分工','按流程生成岗位清单，人数或节目变化时，列出餐饮、座位和设备的调整。','活动统筹确认变更，餐饮与技术岗回复完成情况，客户现场验收。',[3,6]],
+['复盘再约','服务反馈与改进记录','实际人数、收入、成本与尾款','满意度、下次活动时间','财务结算，商务安排回访','对比计划与实际，归纳客户反馈，按去年筹备时间设置回访提醒并起草邀约。','管理者确认改进项，商务核对联系人后再发，避免重复打扰。',[7,4,2]]
 ]},
-{entry:'高校活动',ico:'school',title:'“第一次跟着社团来，能参加乐队交流吗？”',
-goods:'高校活动带来第一次接触，商店可配合展售校园乐队作品和核准的纪念品。',
-path:[['先参与感兴趣的活动','从社团、校园乐队或达人渠道报名，现场体验演出、交流和音乐市集。'],['把报名和订阅分开','活动报名只用于本次服务。愿意继续了解的同学可另选校园企微群或会员活动。'],['下一次成为参与者','邀请参加乐队征集、工作坊和试听会，也可以参与校园联名共创。']],
+{entry:'粉丝应援团体',ico:'group',title:'“想给喜欢的歌手办生咖，周末还有空档吗？”',
+goods:'为生咖应援核对空间、布置时间和物料规则，可搭配饮品与合规定制品。',
+path:[['先查规则和空档','查看适合的空间、开放时段、布置限制和费用，确认主办联系人。'],['把物料提前确认好','提交海报、杯套和展示物清单，核对图片使用许可与撤场要求。'],['愿意时再次合作','活动后收集反馈，组织者可以选择是否接收下次档期通知。']],
 steps:[
-['招募与邀约','社团、乐队简介与可用素材','场地容量、预算、报名余位','仅用授权兴趣汇总做主题参考','渠道岗建活动，场务确认容量','匹配合作社团与音乐主题，草拟社团邀请、招募海报和社交媒体稿。','渠道负责人审核合作条件和渠道编号。宣发投放，场务准备签到和分流。',[6,1,7]],
-['到场与体验','签到指引、流程、作品陈列许可','报名、签到核销、纪念品可售量','保留本次活动所需信息，订阅另选','社团联络、场务、门店协同','回答到场问题，按报名与核销提醒增开签到点，整理作品和商品介绍。','场务核对实际人流，门店管理纪念品与销售。渠道岗记录来源与到场。',[6,1,0]],
-['社群承接','社群规则、报名条件、活动介绍','工作坊余位、活动日历','主动加入、乐队兴趣与订阅渠道','会员岗和高校联络人审核邀约','将征集、工作坊与试听匹配给不同意愿的人，分别生成社群公告和订阅邀请。','运营只触达同意接收者，社团负责人接报名，乐队合作需求转演出统筹。',[2,6,1]],
-['渠道复盘','上期活动方案和合作记录','按渠道的报名、核销、净销售','激活和后续参与的批次汇总','渠道负责人复查，财务核费用','比较高校、社团和达人带来的有效到场和再次参与，识别重复来源。','渠道岗调整下一轮校园资源。将有效的邀约和签到流程交内训沉淀。',[6,3]]
-]},
-{entry:'好友推荐',ico:'gift',title:'“朋友穿的联名 T 恤，门店还有我的尺码吗？”',
-goods:'联名服饰、文创和艺人周边按款式与尺码管理，音乐市集和门店共享可售口径。',
-path:[['从一件商品接触品牌','由好友链接或音乐市集进入，查看授权款式、尺码和门店库存，选择送货或自提。'],['只保存本人愿意留下的信息','推荐关系用于核验活动权益，购买者自行选择是否接收补货或联名消息。'],['从一次推荐到再次分享','按兴趣发补货提醒、联名首发或好友活动。推荐人不会收到朋友的订单详情。']],
-steps:[
-['联名准备','品牌许可、图案、尺码与权益','联名预算、合同与分款库存','可用客群汇总，不交换个人名单','商务审权益，设计和店长审上架','拆解品牌交付物，草拟详情页、穿搭图文和短视频分镜，列出许可缺项。','商务核合作边界，店长确认各渠道尺码与库存，再交宣发和商场。',[7,0,6]],
-['查款与成交','尺码表、兑换条件、退换规则','门店可售量、订单、推荐码与核销','只记录活动所需来源，不展示好友订单','店员核货，客服接缺码与退换','按自报尺码和门店库存解释选择，查推荐权益适用条件，提示缺码候补。','门店确认款式及履约，渠道岗核推荐来源，财务按有效订单结算。',[0,6,7]],
-['补货与分享','联名许可期限、新款介绍','到货尺码、已购款、活动期限','本人订阅的款式和消息类型','运营审名单，商务审联名素材','按款式、尺码和真实余量拟到货提醒，匹配可参与的好友活动。','运营确认未退订、未买同款后触达。只有用户主动分享才进入新推荐。',[2,6,7]],
-['联名结算','合同交付要求与样例','净销售、退款、返利、品牌回款','复购与推荐转化汇总','渠道岗对账，商务备验收凭证','分开统计推荐获客和品牌履约，按款式找缺货与退货原因。','渠道岗评估好友活动，商务核回款和续约，店长确定下一批尺码结构。',[3,6,7]]
-]},
-{entry:'兴趣社群',ico:'group',title:'“我喜欢独立摇滚，在哪儿能找到一起听歌的人？”',
-goods:'从一份主题歌单延伸到试听会、风格选品和收藏交流。加入社群后也能只参与讨论。',
-path:[['找到同好和内容','乐迷从公众号或企微社群了解主题，查看公开歌单、活动日历和参与规则。'],['让用户主动表达兴趣','按本人选择记录感兴趣的主题。入群不自动开启商品私信，也不要求先消费。'],['从线上交流走向线下','选择参加分享会、看同风格演出、试购唱片或邀请朋友同行。']],
-steps:[
-['主题策划','风格资料、艺人档案和社群规则','当期活动和可售商品目录','主动表达的主题需求汇总','社群主理人和买手确认本期主题','归类常见提问，草拟风格导读、主题歌单介绍和分享会话题。','主理人核实资料和授权再发布，买手准备可试听版本，不用群成员名单做默认推广。',[2,5,0]],
-['活动匹配','试听、分享和演出参与规则','场次、座位、门店样片与预约','本次意向与用户选择的通知渠道','文化客厅预订，场务接待','根据本次提问匹配线下活动和可体验唱片，核查开放时段与余位。','场务确认场地，门店核可用样片。公开报名和会员权益边界由运营解释。',[4,2,5]],
-['延续兴趣','活动回顾和下期可用素材','到货、报名状态、近期演出','风格订阅、活动反馈和退订','主理人审群稿，运营审定向消息','区分群内公开回顾和个人推荐，分别拟稿。只向订阅者匹配下期活动或新品。','运营核对范围和频率后发送。用户可只保留活动通知或取消全部订阅。',[1,2,0]],
-['复盘选题','过往主题、内容表现与社群准则','报名、到场、试听与商品净销售','重复参与、退订和反馈汇总','主理人复查下一期选题','比较讨论、报名、到场和回访，识别热门但未转化的原因，不把讨论量当成销量。','主理人决定哪些主题继续做，买手小批试选，下一轮验证需求。',[2,3,5]]
+['询问空档','小型空间介绍、应援活动规则','周末档期、布置与开放时间','主办联系人、预计人流','商务登记，门店核营业安排','回答容量、设备和布置规则，查找空档。涉及价格或特殊布置时转人工。','商务核实主办人和报价，店长确认是否影响日常营业。',[0,1]],
+['物料确认','图片许可、布置限制、饮品规则','物料清单、定制数量、交付时间','本次活动需求与确认人','门店、内容和餐饮分别核对','按清单检查尺寸、数量、时间与授权说明，标出缺项，整理饮品和展示建议。','主办方补齐许可，店长核布置和备料。没有确认授权的图案不制作。',[5,6,2]],
+['布置接待','排队、拍照、领取与清场规则','布置、开放、领取和撤场时间','活动联系人，不收集参与者名单','门店接待、现场秩序与补货','起草到场指引和值班表，根据现场记录提示排队、补货或撤场任务。','店长调整人手，主办方管理应援物料。现场变更由双方联系人确认。',[3,6]],
+['结束反馈','清场标准与活动案例','场租、定制、饮品与押金','组织者反馈和联系意愿','财务结算，商务记录反馈','核对物料、费用和清场结果，整理反馈，草拟感谢与下次活动提醒。','财务与店长确认结算，商务只联系同意接收通知的组织者。',[2,4]]
 ]}
 ];
 const loops=[
-['用户经营',['不同入口','体验或购买','自愿建立联系','按偏好服务','再访与推荐']],
-['品牌内容',['策划选题','多平台分发','线上线下到访','收集授权素材','下一轮内容']],
-['管理决策',['采样与核账','AI 找差异','负责人定方案','执行与回查','经验证后入库']]
+['客户经营',['收到询场','方案与报价','签约执行','结算回访','再次合作']],
+['招租推广',['查看空档','选择主推活动','制作多平台内容','登记咨询来源','调整下一轮推广']],
+['经营管理',['汇总档期与收支','AI 标出异常','负责人定方案','各岗执行回查','有效做法入库']]
 ];
 const scenarios=[
-['入场提前半小时','主办方通知变更。本场入场由 19:00 提前到 18:30，开演仍为 20:00。',[
-['统筹核准','核对主办通知、日期、厅别与场次编号，记录旧值、新值、核准人和生效时间。只更改本场入场字段。'],
-['AI 查找旧信息','检索本场的票务页、已发稿件、排期推送、客服问答和现场物料清单。生成替换稿和受影响的任务，标记无权查看或修改的外部渠道。'],
-['分派与同步','票务按权改页，场租由联络人请主办方改页并索取凭证。宣发停止旧推送，更新公众号及企微。售票方按购票记录通知受影响观众。客服更新答复，服务通知不夹带营销。场务改屏幕和指引牌，吧台与自提同步提前开放。'],
-['回执与结案','各岗交页面截图、链接、现场照片或新排班。AI 复扫可访问内容，统筹核对外部页面、线下物料、另一厅及开演时间。缺回执或仍有旧信息就退回补改，全部确认后才结案。']
+['两家客户要同一天','主办方已经预留周六的 Livehouse，品牌方也想在同一天办发布会，并需要提前一天搭建。',[
+['核对占用','档期负责人查看预留人、有效期、签约和付款状态，同时核对两场活动的进场、搭建与撤场时间。'],
+['AI 找出可选安排','检查四处空间的占用情况，列出冲突时段，以及可更换的空间、日期或搭建安排。结果标明依据和待确认条件。'],
+['负责人决定','商务联系已预留的客户，确认是否签约或释放。负责人按预留规则作决定，品牌方在此期间只收到候补或替代方案。'],
+['更新与核查','确认后同步档期表、报价和跟进任务，释放不再使用的预留。档期负责人再查一次，确保同一空间没有重叠时段。']
 ]],
-['CD 售罄与自提','可售量为零，但已付款的自提订单仍在。需要停止新售，保留已有订单的提货服务。',[
-['店长核实库存','按版本和门店核对实物、已锁定量、退货占用与可售量。以进销存及订单系统为准，先排除重复扣减。'],
-['AI 查找影响','找出在售商品页、定时推送、导购话术和待提订单，草拟两种回复。新顾客可选择候补，已付款顾客按订单提货。'],
-['分派与同步','商城与现场按权限暂停新订单，会员运营暂停该款推广，仓库保留锁定库存。客服核验个人订单后说明自提地点和截止时间。'],
-['回执与核查','店长核查各端是否仍可新下单，并抽查待提订单可核销。记录售罄时长、候补和取货完成率，下一次同类演出复核备货建议。']
+['进场提前两小时','客户希望提前进场搭建，前一场活动的撤场时间也因此受到影响。',[
+['统筹核准','核对合同、前一场撤场时间和场地状态，记录原时间、新时间、额外费用和批准人。'],
+['AI 列出影响','查找搭建、技术、安保、保洁、餐饮和送货安排，对比新旧时间表，列出需要调整的任务与旧通知。'],
+['分派与确认','场务协调前后两场交接，商务确认费用，各岗调整到岗时间。客户通知自己的供应商，并回复进场名单和车辆安排。'],
+['回执与结案','各岗提交新排班或确认记录。统筹逐项检查，缺少回执就继续跟进，全部确认后再开放进场。']
 ]],
-['两厅散场与日常零售','两厅同晚散场，门店同时有日常顾客和线上下单、线下提货的乐迷。',[
-['财务确定口径','票务按场次和有效票号去重，商品按订单行与退款核算。核销和自提是履约事件，不新增销售。'],
-['AI 标出差异','用可验证的场次关联检查重复订单、跨厅归属、漏记退款和只完成自提的订单。缺少证据的零售保留为未归属。'],
-['分派与核对','票务岗复核核销，店长核对收银、库存和提货，财务分别核场租、自营票房、两厅商品、日常零售和未归属金额。'],
-['回执与核查','各项净收与对应总账一致后才关闭差异。无法解释的项目指定责任人和复查时间，不按下单时间强行归到某一场。']
+['活动临时取消','客户在签约后提出取消。款项、已采购物料和空出的档期都需要处理。',[
+['确认事实','商务保存客户的书面通知，核对合同中的取消条款、付款记录和已经发生的费用。'],
+['AI 整理材料','列出相关条款、付款节点、供应商订单和待停止的任务，起草内部处理清单。条款解释与金额由人工判断。'],
+['商定处理','负责人、商务和财务确认退款、押金或改期方案，再与客户书面确认。各岗在收到通知后停止对应工作。'],
+['释放档期','财务记录结算结果，档期负责人释放空档。内容和商务岗位联系候补客户，并把取消原因写入复盘。']
 ]]
 ];
 const metrics=[
-['哪个入口带来到访','内容、渠道码、活动编号、可核验的报名与到场。没有购票明细的场租单列。','同一渠道可确认的到场人数 ÷ 该渠道有效报名人数。区分高校、达人、好友和本地生活。','渠道岗调整内容和合作预算。缺少有效关联时只报告分项数量。'],
-['到访如何变成联系','区分入场、自提、点单和商城结账。记录入会、加企微、订阅和退出事件。','从该入口首次入会的人数 ÷ 同入口收到邀请的去重人数。企微新增和消息订阅单列。','运营调整邀请时点与权益说明，保留游客服务。'],
-['什么商品值得补货','SKU、版号、库存快照、售罄时长、候补、订单行与退款。','按品类比较演出日和平日净销量、毛利及缺货时长。来店自提不重复计销售。','买手核对需求、退货和供货条件，决定补货数量。'],
-['服务是否改善','应提与实提订单、咨询主题、时段、排队记录和现场抽访。','到期且已提货的有效订单数 ÷ 同期应提有效订单数。同类咨询数 ÷ 到场人数 × 100。','店长调整自提时间、指引和人手。'],
-['用户是否愿意回来','按首次购买月份分组，核对可关联的有效消费、退款、授权和退订状态。','示例用 30 天内再次购买人数 ÷ 已观察满 30 天的首购人数。按首购入口与品类细分。','会员岗演后回顾与退订，保留有效内容，减少无效触达。'],
-['任务是否真正完成','变更版本、负责人、原定截止时间、更新凭证、复核和退回记录。','按期通过复核的任务 ÷ 本期应完成任务。缺外部回执与旧信息残留单列。','统筹跟进逾期和未确认任务，复查遗漏渠道并更新检查表。']
+['询场在哪一步流失','来源、需求、报价时间、跟进记录和未成交原因。','签约的有效询场数 ÷ 同期有效询场数。按客户类型和来源分别查看。','商务改进答复与报价，内容岗调整渠道。样本较少时只看数量和原因。'],
+['空档主要在哪里','四处空间的可租日、确认日、维修日、自办活动日及进撤场占用。','实际出租天数 ÷ 可出租天数。维修和自办活动不计入可出租天数。','负责人确定淡季主推活动，档期负责人检查长期未确认的预留。'],
+['一场租赁赚了多少','场租、服务收入、人员、设备、搭建和其他直接成本。','单场收入减去直接成本。商店、酒水等配套收入单列。','财务核口径，负责人调整报价与服务范围。'],
+['款项是否按时收回','合同付款节点、到账日、尾款、押金和变更费用。','按期到账金额 ÷ 当期应收金额。押金单独记录，不计入收入。','商务跟进逾期款项，财务核对退款与押金。'],
+['现场变更是否落实','变更版本、负责人、截止时间、回执和现场问题。','按期完成并通过复核的任务 ÷ 本期应完成任务。','活动统筹调整交接清单，管理者查看反复逾期的环节。'],
+['客户是否愿意再来','历次合作、反馈、下次活动时间和流失原因。','观察期内再次签约的客户数 ÷ 同批已结案客户数。先统一观察期。','商务安排回访，负责人决定重点维护的客户类型。']
 ];
 let route=0;
 const sysCards=notes=>systems.map((s,i)=>'<article><h4>'+icon(s[0])+s[1]+'</h4><p>'+notes[i]+'</p></article>').join('');
@@ -1055,14 +1008,14 @@ function setStage(i){
 function setRoute(i){
  route=i;const r=routes[i];press($('entries'),'data-route',i);
  $('goods').textContent=r.goods;
- $('next').innerHTML='<div class="code">用户路径　/　'+r.entry+'</div><h4>'+r.title+'</h4><ol class="path">'+r.path.map(a=>'<li><b>'+a[0]+'</b><p>'+a[1]+'</p></li>').join('')+'</ol>';
+ $('next').innerHTML='<div class="code">客户路径　/　'+r.entry+'</div><h4>'+r.title+'</h4><ol class="path">'+r.path.map(a=>'<li><b>'+a[0]+'</b><p>'+a[1]+'</p></li>').join('')+'</ol>';
  $('handoff').textContent=r.entry+'的四个协作环节';
  $('steps').innerHTML=r.steps.map((s,j)=>'<button data-step="'+j+'" aria-controls="work">'+s[0]+'</button>').join('');
  setStage(0);requestAnimationFrame(drawLinks);
 }
 function renderBusiness(){
- // Link each of the eight business areas to the existing course rationale.
- const jobs=[[2,7],[1,6],[8,7],[10],[9],[2],[4],[5,3]];
+ // Link each of the eight business areas to its pain points.
+ const jobs=[[1,2],[3,4],[7],[6],[8],[9,5],[4,10],[10]];
  const jobLinks=ids=>ids.map(n=>{
    const id='job-'+String(n).padStart(2,'0');
    return '<a href="#'+id+'">'+$(id).querySelector('summary b').textContent+' →</a>';
@@ -1086,7 +1039,7 @@ function setRow(i,open){
 function setCase(i){
  const item=scenarios[i];
  press($('casesTab'),'data-case',i);
- $('caseBody').innerHTML='<div class="case-top">'+item[1]+'</div>'+item[2].map(pair=>'<section><h4>'+pair[0]+'</h4><p>'+pair[1]+'</p></section>').join('')+'<a href="#job-'+['06','02','10'][i]+'">查看相关痛点 →</a>';
+ $('caseBody').innerHTML='<div class="case-top">'+item[1]+'</div>'+item[2].map(pair=>'<section><h4>'+pair[0]+'</h4><p>'+pair[1]+'</p></section>').join('')+'<a href="#job-'+['02','06','07'][i]+'">查看相关痛点 →</a>';
 }
 function renderManage(){
  $('loops').innerHTML=loops.map(l=>'<div class="chain"><h4>'+icon('loop')+l[0]+'</h4><ol>'+l[1].map(s=>'<li>'+s+'</li>').join('')+'</ol></div>').join('');
